@@ -1,0 +1,438 @@
+{
+  "site": {
+    "name": "Mandeep Dang",
+    "tagline": "Builder · Explorer · IT nerd with opinions",
+    "email": "md@mandeepdang.com",
+    "phone": "+61 420 895 370",
+    "location": "Clayton, VIC — Australia",
+    "linkedin": "https://linkedin.com/in/mandeep-dang/",
+    "github": "https://github.com/MandeepS2001"
+  },
+  "copy": {
+    "heroBadge": "Open to opportunities ✨",
+    "metricsTitle": "Highly scientific stats",
+    "metricsSubtitle": "Numbers may be exaggerated. Vibes are accurate.",
+    "projectsTitle": "Things I've actually shipped",
+    "projectsSubtitle": "Not tutorial hell. Real repos, real users, real chaos.",
+    "certsTitle": "Proof I read the manual",
+    "aboutIntroTitle": "The real version",
+    "aboutJourneyTitle": "Three countries. One thread: curiosity.",
+    "currentlyLine": "Currently: field tech by day, builder by night, coffee always",
+    "deployFridayScore": "Friday deploy risk: 3/10 (learned my lesson)",
+    "availabilityLabel": "Hireability index: dangerously high",
+    "aboutParagraph1": "I'm a graduate IT professional who builds things — full-stack apps, ServiceNow workflows, AI agents, and occasionally a website that doesn't look like it was designed by a printer from 1998.",
+    "aboutParagraph2": "I recently wrapped my Master of Science in IT at Monash (Dec 2025), interned as a full-stack dev at ABBASS Group, and now work as a field technician at ITSOFT while keeping one foot firmly in software. My superpower? Translating between \"the business needs this yesterday\" and \"here's how we actually ship it.\""
+  },
+  "metrics": [
+    {
+      "label": "Countries called home",
+      "value": "3",
+      "emoji": "🌍",
+      "color": "bg-lemon",
+      "suffix": "and counting?"
+    },
+    {
+      "label": "Printers bullied into working",
+      "value": "∞",
+      "emoji": "🖨️",
+      "color": "bg-coral"
+    },
+    {
+      "label": "Gyros sold while doing IT",
+      "value": "10k+",
+      "emoji": "🥙",
+      "color": "bg-mint",
+      "suffix": "approx, I was busy fixing Wi‑Fi"
+    },
+    {
+      "label": "Coffees per deploy",
+      "value": "2.4",
+      "emoji": "☕",
+      "color": "bg-sky"
+    },
+    {
+      "label": "AWS bills survived",
+      "value": "100%",
+      "emoji": "☁️",
+      "color": "bg-magenta text-white"
+    },
+    {
+      "label": "Tabs vs spaces",
+      "value": "Yes",
+      "emoji": "⌨️",
+      "color": "bg-lemon"
+    }
+  ],
+  "hotTakes": [
+    { "text": "The best code is the code you don't have to explain at 2am", "emoji": "🌙" },
+    { "text": "ServiceNow tickets are just side quests with SLA timers", "emoji": "🎮" },
+    { "text": "Melbourne weather is harder to predict than prod outages", "emoji": "🌧️" },
+    { "text": "Every full-stack dev is just a backend dev in denial", "emoji": "🧑‍💻" },
+    { "text": "Trini doubles > every framework release notes", "emoji": "🇹🇹" }
+  ],
+  "pillars": [
+    {
+      "emoji": "💻",
+      "title": "Build",
+      "text": "React, Node, AWS, MongoDB — I ship products, not slide decks.",
+      "color": "bg-sky"
+    },
+    {
+      "emoji": "🔧",
+      "title": "Fix",
+      "text": "From ServiceNow incidents to printers that only work on Tuesdays.",
+      "color": "bg-mint"
+    },
+    {
+      "emoji": "🤖",
+      "title": "Experiment",
+      "text": "AI agents, CrewAI, and whatever weird idea is renting space in my brain.",
+      "color": "bg-coral"
+    }
+  ],
+  "journey": [
+    {
+      "country": "India",
+      "emoji": "🇮🇳",
+      "years": "Roots",
+      "color": "bg-lemon",
+      "blurb": "Where it all started — curiosity, chai, and figuring out how things work. The foundation for every adventure since."
+    },
+    {
+      "country": "Trinidad & Tobago",
+      "emoji": "🇹🇹",
+      "years": "2020 – 2023",
+      "color": "bg-coral",
+      "blurb": "Led digital transformation at Pappu's Gyros — POS systems, automation, and proving tech belongs in every kitchen and boardroom."
+    },
+    {
+      "country": "Australia",
+      "emoji": "🇦🇺",
+      "years": "2023 – Now",
+      "color": "bg-mint",
+      "blurb": "Monash MSc IT, full-stack intern at ABBASS, field tech at ITSOFT, and building this very site from Melbourne."
+    }
+  ],
+  "skills": [
+    {
+      "group": "ServiceNow & Design",
+      "items": [
+        "Workflow Design",
+        "UX Optimization",
+        "ServiceNow CSA"
+      ]
+    },
+    {
+      "group": "Cloud & DevOps",
+      "items": [
+        "AWS",
+        "Docker",
+        "Vercel",
+        "CI/CD"
+      ]
+    },
+    {
+      "group": "Web",
+      "items": [
+        "React",
+        "Node.js",
+        "Express",
+        "PHP",
+        "APIs"
+      ]
+    },
+    {
+      "group": "Data",
+      "items": [
+        "SQL",
+        "MongoDB",
+        "Python",
+        "Tableau"
+      ]
+    },
+    {
+      "group": "AI",
+      "items": [
+        "Multi-Agent Systems",
+        "CrewAI",
+        "AI Infra"
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "role": "Field Technician",
+      "company": "ITSOFT",
+      "location": "Clayton, VIC",
+      "period": "Feb 2026 – Present",
+      "highlights": [
+        "On-site & remote IT support for MSP and residential clients",
+        "Hardware, software & network diagnostics across Windows/macOS",
+        "Incident resolution and performance optimization for SMBs"
+      ]
+    },
+    {
+      "role": "Full Stack Intern",
+      "company": "ABBASS Group",
+      "location": "South Melbourne, VIC",
+      "period": "Jan 2025 – Dec 2025",
+      "highlights": [
+        "Full-stack business platform with role-based dashboards",
+        "AWS Cognito, API Gateway, Lambda integration",
+        "Deployed on Vercel in agile team environment"
+      ]
+    },
+    {
+      "role": "Operations & IT Manager",
+      "company": "Pappu's Gyros LTD",
+      "location": "Valsayn, Trinidad & Tobago",
+      "period": "2020 – 2023",
+      "highlights": [
+        "Digital transformation — POS & inventory systems",
+        "Automated processes and data-driven reporting",
+        "IT-enabled marketing that boosted engagement & revenue"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "school": "Monash University",
+      "degree": "Master of Science in Information Technology",
+      "location": "Melbourne, Australia",
+      "year": "Dec 2025",
+      "badge": "🎓"
+    },
+    {
+      "school": "University of Bedfordshire",
+      "degree": "BSc Information Technology — First Class Honours",
+      "location": "UK",
+      "year": "Jan 2022",
+      "badge": "🏆",
+      "note": "Subject Award — Capstone Project"
+    },
+    {
+      "school": "NESC",
+      "degree": "Diploma in Information Technology",
+      "location": "Trinidad & Tobago",
+      "year": "Jan 2022",
+      "badge": "⭐",
+      "note": "VP Student Council · Honour Roll 2018–2020"
+    }
+  ],
+  "projects": [
+    {
+      "name": "BirdTag",
+      "stack": "AWS · Python · REST",
+      "desc": "Serverless media system with Lambda, S3, Cognito & Streamlit viz.",
+      "color": "bg-sky"
+    },
+    {
+      "name": "InvaStop",
+      "stack": "Data Viz · Dashboards",
+      "desc": "Environmental risk-prediction platform for ecological decisions.",
+      "url": "https://www.invastop.vercel.app",
+      "color": "bg-mint"
+    },
+    {
+      "name": "ParkPal",
+      "stack": "React · Node.js",
+      "desc": "Smart parking with real-time availability, geolocation & CI/CD.",
+      "color": "bg-lemon"
+    },
+    {
+      "name": "ABBASS Platforms",
+      "stack": "React · MongoDB",
+      "desc": "Business brokers platform with live datasets.",
+      "url": "https://www.abbass.com.au",
+      "color": "bg-coral"
+    },
+    {
+      "name": "Food Donation App",
+      "stack": "Kotlin · Firebase",
+      "desc": "Android app connecting donors & food banks via Maps.",
+      "color": "bg-magenta text-white"
+    },
+    {
+      "name": "DIY Project Platform",
+      "stack": "PHP · SQL · Stripe",
+      "desc": "Capstone with payments — First Class Honours & Subject Award.",
+      "color": "bg-sky"
+    }
+  ],
+  "certifications": [
+    "ServiceNow Certified System Administrator",
+    "AI Infrastructure & Operations (NVIDIA/Coursera)",
+    "Multi-Agent Systems with CrewAI (Coursera)",
+    "Introduction to AI (Google)"
+  ],
+  "journalProfile": {
+    "username": "mandeepdang",
+    "displayName": "Mandeep Dang",
+    "bio": "India → Trinidad → Australia · IT, memes & Melbourne chaos",
+    "avatarEmoji": "😎",
+    "linkText": "mandeepdang.com"
+  },
+  "feedPosts": [
+    {
+      "id": "post-1",
+      "type": "photo",
+      "image": "/photos/1779110944085-IMG_7594.jpeg",
+      "caption": "Melbourne skyline hits different when you finally finish an assignment 🌆",
+      "location": "Melbourne, Australia",
+      "date": "2 days ago",
+      "likeCount": 128,
+      "hashtags": ["melbourne", "monash", "views"]
+    },
+    {
+      "id": "meme-1",
+      "type": "meme",
+      "emoji": "💀",
+      "color": "bg-ink",
+      "caption": "POV: user says \"the WiFi was working yesterday\"",
+      "date": "4 days ago",
+      "likeCount": 892,
+      "hashtags": ["fieldtech", "itlife", "meme"]
+    },
+    {
+      "id": "post-2",
+      "type": "photo",
+      "emoji": "📚",
+      "color": "bg-lemon",
+      "caption": "Study session @ Monash — caffeine levels: critical",
+      "location": "Clayton, VIC",
+      "date": "1 week ago",
+      "likeCount": 74,
+      "hashtags": ["studentlife", "mcs"]
+    },
+    {
+      "id": "meme-2",
+      "type": "meme",
+      "emoji": "🤡",
+      "color": "bg-coral",
+      "caption": "Me deploying on Friday vs me on Saturday morning",
+      "date": "1 week ago",
+      "likeCount": 1204,
+      "hashtags": ["devmemes", "deploy"]
+    },
+    {
+      "id": "blog-welcome",
+      "type": "blog",
+      "emoji": "👋",
+      "color": "bg-mint",
+      "slug": "welcome-to-my-corner",
+      "title": "Welcome to my corner of the internet",
+      "caption": "Finally building a site that's actually me — not just a PDF resume in a trench coat.",
+      "date": "May 2026",
+      "likeCount": 56,
+      "hashtags": ["intro", "portfolio"],
+      "body": "Finally building a site that's actually me — not just a PDF resume in a trench coat. Expect photos, rants, and questionable game scores."
+    },
+    {
+      "id": "post-3",
+      "type": "photo",
+      "emoji": "🏝️",
+      "color": "bg-coral",
+      "caption": "Trinidad memories — gyros, code & Caribbean sunsets",
+      "location": "Trinidad & Tobago",
+      "date": "Mar 2026",
+      "likeCount": 203,
+      "hashtags": ["trinidad", "throwback"]
+    },
+    {
+      "id": "meme-3",
+      "type": "meme",
+      "emoji": "☕",
+      "color": "bg-sky",
+      "caption": "ServiceNow incident priority 1 but it's just Outlook being Outlook",
+      "date": "Mar 2026",
+      "likeCount": 567,
+      "hashtags": ["servicenow", "relatable"]
+    },
+    {
+      "id": "blog-melbourne",
+      "type": "blog",
+      "emoji": "🇦🇺",
+      "color": "bg-sky",
+      "slug": "melbourne-chapter",
+      "title": "The Melbourne chapter",
+      "caption": "From Monash lectures to fixing printers in Clayton — plot twist in the best way.",
+      "date": "Apr 2026",
+      "likeCount": 91,
+      "hashtags": ["melbourne", "journey"],
+      "body": "From Monash lectures to ABBASS dashboards to fixing printers in Clayton — Australia has been a plot twist I didn't see coming (in the best way)."
+    },
+    {
+      "id": "post-4",
+      "type": "photo",
+      "emoji": "🇮🇳",
+      "color": "bg-mint",
+      "caption": "Home roots — where the curiosity started",
+      "location": "India",
+      "date": "2025",
+      "likeCount": 312,
+      "hashtags": ["india", "roots"]
+    }
+  ],
+  "journalPosts": [
+    {
+      "slug": "welcome-to-my-corner",
+      "title": "Welcome to my corner of the internet",
+      "date": "May 2026",
+      "tag": "Life",
+      "excerpt": "Finally building a site that's actually me — not just a PDF resume in a trench coat. Expect photos, rants, and questionable game scores.",
+      "body": "Finally building a site that's actually me — not just a PDF resume in a trench coat. Expect photos, rants, and questionable game scores.\n\nThis is your space. Use the admin panel at /admin to edit this post and add your own stories.",
+      "emoji": "👋"
+    },
+    {
+      "slug": "melbourne-chapter",
+      "title": "The Melbourne chapter",
+      "date": "Apr 2026",
+      "tag": "Journey",
+      "excerpt": "From Monash lectures to ABBASS dashboards to fixing printers in Clayton — Australia has been a plot twist I didn't see coming (in the best way).",
+      "body": "From Monash lectures to ABBASS dashboards to fixing printers in Clayton — Australia has been a plot twist I didn't see coming (in the best way).",
+      "emoji": "🇦🇺"
+    },
+    {
+      "slug": "trinidad-memories",
+      "title": "Gyros, code & Caribbean sunsets",
+      "date": "Mar 2026",
+      "tag": "Throwback",
+      "excerpt": "Running IT for a restaurant chain in Trinidad taught me more about real-world tech than any textbook ever could.",
+      "body": "Running IT for a restaurant chain in Trinidad taught me more about real-world tech than any textbook ever could.",
+      "emoji": "🌴"
+    }
+  ],
+  "photos": [
+    {
+      "caption": "Melbourne skyline",
+      "emoji": "🌆",
+      "color": "bg-sky",
+      "image": "/photos/1779110944085-IMG_7594.jpeg"
+    },
+    {
+      "caption": "Study session @ Monash",
+      "emoji": "📚",
+      "color": "bg-lemon"
+    },
+    {
+      "caption": "Trinidad memories",
+      "emoji": "🏝️",
+      "color": "bg-coral"
+    },
+    {
+      "caption": "India — home roots",
+      "emoji": "🇮🇳",
+      "color": "bg-mint"
+    },
+    {
+      "caption": "Coffee & code",
+      "emoji": "☕",
+      "color": "bg-magenta"
+    },
+    {
+      "caption": "Weekend adventures",
+      "emoji": "🥾",
+      "color": "bg-sky"
+    }
+  ]
+}

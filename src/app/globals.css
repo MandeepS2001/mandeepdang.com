@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+@theme {
+  --color-coral: #ff5c4d;
+  --color-magenta: #ff2d95;
+  --color-lemon: #ffe566;
+  --color-mint: #5efcb8;
+  --color-sky: #5ec8fc;
+  --color-ink: #0f0f1a;
+  --color-cream: #fff8f0;
+  --font-display: var(--font-syne), system-ui, sans-serif;
+  --font-body: var(--font-dm-sans), system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cream text-ink antialiased;
+    font-family: var(--font-body);
+    background-image:
+      radial-gradient(circle at 10% 20%, rgb(255 92 77 / 0.12) 0%, transparent 40%),
+      radial-gradient(circle at 90% 10%, rgb(255 45 149 / 0.1) 0%, transparent 35%),
+      radial-gradient(circle at 50% 90%, rgb(94 252 184 / 0.08) 0%, transparent 45%);
+  }
+
+  ::selection {
+    @apply bg-magenta text-white;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .sticker {
+    @apply border-4 border-ink shadow-[6px_6px_0_0_#0f0f1a];
+  }
+
+  .sticker-sm {
+    @apply border-3 border-ink shadow-[4px_4px_0_0_#0f0f1a];
+  }
+
+  .text-stroke {
+    -webkit-text-stroke: 2px #0f0f1a;
+    paint-order: stroke fill;
+  }
+
+  .grain {
+    position: relative;
+  }
+
+  .grain::after {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .marquee-track {
+    animation: marquee 28s linear infinite;
+  }
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0) rotate(-2deg);
+    }
+    50% {
+      transform: translateY(-12px) rotate(2deg);
+    }
+  }
+
+  .float {
+    animation: float 4s ease-in-out infinite;
+  }
+
+  @keyframes wiggle {
+    0%,
+    100% {
+      transform: rotate(-3deg);
+    }
+    50% {
+      transform: rotate(3deg);
+    }
+  }
+
+  .wiggle:hover {
+    animation: wiggle 0.4s ease-in-out;
+  }
+}
