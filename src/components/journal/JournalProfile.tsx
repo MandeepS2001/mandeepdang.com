@@ -2,7 +2,7 @@ import type { FeedPost, JournalProfile as Profile } from "@/lib/types";
 
 type Props = {
   profile: Profile;
-  posts: FeedPost[];
+  posts: readonly FeedPost[];
 };
 
 export function JournalProfileHeader({ profile, posts }: Props) {

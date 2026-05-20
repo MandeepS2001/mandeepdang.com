@@ -5,7 +5,7 @@ const marqueeText =
 
 export function Footer({ site }: { site: SiteInfo }) {
   return (
-    <footer className="mt-24 border-t-4 border-ink bg-ink px-4 py-12 text-cream md:px-8">
+    <footer className="mt-24 border-t-4 border-ink bg-ink px-4 py-12 pb-[max(3rem,env(safe-area-inset-bottom))] text-cream sm:px-6 md:px-8">
       <div className="overflow-hidden border-y-2 border-cream/20 py-3">
         <div className="flex whitespace-nowrap">
           <div className="marquee-track flex shrink-0">
@@ -34,6 +34,12 @@ export function Footer({ site }: { site: SiteInfo }) {
             className="sticker rounded-xl bg-coral px-5 py-2 font-bold text-ink transition hover:-translate-y-1"
           >
             Email me
+          </a>
+          <a
+            href="/feed.xml"
+            className="sticker rounded-xl bg-white px-5 py-2 font-bold text-ink transition hover:-translate-y-1 dark:bg-cream/10"
+          >
+            RSS / Journal
           </a>
           <a
             href={site.linkedin}

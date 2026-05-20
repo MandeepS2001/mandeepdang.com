@@ -9,9 +9,11 @@ import { AdminResumeTab } from "./AdminResumeTab";
 import { AdminProjectsTab } from "./AdminProjectsTab";
 import { AdminVibesTab } from "./AdminVibesTab";
 import { AdminFeedTab } from "./AdminFeedTab";
+import { AdminGuestbookTab } from "./AdminGuestbookTab";
 
 const TABS = [
   { id: "site", label: "Site", emoji: "🏠" },
+  { id: "guestbook", label: "Guestbook", emoji: "✍️" },
   { id: "feed", label: "Feed", emoji: "📱" },
   { id: "vibes", label: "Vibes", emoji: "✨" },
   { id: "journey", label: "Journey", emoji: "🌍" },
@@ -161,6 +163,7 @@ export function AdminDashboard({
         </Section>
       )}
 
+      {tab === "guestbook" && <AdminGuestbookTab />}
       {tab === "feed" && (
         <AdminFeedTab content={content} onChange={setContent} onUpload={uploadFile} />
       )}

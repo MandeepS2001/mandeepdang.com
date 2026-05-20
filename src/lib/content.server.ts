@@ -17,6 +17,14 @@ export function getContent(): SiteContent {
   const data = JSON.parse(raw) as SiteContent;
   if (!data.journalProfile) data.journalProfile = DEFAULT_PROFILE;
   if (!data.feedPosts) data.feedPosts = [];
+  data.copy = {
+    ...data.copy,
+    guestbookTitle: data.copy.guestbookTitle ?? "Wall of hype",
+    guestbookSubtitle:
+      data.copy.guestbookSubtitle ??
+      "Drop a note — moderated before it goes live.",
+    featuredProjectTitle: data.copy.featuredProjectTitle ?? "Featured build",
+  };
   return data;
 }
 

@@ -21,7 +21,10 @@
     "deployFridayScore": "Friday deploy risk: 3/10 (learned my lesson)",
     "availabilityLabel": "Hireability index: dangerously high",
     "aboutParagraph1": "I'm a graduate IT professional who builds things — full-stack apps, ServiceNow workflows, AI agents, and occasionally a website that doesn't look like it was designed by a printer from 1998.",
-    "aboutParagraph2": "I recently wrapped my Master of Science in IT at Monash (Dec 2025), interned as a full-stack dev at ABBASS Group, and now work as a field technician at ITSOFT while keeping one foot firmly in software. My superpower? Translating between \"the business needs this yesterday\" and \"here's how we actually ship it.\""
+    "aboutParagraph2": "I recently wrapped my Master of Science in IT at Monash (Dec 2025), interned as a full-stack dev at ABBASS Group, and now work as a field technician at ITSOFT while keeping one foot firmly in software. My superpower? Translating between \"the business needs this yesterday\" and \"here's how we actually ship it.\"",
+    "guestbookTitle": "Wall of hype",
+    "guestbookSubtitle": "Drop a note — silly, serious, or suspiciously recruiter-shaped. Everything is moderated before it goes live.",
+    "featuredProjectTitle": "Featured build"
   },
   "metrics": [
     {
@@ -265,6 +268,7 @@
     "Multi-Agent Systems with CrewAI (Coursera)",
     "Introduction to AI (Google)"
   ],
+  "featuredProjectName": "InvaStop",
   "journalProfile": {
     "username": "mandeepdang",
     "displayName": "Mandeep Dang",

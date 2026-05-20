@@ -18,11 +18,11 @@ export function HotTakeTicker({ takes }: { takes: HotTake[] }) {
   const take = takes[index];
 
   return (
-    <div className="mt-12 rounded-2xl border-4 border-dashed border-ink/40 bg-white/60 px-6 py-4 text-center">
+    <div className="mt-12 rounded-2xl border-4 border-dashed border-ink/40 bg-white/60 px-4 py-4 text-center sm:px-6">
       <p className="text-xs font-bold uppercase tracking-widest text-magenta">
         Hot take · rotates every 5s
       </p>
-      <p className="mt-2 text-lg font-medium md:text-xl">
+      <p className="mt-2 break-words text-base font-medium sm:text-lg md:text-xl">
         <span className="mr-2">{take.emoji}</span>
         {take.text}
       </p>

@@ -25,7 +25,7 @@ export function PageHeader({
       >
         {subtitle ?? "Page"}
       </span>
-      <h1 className="font-display mt-4 text-5xl font-extrabold leading-[0.95] tracking-tight md:text-7xl">
+      <h1 className="font-display mt-4 text-4xl font-extrabold leading-[0.95] tracking-tight sm:text-5xl md:text-7xl">
         {title}
       </h1>
     </motion.header>

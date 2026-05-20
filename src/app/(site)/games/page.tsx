@@ -33,13 +33,13 @@ export default function GamesPage() {
         Five mini-games built right into the site — procrastinate productively.
       </p>
 
-      <div className="mb-8 flex flex-wrap gap-2">
+      <div className="mb-8 flex gap-2 overflow-x-auto pb-1 [-webkit-overflow-scrolling:touch]">
         {tabs.map((tab) => (
           <button
             key={tab.id}
             type="button"
             onClick={() => setActive(tab.id)}
-            className={`rounded-xl border-4 border-ink px-5 py-2 font-bold transition ${
+            className={`shrink-0 rounded-xl border-4 border-ink px-4 py-2 text-sm font-bold transition sm:px-5 sm:text-base ${
               active === tab.id ? "bg-ink text-white" : "bg-white hover:bg-lemon"
             }`}
           >
@@ -48,7 +48,7 @@ export default function GamesPage() {
         ))}
       </div>
 
-      <div className="max-w-md mx-auto md:max-w-lg">
+      <div className="mx-auto w-full min-w-0 max-w-md md:max-w-lg">
         {active === "snake" && <SnakeGame />}
         {active === "memory" && <MemoryGame />}
         {active === "reaction" && <ReactionGame />}

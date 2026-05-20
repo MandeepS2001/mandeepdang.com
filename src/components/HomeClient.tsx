@@ -26,6 +26,7 @@ type Props = {
   hotTakes: HotTake[];
   projects: Project[];
   certifications: string[];
+  featuredProject?: Project;
 };
 
 export function HomeClient({
@@ -35,7 +36,12 @@ export function HomeClient({
   hotTakes,
   projects,
   certifications,
+  featuredProject,
 }: Props) {
+  const gridProjects = featuredProject
+    ? projects.filter((p) => p.name !== featuredProject.name).slice(0, 6)
+    : projects.slice(0, 6);
+
   return (
     <>
       <section className="relative pt-8 md:pt-16">
@@ -50,29 +56,29 @@ export function HomeClient({
         <p className="font-bold uppercase tracking-widest text-magenta">
           Hey, I&apos;m
         </p>
-        <h1 className="font-display mt-2 text-6xl font-extrabold leading-[0.9] tracking-tight md:text-8xl lg:text-9xl">
+        <h1 className="font-display mt-2 text-4xl font-extrabold leading-[0.95] tracking-tight sm:text-6xl md:text-8xl lg:text-9xl">
           {site.name.split(" ")[0]}
           <br />
           <span className="text-coral">
             {site.name.split(" ").slice(1).join(" ") || "Dang"}
           </span>
         </h1>
-        <p className="mt-6 max-w-2xl text-xl leading-relaxed md:text-2xl">
+        <p className="mt-6 max-w-2xl text-lg leading-relaxed sm:text-xl md:text-2xl">
           {site.tagline}. Graduate IT pro with a passport full of stories —
           from <strong>India</strong> to <strong>Trinidad & Tobago</strong> to{" "}
           <strong>Melbourne</strong>.
         </p>
 
-        <div className="mt-8 flex flex-wrap gap-4">
+        <div className="mt-8 flex min-w-0 flex-wrap gap-3 sm:gap-4">
           <Link
             href="/resume"
-            className="sticker wiggle rounded-2xl bg-ink px-8 py-4 font-bold text-white transition hover:-translate-y-1"
+            className="sticker wiggle min-w-0 flex-1 rounded-2xl bg-ink px-6 py-3 text-center text-sm font-bold text-white transition hover:-translate-y-1 sm:flex-none sm:px-8 sm:py-4 sm:text-base"
           >
             View resume →
           </Link>
           <Link
             href="/about"
-            className="sticker wiggle rounded-2xl bg-white px-8 py-4 font-bold transition hover:-translate-y-1"
+            className="sticker wiggle min-w-0 flex-1 rounded-2xl bg-white px-6 py-3 text-center text-sm font-bold transition hover:-translate-y-1 sm:flex-none sm:px-8 sm:py-4 sm:text-base"
           >
             Follow the journey
           </Link>
@@ -108,13 +114,46 @@ export function HomeClient({
 
       <HotTakeTicker takes={hotTakes} />
 
+      {featuredProject ? (
+        <section className="mt-20">
+          <h2 className="font-display text-3xl font-extrabold md:text-4xl">
+            {copy.featuredProjectTitle}
+          </h2>
+          <p className="mt-2 text-lg opacity-70">Hand-picked spotlight — not an algorithm, just vibes.</p>
+          <motion.article
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className={`sticker mt-8 rounded-3xl p-8 md:p-10 ${featuredProject.color}`}
+          >
+            <p className="text-sm font-bold uppercase tracking-wide opacity-70">
+              {featuredProject.stack}
+            </p>
+            <h3 className="font-display mt-3 text-3xl font-extrabold md:text-4xl">
+              {featuredProject.name}
+            </h3>
+            <p className="mt-4 max-w-2xl text-lg leading-relaxed">{featuredProject.desc}</p>
+            {featuredProject.url ? (
+              <a
+                href={featuredProject.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-6 inline-block rounded-xl border-4 border-ink bg-white px-6 py-3 font-bold shadow-[4px_4px_0_0_#0f0f1a] transition hover:-translate-y-1 dark:bg-ink dark:text-cream"
+              >
+                Open project →
+              </a>
+            ) : null}
+          </motion.article>
+        </section>
+      ) : null}
+
       <section className="mt-24">
         <h2 className="font-display text-4xl font-extrabold md:text-5xl">
           {copy.projectsTitle}
         </h2>
         <p className="mt-2 text-lg opacity-70">{copy.projectsSubtitle}</p>
         <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {projects.slice(0, 6).map((project, i) => (
+          {gridProjects.map((project, i) => (
             <motion.article
               key={project.name}
               whileHover={{ rotate: i % 2 === 0 ? 1 : -1, scale: 1.02 }}

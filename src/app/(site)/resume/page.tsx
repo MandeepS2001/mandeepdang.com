@@ -23,7 +23,7 @@ export default function ResumePage() {
         <span className="flex items-center gap-2 rounded-xl border-4 border-ink px-4 py-2 font-medium">
           📍 {site.location}
         </span>
-        <span className="flex items-center gap-2 rounded-xl border-4 border-ink px-4 py-2 font-medium">
+        <span className="flex min-w-0 max-w-full items-center gap-2 break-words rounded-xl border-4 border-ink px-4 py-2 font-medium">
           📞 {site.phone}
         </span>
       </div>

@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --color-coral: #ff5c4d;
   --color-magenta: #ff2d95;
@@ -12,6 +14,16 @@
   --font-body: var(--font-dm-sans), system-ui, sans-serif;
 }
 
+html.dark {
+  --color-cream: #13131a;
+  --color-ink: #f5f3ff;
+  --color-coral: #ff6a58;
+  --color-magenta: #ff55a8;
+  --color-lemon: #f2d85a;
+  --color-mint: #4ef0b0;
+  --color-sky: #58c4ff;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -20,10 +32,20 @@
   body {
     @apply bg-cream text-ink antialiased;
     font-family: var(--font-body);
+    padding-left: env(safe-area-inset-left, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
     background-image:
       radial-gradient(circle at 10% 20%, rgb(255 92 77 / 0.12) 0%, transparent 40%),
       radial-gradient(circle at 90% 10%, rgb(255 45 149 / 0.1) 0%, transparent 35%),
       radial-gradient(circle at 50% 90%, rgb(94 252 184 / 0.08) 0%, transparent 45%);
+  }
+
+  html.dark body {
+    background-image:
+      radial-gradient(circle at 12% 22%, rgb(255 106 88 / 0.1) 0%, transparent 42%),
+      radial-gradient(circle at 88% 12%, rgb(255 85 168 / 0.08) 0%, transparent 38%),
+      radial-gradient(circle at 50% 92%, rgb(78 240 176 / 0.06) 0%, transparent 48%);
   }
 
   ::selection {

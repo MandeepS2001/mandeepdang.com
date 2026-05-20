@@ -1,2 +1,35 @@
 # mandeepdang.com
-For the Resume portfolio
+
+Personal portfolio (Next.js App Router).
+
+## Security (production)
+
+Set these in your host (e.g. Vercel → Settings → Environment Variables):
+
+| Variable | Notes |
+|----------|--------|
+| `ADMIN_SECRET` | Random string, **at least 16 characters**. Signs the admin session cookie. |
+| `ADMIN_USERNAME` | Admin login username (no default in production). |
+| `ADMIN_PASSWORD` | Strong password, **at least 8 characters** (no default in production). |
+
+Without them, `/admin` login returns **503** and content APIs stay locked down.
+
+Copy `.env.example` to `.env.local` for local dev. Defaults exist only when `NODE_ENV !== "production"`.
+
+## Deploy
+
+Connect the repo to Vercel, add the env vars above, and deploy. Admin file uploads write under `public/photos/` — on serverless hosts that filesystem is ephemeral; prefer committing images or using external storage for production.
+
+## Guestbook & reactions
+
+- **`/guestbook`** — visitors post messages (honeypot + rate limit). **`data/guestbook.json`** stores entries; approve/remove in **Admin → Guestbook**.
+- **Journal reactions** — emoji tallies in **`data/reactions.json`**; one vote per emoji per post per browser (HttpOnly cookie). On Vercel, counts reset unless you persist that file (e.g. commit after local moderation) or move storage to KV/Blob later.
+- **RSS** — subscribe at **`/feed.xml`**. Set **`NEXT_PUBLIC_SITE_URL`** for correct absolute links in the feed and metadata.
+
+## Dark mode
+
+Moon/sun toggle in the nav; preference is saved in **`localStorage`**. Uses the `html.dark` class and CSS variables in `globals.css`.
+
+## Featured project
+
+Choose **Featured on home** in **Admin → Projects**; copy labels live under **Admin → Vibes** (guestbook + featured section titles).

@@ -12,8 +12,38 @@ export function AdminProjectsTab({ content, onChange }: Props) {
   const patch = <K extends keyof SiteContent>(key: K, value: SiteContent[K]) =>
     onChange({ ...content, [key]: value });
 
+  const names = content.projects.map((p) => p.name);
+
   return (
-    <Section
+    <div className="flex flex-col gap-8">
+      <Section title="Featured on home">
+        <p className="mb-3 text-sm opacity-70">
+          Pick one project to spotlight above the grid (optional).
+        </p>
+        <label className="block">
+          <span className="text-sm font-bold">Featured project</span>
+          <select
+            className="mt-1 w-full max-w-md rounded-xl border-4 border-ink bg-white px-4 py-3 font-bold outline-none focus:bg-lemon/30"
+            value={content.featuredProjectName ?? ""}
+            onChange={(e) => {
+              const v = e.target.value;
+              onChange({
+                ...content,
+                featuredProjectName: v === "" ? undefined : v,
+              });
+            }}
+          >
+            <option value="">None</option>
+            {names.map((n) => (
+              <option key={n} value={n}>
+                {n}
+              </option>
+            ))}
+          </select>
+        </label>
+      </Section>
+
+      <Section
       title="Projects"
       onAdd={() =>
         patch("projects", [
@@ -84,5 +114,6 @@ export function AdminProjectsTab({ content, onChange }: Props) {
         </Card>
       ))}
     </Section>
+    </div>
   );
 }

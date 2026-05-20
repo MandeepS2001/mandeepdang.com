@@ -3,6 +3,7 @@ import { cookies } from "next/headers";
 import fs from "fs";
 import path from "path";
 import { verifySessionToken } from "@/lib/auth";
+import { matchesDeclaredImageType } from "@/lib/image-bytes";
 
 const PHOTOS_DIR = path.join(process.cwd(), "public/photos");
 const MAX_SIZE = 5 * 1024 * 1024; // 5MB
@@ -32,14 +33,22 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "File too large (max 5MB)" }, { status: 400 });
   }
 
+  const buffer = Buffer.from(await file.arrayBuffer());
+  if (!matchesDeclaredImageType(buffer, file.type)) {
+    return NextResponse.json(
+      { error: "File content does not match image type" },
+      { status: 400 },
+    );
+  }
+
   if (!fs.existsSync(PHOTOS_DIR)) {
     fs.mkdirSync(PHOTOS_DIR, { recursive: true });
   }
 
-  const safeName = file.name.replace(/[^a-zA-Z0-9.-]/g, "_");
+  const base = path.basename(file.name.replace(/[^a-zA-Z0-9.-]/g, "_"));
+  const safeName = base.length > 0 ? base : "upload";
   const filename = `${Date.now()}-${safeName}`;
   const filepath = path.join(PHOTOS_DIR, filename);
-  const buffer = Buffer.from(await file.arrayBuffer());
   fs.writeFileSync(filepath, buffer);
 
   return NextResponse.json({ url: `/photos/${filename}` });

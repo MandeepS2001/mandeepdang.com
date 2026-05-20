@@ -4,12 +4,14 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { ThemeToggle } from "@/components/ThemeProvider";
 
 const links = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },
   { href: "/resume", label: "Resume" },
   { href: "/journal", label: "Journal" },
+  { href: "/guestbook", label: "Guestbook" },
   { href: "/games", label: "Games" },
 ];
 
@@ -18,8 +20,8 @@ export function Nav() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 px-4 py-4 md:px-8">
-      <nav className="mx-auto flex max-w-6xl items-center justify-between rounded-2xl border-4 border-ink bg-white/90 px-4 py-3 shadow-[6px_6px_0_0_#0f0f1a] backdrop-blur-md md:px-6">
+    <header className="sticky top-0 z-50 px-4 pb-2 pt-[max(0.75rem,env(safe-area-inset-top))] sm:px-6 md:px-8">
+      <nav className="mx-auto flex max-w-6xl items-center justify-between rounded-2xl border-4 border-ink bg-white/90 px-4 py-3 shadow-[6px_6px_0_0_#0f0f1a] backdrop-blur-md dark:bg-ink/85 dark:shadow-[6px_6px_0_0_#f5f3ff]/30 md:px-6">
         <Link href="/" className="font-display text-xl font-extrabold tracking-tight md:text-2xl">
           MD<span className="text-coral">.</span>
         </Link>
@@ -44,14 +46,17 @@ export function Nav() {
           })}
         </ul>
 
-        <button
-          type="button"
-          className="sticker-sm rounded-xl bg-lemon px-3 py-2 font-bold md:hidden"
-          onClick={() => setOpen(!open)}
-          aria-label="Toggle menu"
-        >
-          {open ? "✕" : "☰"}
-        </button>
+        <div className="flex items-center gap-2">
+          <ThemeToggle />
+          <button
+            type="button"
+            className="sticker-sm rounded-xl bg-lemon px-3 py-2 font-bold md:hidden"
+            onClick={() => setOpen(!open)}
+            aria-label="Toggle menu"
+          >
+            {open ? "✕" : "☰"}
+          </button>
+        </div>
       </nav>
 
       <AnimatePresence>
@@ -60,7 +65,7 @@ export function Nav() {
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
-            className="mx-auto mt-2 max-w-6xl rounded-2xl border-4 border-ink bg-white p-4 shadow-[6px_6px_0_0_#0f0f1a] md:hidden"
+            className="mx-auto mt-2 max-w-6xl rounded-2xl border-4 border-ink bg-white p-4 shadow-[6px_6px_0_0_#0f0f1a] dark:bg-ink/90 md:hidden"
           >
             <ul className="flex flex-col gap-2">
               {links.map((link) => (

@@ -90,6 +90,14 @@ export type FeedPost = {
   body?: string;
 };
 
+/** Feed post + server-merged reaction tallies for the journal UI. */
+export type FeedPostWithReactions = FeedPost & {
+  reactionCounts: Record<string, number>;
+};
+
+export const JOURNAL_REACTION_EMOJIS = ["🔥", "❤️", "👏", "😂", "🚀"] as const;
+export type JournalReactionEmoji = (typeof JOURNAL_REACTION_EMOJIS)[number];
+
 export type FunMetric = {
   label: string;
   value: string;
@@ -112,11 +120,23 @@ export type SiteCopy = {
   availabilityLabel: string;
   aboutParagraph1: string;
   aboutParagraph2: string;
+  guestbookTitle: string;
+  guestbookSubtitle: string;
+  featuredProjectTitle: string;
 };
 
 export type HotTake = {
   text: string;
   emoji: string;
+};
+
+export type GuestbookEntry = {
+  id: string;
+  name: string;
+  message: string;
+  createdAt: string;
+  approved: boolean;
+  ipHash?: string;
 };
 
 export type Pillar = {
@@ -142,6 +162,8 @@ export type SiteContent = {
   photos: Photo[];
   journalProfile: JournalProfile;
   feedPosts: FeedPost[];
+  /** Matches `Project.name` to spotlight on the home page (optional). */
+  featuredProjectName?: string;
 };
 
 export const COLOR_OPTIONS = [

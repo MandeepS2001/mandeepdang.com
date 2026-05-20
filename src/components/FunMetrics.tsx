@@ -12,7 +12,7 @@ type Props = {
 export function FunMetrics({ title, subtitle, metrics }: Props) {
   return (
     <section className="mt-20">
-      <h2 className="font-display text-4xl font-extrabold md:text-5xl">{title}</h2>
+      <h2 className="font-display text-3xl font-extrabold sm:text-4xl md:text-5xl">{title}</h2>
       <p className="mt-2 max-w-xl text-lg opacity-70">{subtitle}</p>
       <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {metrics.map((metric, i) => (
@@ -26,7 +26,7 @@ export function FunMetrics({ title, subtitle, metrics }: Props) {
             className={`sticker rounded-3xl p-6 ${metric.color}`}
           >
             <span className="text-4xl">{metric.emoji}</span>
-            <p className="font-display mt-4 text-4xl font-extrabold leading-none md:text-5xl">
+            <p className="font-display mt-4 text-3xl font-extrabold leading-none sm:text-4xl md:text-5xl">
               {metric.value}
             </p>
             <p className="mt-3 font-bold leading-snug">{metric.label}</p>

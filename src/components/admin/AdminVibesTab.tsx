@@ -28,6 +28,9 @@ export function AdminVibesTab({ content, onChange }: Props) {
           <TextInput label="Projects title" value={content.copy.projectsTitle} onChange={(v) => setCopy("projectsTitle", v)} />
           <TextInput label="Projects subtitle" value={content.copy.projectsSubtitle} onChange={(v) => setCopy("projectsSubtitle", v)} />
           <TextInput label="Certs title" value={content.copy.certsTitle} onChange={(v) => setCopy("certsTitle", v)} />
+          <TextInput label="Guestbook page title" value={content.copy.guestbookTitle} onChange={(v) => setCopy("guestbookTitle", v)} />
+          <TextInput label="Guestbook subtitle" value={content.copy.guestbookSubtitle} onChange={(v) => setCopy("guestbookSubtitle", v)} />
+          <TextInput label="Featured project section title" value={content.copy.featuredProjectTitle} onChange={(v) => setCopy("featuredProjectTitle", v)} />
           <TextInput label="About journey title" value={content.copy.aboutJourneyTitle} onChange={(v) => setCopy("aboutJourneyTitle", v)} />
         </div>
         <div className="mt-4 grid gap-4">

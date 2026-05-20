@@ -3,17 +3,21 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import type { FeedPost, JournalProfile } from "@/lib/types";
+import { useRouter } from "next/navigation";
+import type { FeedPostWithReactions, JournalProfile } from "@/lib/types";
+import { JOURNAL_REACTION_EMOJIS } from "@/lib/types";
 
 type Props = {
-  post: FeedPost;
+  post: FeedPostWithReactions;
   profile: JournalProfile;
 };
 
 export function FeedPostCard({ post, profile }: Props) {
+  const router = useRouter();
   const [liked, setLiked] = useState(false);
   const [saved, setSaved] = useState(false);
   const [showHeart, setShowHeart] = useState(false);
+  const [reacting, setReacting] = useState<string | null>(null);
   const displayLikes = post.likeCount + (liked ? 1 : 0);
 
   const onDoubleTap = () => {
@@ -22,11 +26,25 @@ export function FeedPostCard({ post, profile }: Props) {
     setTimeout(() => setShowHeart(false), 700);
   };
 
+  const sendReaction = async (emoji: string) => {
+    setReacting(emoji);
+    try {
+      const res = await fetch("/api/reactions", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ postId: post.id, emoji }),
+      });
+      if (res.ok) router.refresh();
+    } finally {
+      setReacting(null);
+    }
+  };
+
   const typeLabel =
     post.type === "meme" ? "MEME" : post.type === "blog" ? "STORY" : null;
 
   return (
-    <article className="overflow-hidden rounded-2xl border-4 border-ink bg-white shadow-[6px_6px_0_0_#0f0f1a]">
+    <article className="overflow-hidden rounded-2xl border-4 border-ink bg-white shadow-[6px_6px_0_0_#0f0f1a] dark:bg-cream/5">
       <div className="flex items-center justify-between border-b border-ink/10 px-4 py-3">
         <div className="flex items-center gap-3">
           <span className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-ink bg-lemon text-lg">
@@ -74,6 +92,26 @@ export function FeedPostCard({ post, profile }: Props) {
         ) : null}
       </button>
 
+      <div className="flex flex-wrap items-center gap-3 border-b border-ink/10 px-3 py-2">
+        {JOURNAL_REACTION_EMOJIS.map((emoji) => {
+          const n = post.reactionCounts[emoji] ?? 0;
+          const busy = reacting === emoji;
+          return (
+            <button
+              key={emoji}
+              type="button"
+              disabled={busy}
+              onClick={() => void sendReaction(emoji)}
+              className="flex items-center gap-1 rounded-full border-2 border-ink/20 bg-white/80 px-2 py-1 text-sm font-bold transition hover:border-ink hover:bg-lemon/50 disabled:opacity-50 dark:bg-ink/20"
+              title="Tap once — one vote per device per emoji"
+            >
+              <span>{emoji}</span>
+              <span className="tabular-nums opacity-80">{n}</span>
+            </button>
+          );
+        })}
+      </div>
+
       <div className="flex items-center gap-4 px-4 pb-2 pt-3">
         <button
           type="button"
@@ -118,7 +156,7 @@ export function FeedPostCard({ post, profile }: Props) {
       {post.type === "blog" && post.slug ? (
         <Link
           href={`/journal/${post.slug}`}
-          className="mx-4 mb-3 inline-block text-sm font-bold text-ink/70 hover:text-magenta"
+          className="mx-4 mb-3 inline-block text-sm font-bold text-ink/70 hover:text-magenta dark:text-cream/80"
         >
           Read full story →
         </Link>
