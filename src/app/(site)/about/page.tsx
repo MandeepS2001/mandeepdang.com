@@ -13,7 +13,7 @@ export default function AboutPage() {
         accent="bg-lemon"
       />
 
-      <div className="sticker mb-16 rounded-3xl bg-white p-8 md:p-12">
+      <div className="sticker mb-16 rounded-3xl bg-white p-8 text-ink-fixed md:p-12 dark:border-cream/25 dark:bg-zinc-900 dark:text-zinc-100">
         <p className="text-xl leading-relaxed md:text-2xl">{copy.aboutParagraph1}</p>
         <p className="mt-6 text-lg leading-relaxed opacity-80">{copy.aboutParagraph2}</p>
       </div>
@@ -33,7 +33,9 @@ export default function AboutPage() {
         {pillars.map((card) => (
           <article
             key={card.title}
-            className={`sticker rounded-3xl p-6 ${card.color}`}
+            className={`sticker rounded-3xl p-6 ${card.color} ${
+              card.color.includes("magenta") ? "text-white" : "text-ink-fixed"
+            }`}
           >
             <span className="text-4xl">{card.emoji}</span>
             <h3 className="font-display mt-4 text-2xl font-extrabold">

@@ -61,7 +61,7 @@ export function ReactionGame() {
   const { text, bg } = labels[phase];
 
   return (
-    <div className="sticker rounded-3xl bg-white p-4 md:p-6">
+    <div className="sticker rounded-3xl bg-white p-4 text-ink-fixed md:p-6 dark:border-cream/25 dark:bg-zinc-900 dark:text-zinc-100">
       <p className="font-display text-2xl font-extrabold">Reaction ⚡</p>
       <p className="mt-1 text-sm opacity-70">
         Test your reflexes — click when the box turns green

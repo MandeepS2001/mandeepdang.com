@@ -39,7 +39,7 @@ export default function GuestbookPage() {
         ) : (
           <ul className="mt-6 flex flex-col gap-6">
             {entries.map((e) => (
-              <li key={e.id} className="sticker rounded-3xl bg-white p-6 md:p-8">
+              <li key={e.id} className="sticker rounded-3xl bg-white p-6 text-ink-fixed md:p-8 dark:border-cream/25 dark:bg-zinc-900 dark:text-zinc-100">
                 <p className="font-display text-xl font-extrabold">{e.name}</p>
                 <p className="mt-3 whitespace-pre-wrap leading-relaxed">{e.message}</p>
                 <p className="mt-4 text-xs font-bold uppercase tracking-wider opacity-40">

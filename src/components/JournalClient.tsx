@@ -50,7 +50,7 @@ export function JournalClient({ profile, feedPosts }: Props) {
             type="button"
             onClick={() => setFilter(f.id)}
             className={`shrink-0 rounded-full border-4 border-ink px-4 py-2 text-sm font-bold transition ${
-              filter === f.id ? "bg-ink text-white" : "bg-white hover:bg-lemon"
+              filter === f.id ? "bg-ink-fixed text-white" : "bg-white text-ink-fixed hover:bg-lemon dark:border-cream/25 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800"
             }`}
           >
             {f.emoji} {f.label}

@@ -74,7 +74,7 @@ export function BugSquashGame() {
   };
 
   return (
-    <div className="sticker rounded-3xl bg-ink p-4 text-cream md:p-6">
+    <div className="sticker rounded-3xl bg-ink-fixed p-4 text-zinc-100 md:p-6">
       <div className="mb-4 flex items-center justify-between">
         <p className="font-display text-2xl font-extrabold">Bug squash 🐛</p>
         <p className="font-bold">
@@ -117,7 +117,7 @@ export function BugSquashGame() {
       <button
         type="button"
         onClick={start}
-        className="mt-4 w-full rounded-xl border-4 border-cream bg-coral py-3 font-bold text-ink transition hover:-translate-y-1"
+        className="mt-4 w-full rounded-xl border-4 border-cream bg-coral py-3 font-bold text-ink-fixed transition hover:-translate-y-1"
       >
         {playing ? "Playing…" : ended ? "Play again" : "Play"}
       </button>

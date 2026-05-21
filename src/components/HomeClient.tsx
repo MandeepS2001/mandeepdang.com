@@ -48,7 +48,7 @@ export function HomeClient({
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
-          className="float absolute right-4 top-20 hidden rounded-2xl border-4 border-ink bg-lemon px-4 py-2 font-bold shadow-[4px_4px_0_0_#0f0f1a] md:block"
+          className="float absolute right-4 top-20 hidden rounded-2xl border-4 border-ink bg-lemon px-4 py-2 font-bold text-ink-fixed shadow-[4px_4px_0_0_#0f0f1a] md:block"
         >
           {copy.heroBadge}
         </motion.div>
@@ -72,13 +72,13 @@ export function HomeClient({
         <div className="mt-8 flex min-w-0 flex-wrap gap-3 sm:gap-4">
           <Link
             href="/resume"
-            className="sticker wiggle min-w-0 flex-1 rounded-2xl bg-ink px-6 py-3 text-center text-sm font-bold text-white transition hover:-translate-y-1 sm:flex-none sm:px-8 sm:py-4 sm:text-base"
+            className="sticker wiggle min-w-0 flex-1 rounded-2xl bg-ink-fixed px-6 py-3 text-center text-sm font-bold text-white transition hover:-translate-y-1 sm:flex-none sm:px-8 sm:py-4 sm:text-base"
           >
             View resume →
           </Link>
           <Link
             href="/about"
-            className="sticker wiggle min-w-0 flex-1 rounded-2xl bg-white px-6 py-3 text-center text-sm font-bold transition hover:-translate-y-1 sm:flex-none sm:px-8 sm:py-4 sm:text-base"
+            className="sticker wiggle min-w-0 flex-1 rounded-2xl bg-white px-6 py-3 text-center text-sm font-bold text-ink-fixed transition hover:-translate-y-1 sm:flex-none sm:px-8 sm:py-4 sm:text-base dark:border-cream/25 dark:bg-zinc-800 dark:text-zinc-100"
           >
             Follow the journey
           </Link>
@@ -95,7 +95,9 @@ export function HomeClient({
           >
             <Link
               href={link.href}
-              className={`sticker group flex h-full flex-col justify-between rounded-3xl p-6 transition hover:-translate-y-2 hover:shadow-[10px_10px_0_0_#0f0f1a] ${link.color}`}
+              className={`sticker group flex h-full flex-col justify-between rounded-3xl p-6 transition hover:-translate-y-2 hover:shadow-[10px_10px_0_0_#0f0f1a] dark:hover:shadow-[10px_10px_0_0_rgb(245_243_255/0.12)] ${link.color} ${
+                link.color.includes("magenta") ? "" : "text-ink-fixed"
+              }`}
             >
               <span className="text-4xl">{link.emoji}</span>
               <span className="font-display mt-8 text-2xl font-extrabold">
@@ -124,7 +126,9 @@ export function HomeClient({
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className={`sticker mt-8 rounded-3xl p-8 md:p-10 ${featuredProject.color}`}
+            className={`sticker mt-8 rounded-3xl p-8 md:p-10 ${featuredProject.color} ${
+              featuredProject.color.includes("magenta") ? "text-white" : "text-ink-fixed"
+            }`}
           >
             <p className="text-sm font-bold uppercase tracking-wide opacity-70">
               {featuredProject.stack}
@@ -138,7 +142,7 @@ export function HomeClient({
                 href={featuredProject.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-6 inline-block rounded-xl border-4 border-ink bg-white px-6 py-3 font-bold shadow-[4px_4px_0_0_#0f0f1a] transition hover:-translate-y-1 dark:bg-ink dark:text-cream"
+                className="mt-6 inline-block rounded-xl border-4 border-ink-fixed bg-white px-6 py-3 font-bold text-ink-fixed shadow-[4px_4px_0_0_#0f0f1a] transition hover:-translate-y-1 dark:border-cream/30 dark:bg-zinc-800 dark:text-zinc-100"
               >
                 Open project →
               </a>
@@ -157,7 +161,9 @@ export function HomeClient({
             <motion.article
               key={project.name}
               whileHover={{ rotate: i % 2 === 0 ? 1 : -1, scale: 1.02 }}
-              className={`sticker rounded-3xl p-6 ${project.color}`}
+              className={`sticker rounded-3xl p-6 ${project.color} ${
+                project.color.includes("magenta") ? "text-white" : "text-ink-fixed"
+              }`}
             >
               <p className="text-sm font-bold uppercase tracking-wide opacity-70">
                 {project.stack}
@@ -187,7 +193,7 @@ export function HomeClient({
         </Link>
       </section>
 
-      <section className="mt-24 rounded-3xl border-4 border-ink bg-ink p-8 text-cream md:p-12">
+      <section className="mt-24 rounded-3xl border-4 border-zinc-600 bg-ink-fixed p-8 text-zinc-100 md:p-12">
         <h2 className="font-display text-3xl font-extrabold md:text-4xl">
           {copy.certsTitle}
         </h2>
@@ -195,7 +201,7 @@ export function HomeClient({
           {certifications.map((cert) => (
             <li
               key={cert}
-              className="flex items-center gap-3 rounded-xl border-2 border-cream/20 px-4 py-3"
+              className="flex items-center gap-3 rounded-xl border-2 border-white/20 px-4 py-3 text-zinc-200"
             >
               <span>✓</span>
               <span className="font-medium">{cert}</span>

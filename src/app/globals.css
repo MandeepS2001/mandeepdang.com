@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant dark (.dark &);
 
 @theme {
   --color-coral: #ff5c4d;
@@ -10,6 +10,8 @@
   --color-sky: #5ec8fc;
   --color-ink: #0f0f1a;
   --color-cream: #fff8f0;
+  /* Always #0f0f1a — for text on white / pastel stickers when --color-ink flips in dark mode */
+  --color-ink-fixed: #0f0f1a;
   --font-display: var(--font-syne), system-ui, sans-serif;
   --font-body: var(--font-dm-sans), system-ui, sans-serif;
 }
@@ -17,6 +19,7 @@
 html.dark {
   --color-cream: #13131a;
   --color-ink: #f5f3ff;
+  /* ink-fixed stays #0f0f1a — do not override */
   --color-coral: #ff6a58;
   --color-magenta: #ff55a8;
   --color-lemon: #f2d85a;

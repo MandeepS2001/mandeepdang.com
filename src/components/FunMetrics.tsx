@@ -23,7 +23,9 @@ export function FunMetrics({ title, subtitle, metrics }: Props) {
             viewport={{ once: true }}
             transition={{ delay: i * 0.06 }}
             whileHover={{ rotate: i % 2 === 0 ? -1 : 1, scale: 1.02 }}
-            className={`sticker rounded-3xl p-6 ${metric.color}`}
+            className={`sticker rounded-3xl p-6 ${metric.color} ${
+              metric.color.includes("magenta") ? "text-white" : "text-ink-fixed"
+            }`}
           >
             <span className="text-4xl">{metric.emoji}</span>
             <p className="font-display mt-4 text-3xl font-extrabold leading-none sm:text-4xl md:text-5xl">

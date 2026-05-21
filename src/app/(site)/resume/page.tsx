@@ -34,7 +34,7 @@ export default function ResumePage() {
           {experience.map((job) => (
             <article
               key={`${job.company}-${job.role}`}
-              className="sticker rounded-3xl bg-white p-6 md:p-8"
+              className="sticker rounded-3xl bg-white p-6 text-ink-fixed md:p-8 dark:border-cream/25 dark:bg-zinc-900 dark:text-zinc-100"
             >
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>

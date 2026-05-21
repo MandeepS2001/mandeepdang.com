@@ -84,7 +84,7 @@ export function JourneyQuizGame() {
         </p>
       </div>
 
-      <div className="rounded-2xl border-4 border-ink bg-white p-6 text-center">
+      <div className="rounded-2xl border-4 border-ink bg-white p-6 text-center text-ink-fixed dark:border-cream/25 dark:bg-zinc-900 dark:text-zinc-100">
         <span className="text-6xl">{question.emoji}</span>
         <p className="mt-4 text-lg font-bold leading-snug">{question.clue}</p>
         {feedback === "correct" && (
@@ -101,10 +101,10 @@ export function JourneyQuizGame() {
         {OPTIONS.map((opt) => {
           const isPicked = picked === opt;
           const isAnswer = opt === question.answer;
-          let extra = "bg-white hover:bg-mint";
-          if (feedback && isPicked && isAnswer) extra = "bg-mint";
-          if (feedback && isPicked && !isAnswer) extra = "bg-coral";
-          if (feedback && !isPicked && isAnswer) extra = "bg-mint/60";
+          let extra = "bg-white text-ink-fixed hover:bg-mint dark:bg-zinc-800 dark:text-zinc-100 dark:hover:bg-zinc-700";
+          if (feedback && isPicked && isAnswer) extra = "bg-mint text-ink-fixed";
+          if (feedback && isPicked && !isAnswer) extra = "bg-coral text-ink-fixed";
+          if (feedback && !isPicked && isAnswer) extra = "bg-mint/60 text-ink-fixed";
 
           return (
             <button
@@ -123,7 +123,7 @@ export function JourneyQuizGame() {
       <button
         type="button"
         onClick={reset}
-        className="mt-4 w-full rounded-xl border-4 border-ink bg-white py-3 font-bold transition hover:-translate-y-1"
+        className="mt-4 w-full rounded-xl border-4 border-ink bg-white py-3 font-bold text-ink-fixed transition hover:-translate-y-1 dark:border-cream/25 dark:bg-zinc-800 dark:text-zinc-100"
       >
         Reset score
       </button>

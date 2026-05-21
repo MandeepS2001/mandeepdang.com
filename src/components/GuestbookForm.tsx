@@ -35,7 +35,7 @@ export function GuestbookForm() {
   return (
     <form
       onSubmit={onSubmit}
-      className="sticker relative max-w-xl rounded-3xl bg-lemon/40 p-6 md:p-8"
+      className="sticker relative max-w-xl rounded-3xl bg-lemon/40 p-6 text-ink-fixed md:p-8 dark:border-cream/20 dark:bg-zinc-900/60 dark:text-zinc-100"
     >
       <p className="font-display text-xl font-extrabold">Leave a message</p>
       <p className="mt-1 text-sm opacity-70">
@@ -54,12 +54,12 @@ export function GuestbookForm() {
       />
 
       {status === "ok" ? (
-        <p className="mt-4 rounded-xl border-4 border-ink bg-mint px-4 py-3 font-bold">
+        <p className="mt-4 rounded-xl border-4 border-ink bg-mint px-4 py-3 font-bold text-ink-fixed">
           Thanks! It&apos;s in the queue for review.
         </p>
       ) : null}
       {status === "err" && err ? (
-        <p className="mt-4 rounded-xl border-4 border-ink bg-coral px-4 py-3 font-bold">{err}</p>
+        <p className="mt-4 rounded-xl border-4 border-ink bg-coral px-4 py-3 font-bold text-ink-fixed">{err}</p>
       ) : null}
 
       <label className="mt-4 block">
@@ -69,7 +69,7 @@ export function GuestbookForm() {
           maxLength={48}
           value={name}
           onChange={(e) => setName(e.target.value)}
-          className="mt-1 w-full rounded-xl border-4 border-ink bg-white px-4 py-3 font-medium outline-none focus:bg-white/90"
+          className="mt-1 w-full rounded-xl border-4 border-ink bg-white px-4 py-3 font-medium text-ink-fixed outline-none focus:bg-white/90 dark:border-cream/25 dark:bg-zinc-800 dark:text-zinc-100"
         />
       </label>
       <label className="mt-4 block">
@@ -80,13 +80,13 @@ export function GuestbookForm() {
           rows={4}
           value={message}
           onChange={(e) => setMessage(e.target.value)}
-          className="mt-1 w-full resize-y rounded-xl border-4 border-ink bg-white px-4 py-3 font-medium outline-none focus:bg-white/90"
+          className="mt-1 w-full resize-y rounded-xl border-4 border-ink bg-white px-4 py-3 font-medium text-ink-fixed outline-none focus:bg-white/90 dark:border-cream/25 dark:bg-zinc-800 dark:text-zinc-100"
         />
       </label>
       <button
         type="submit"
         disabled={status === "loading"}
-        className="sticker mt-6 w-full rounded-2xl bg-ink py-3 font-bold text-white transition hover:-translate-y-0.5 disabled:opacity-50"
+        className="sticker mt-6 w-full rounded-2xl bg-ink-fixed py-3 font-bold text-white transition hover:-translate-y-0.5 disabled:opacity-50"
       >
         {status === "loading" ? "Sending…" : "Send to the wall"}
       </button>

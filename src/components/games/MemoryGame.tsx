@@ -78,7 +78,7 @@ export function MemoryGame() {
   };
 
   return (
-    <div className="sticker rounded-3xl bg-lemon p-4 md:p-6">
+    <div className="sticker rounded-3xl bg-lemon p-4 text-ink-fixed md:p-6">
       <div className="mb-4 flex items-center justify-between">
         <p className="font-display text-2xl font-extrabold">Memory 🧠</p>
         <p className="font-bold">Moves: {moves}</p>
@@ -92,7 +92,7 @@ export function MemoryGame() {
             disabled={card.matched}
             className={`flex aspect-square items-center justify-center rounded-xl border-4 border-ink text-3xl transition ${
               card.flipped || card.matched
-                ? "bg-white"
+                ? "bg-white text-ink-fixed"
                 : "bg-magenta text-white hover:scale-105"
             }`}
           >
@@ -108,7 +108,7 @@ export function MemoryGame() {
       <button
         type="button"
         onClick={reset}
-        className="mt-4 w-full rounded-xl border-4 border-ink bg-white py-3 font-bold transition hover:-translate-y-1"
+        className="mt-4 w-full rounded-xl border-4 border-ink bg-white py-3 font-bold text-ink-fixed transition hover:-translate-y-1 dark:border-cream/25 dark:bg-zinc-800 dark:text-zinc-100"
       >
         New game
       </button>

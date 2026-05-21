@@ -21,8 +21,11 @@ export function Nav() {
 
   return (
     <header className="sticky top-0 z-50 px-4 pb-2 pt-[max(0.75rem,env(safe-area-inset-top))] sm:px-6 md:px-8">
-      <nav className="mx-auto flex max-w-6xl items-center justify-between rounded-2xl border-4 border-ink bg-white/90 px-4 py-3 shadow-[6px_6px_0_0_#0f0f1a] backdrop-blur-md dark:bg-ink/85 dark:shadow-[6px_6px_0_0_#f5f3ff]/30 md:px-6">
-        <Link href="/" className="font-display text-xl font-extrabold tracking-tight md:text-2xl">
+      <nav className="mx-auto flex max-w-6xl items-center justify-between rounded-2xl border-4 border-ink bg-white/90 px-4 py-3 text-ink-fixed shadow-[6px_6px_0_0_#0f0f1a] backdrop-blur-md dark:border-cream/25 dark:bg-zinc-900/90 dark:text-zinc-100 dark:shadow-[6px_6px_0_0_rgb(245_243_255/0.12)] md:px-6">
+        <Link
+          href="/"
+          className="font-display text-xl font-extrabold tracking-tight text-ink-fixed dark:text-zinc-100 md:text-2xl"
+        >
           MD<span className="text-coral">.</span>
         </Link>
 
@@ -35,8 +38,8 @@ export function Nav() {
                   href={link.href}
                   className={`rounded-xl px-4 py-2 text-sm font-bold transition-all ${
                     active
-                      ? "bg-ink text-white"
-                      : "hover:bg-lemon hover:-translate-y-0.5"
+                      ? "bg-ink-fixed text-white dark:bg-lemon dark:text-ink-fixed"
+                      : "text-ink-fixed hover:bg-lemon hover:-translate-y-0.5 dark:text-zinc-200 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
                   }`}
                 >
                   {link.label}
@@ -50,7 +53,7 @@ export function Nav() {
           <ThemeToggle />
           <button
             type="button"
-            className="sticker-sm rounded-xl bg-lemon px-3 py-2 font-bold md:hidden"
+            className="sticker-sm rounded-xl bg-lemon px-3 py-2 font-bold text-ink-fixed md:hidden"
             onClick={() => setOpen(!open)}
             aria-label="Toggle menu"
           >
@@ -65,7 +68,7 @@ export function Nav() {
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
-            className="mx-auto mt-2 max-w-6xl rounded-2xl border-4 border-ink bg-white p-4 shadow-[6px_6px_0_0_#0f0f1a] dark:bg-ink/90 md:hidden"
+            className="mx-auto mt-2 max-w-6xl rounded-2xl border-4 border-ink bg-white p-4 text-ink-fixed shadow-[6px_6px_0_0_#0f0f1a] dark:border-cream/25 dark:bg-zinc-900 dark:text-zinc-100 md:hidden"
           >
             <ul className="flex flex-col gap-2">
               {links.map((link) => (
@@ -73,7 +76,7 @@ export function Nav() {
                   <Link
                     href={link.href}
                     onClick={() => setOpen(false)}
-                    className="block rounded-xl px-4 py-3 font-bold hover:bg-mint"
+                    className="block rounded-xl px-4 py-3 font-bold hover:bg-mint dark:hover:bg-zinc-800"
                   >
                     {link.label}
                   </Link>

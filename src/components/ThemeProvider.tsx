@@ -52,7 +52,7 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={toggle}
-      className="rounded-xl border-4 border-ink bg-white px-3 py-2 text-sm font-bold transition hover:bg-lemon dark:bg-cream/10 dark:hover:bg-cream/20"
+      className="rounded-xl border-4 border-ink bg-white px-3 py-2 text-sm font-bold text-ink-fixed transition hover:bg-lemon dark:border-cream/25 dark:bg-zinc-800 dark:text-zinc-100 dark:hover:bg-zinc-700"
       aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
       title={dark ? "Light mode" : "Dark mode"}
     >

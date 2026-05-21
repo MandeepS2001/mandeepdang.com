@@ -32,13 +32,13 @@ export default async function JournalPostPage({ params }: Props) {
       </Link>
       <div className="mt-8 flex items-center gap-3">
         <span className="text-5xl">{post.emoji}</span>
-        <span className="rounded-lg bg-lemon px-3 py-1 font-bold">STORY</span>
+        <span className="rounded-lg bg-lemon px-3 py-1 font-bold text-ink-fixed">STORY</span>
       </div>
       <h1 className="font-display mt-6 text-4xl font-extrabold md:text-5xl">
         {post.title}
       </h1>
       <p className="mt-2 text-sm opacity-60">{post.date}</p>
-      <div className="sticker mt-10 rounded-3xl bg-white p-8 md:p-10">
+      <div className="sticker mt-10 rounded-3xl bg-white p-8 text-ink-fixed md:p-10 dark:border-cream/25 dark:bg-zinc-900 dark:text-zinc-100">
         <div className="space-y-4 leading-relaxed">
           {paragraphs.map((para) => (
             <p key={para.slice(0, 40)}>{para}</p>

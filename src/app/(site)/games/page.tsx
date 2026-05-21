@@ -40,7 +40,9 @@ export default function GamesPage() {
             type="button"
             onClick={() => setActive(tab.id)}
             className={`shrink-0 rounded-xl border-4 border-ink px-4 py-2 text-sm font-bold transition sm:px-5 sm:text-base ${
-              active === tab.id ? "bg-ink text-white" : "bg-white hover:bg-lemon"
+              active === tab.id
+                ? "bg-ink-fixed text-white"
+                : "bg-white text-ink-fixed hover:bg-lemon dark:border-cream/25 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800"
             }`}
           >
             {tab.emoji} {tab.label}

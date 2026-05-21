@@ -44,7 +44,7 @@ export function FeedPostCard({ post, profile }: Props) {
     post.type === "meme" ? "MEME" : post.type === "blog" ? "STORY" : null;
 
   return (
-    <article className="overflow-hidden rounded-2xl border-4 border-ink bg-white shadow-[6px_6px_0_0_#0f0f1a] dark:bg-cream/5">
+    <article className="overflow-hidden rounded-2xl border-4 border-ink bg-white text-ink-fixed shadow-[6px_6px_0_0_#0f0f1a] dark:border-cream/20 dark:bg-zinc-900/80 dark:text-zinc-100 dark:shadow-[6px_6px_0_0_rgb(0_0_0/0.4)]">
       <div className="flex items-center justify-between border-b border-ink/10 px-4 py-3">
         <div className="flex items-center gap-3">
           <span className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-ink bg-lemon text-lg">
@@ -102,7 +102,7 @@ export function FeedPostCard({ post, profile }: Props) {
               type="button"
               disabled={busy}
               onClick={() => void sendReaction(emoji)}
-              className="flex items-center gap-1 rounded-full border-2 border-ink/20 bg-white/80 px-2 py-1 text-sm font-bold transition hover:border-ink hover:bg-lemon/50 disabled:opacity-50 dark:bg-ink/20"
+              className="flex items-center gap-1 rounded-full border-2 border-ink/20 bg-white/80 px-2 py-1 text-sm font-bold text-ink-fixed transition hover:border-ink hover:bg-lemon/50 disabled:opacity-50 dark:border-cream/20 dark:bg-zinc-800 dark:text-zinc-100 dark:hover:bg-zinc-700"
               title="Tap once — one vote per device per emoji"
             >
               <span>{emoji}</span>
@@ -156,7 +156,7 @@ export function FeedPostCard({ post, profile }: Props) {
       {post.type === "blog" && post.slug ? (
         <Link
           href={`/journal/${post.slug}`}
-          className="mx-4 mb-3 inline-block text-sm font-bold text-ink/70 hover:text-magenta dark:text-cream/80"
+          className="mx-4 mb-3 inline-block text-sm font-bold text-ink/70 hover:text-magenta dark:text-zinc-300"
         >
           Read full story →
         </Link>
