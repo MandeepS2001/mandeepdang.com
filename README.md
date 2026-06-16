@@ -26,6 +26,16 @@ Connect the repo to Vercel, add the env vars above, and deploy. Admin file uploa
 - **Journal reactions** — emoji tallies in **`data/reactions.json`**; one vote per emoji per post per browser (HttpOnly cookie). On Vercel, counts reset unless you persist that file (e.g. commit after local moderation) or move storage to KV/Blob later.
 - **RSS** — subscribe at **`/feed.xml`**. Set **`NEXT_PUBLIC_SITE_URL`** for correct absolute links in the feed and metadata.
 
+## NFC / digital card
+
+- **`/tap`** — hidden from the main nav; point your NFC tag at `https://<your-domain>/tap` (set **`NEXT_PUBLIC_SITE_URL`** so QR codes and the vCard use the right host).
+- **QR codes** — two high-contrast codes: **Portfolio** (main site) and **This card** (this `/tap` URL, including allowed query params).
+- **Copy** — email and phone rows include a **Copy** strip (clipboard API + `execCommand` fallback for older WebViews).
+- **Query params** (optional context banner + echoed only in the “This card” QR). Allowed keys: **`from`**, **`at`**, **`event`**. Values are sanitized (stripped tags, length cap). Example:  
+  `https://mandeepdang.com/tap?from=Monash%20careers%20fair`  
+  Shows a yellow context strip and encodes the same query on the “This card” QR so the next person sees the same context.
+- **`/tap/vcard`** — download contact (`.vcf`). Metadata on `/tap` uses **`noindex`** (URL is still public if shared).
+
 ## Dark mode
 
 Moon/sun toggle in the nav; preference is saved in **`localStorage`**. Uses the `html.dark` class and CSS variables in `globals.css`.

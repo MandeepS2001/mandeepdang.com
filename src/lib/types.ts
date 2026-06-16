@@ -6,6 +6,8 @@ export type SiteInfo = {
   location: string;
   linkedin: string;
   github: string;
+  /** e.g. https://www.instagram.com/username/ */
+  instagram?: string;
 };
 
 export type JourneyStop = {

@@ -159,6 +159,16 @@ export function AdminDashboard({
                 setContent({ ...content, site: { ...content.site, github: v } })
               }
             />
+            <TextInput
+              label="Instagram URL"
+              value={content.site.instagram ?? ""}
+              onChange={(v) =>
+                setContent({
+                  ...content,
+                  site: { ...content.site, instagram: v || undefined },
+                })
+              }
+            />
           </div>
         </Section>
       )}

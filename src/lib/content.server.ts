@@ -15,6 +15,9 @@ const DEFAULT_PROFILE = {
 export function getContent(): SiteContent {
   const raw = fs.readFileSync(CONTENT_PATH, "utf-8");
   const data = JSON.parse(raw) as SiteContent;
+  if (!data.site.instagram) {
+    data.site.instagram = "https://www.instagram.com/mandeep_sd/";
+  }
   if (!data.journalProfile) data.journalProfile = DEFAULT_PROFILE;
   if (!data.feedPosts) data.feedPosts = [];
   data.copy = {

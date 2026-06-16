@@ -59,6 +59,7 @@ export async function PUT(request: Request) {
   revalidatePath("/journal");
   revalidatePath("/games");
   revalidatePath("/admin");
+  revalidatePath("/tap");
   for (const post of body.journalPosts ?? []) {
     revalidatePath(`/journal/${post.slug}`);
   }
