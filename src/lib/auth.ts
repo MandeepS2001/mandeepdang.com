@@ -42,15 +42,15 @@ export type AdminCredentials = { username: string; password: string };
 export function getAdminCredentials(): AdminCredentials | null {
   if (isProd) {
     const username = process.env.ADMIN_USERNAME?.trim();
-    const password = process.env.ADMIN_PASSWORD;
+    const password = process.env.ADMIN_PASSWORD?.trim();
     if (!username || !password || password.length < 8) {
       return null;
     }
     return { username, password };
   }
   return {
-    username: process.env.ADMIN_USERNAME ?? "BigBootyMan",
-    password: process.env.ADMIN_PASSWORD ?? "iliketomoveitmoveit",
+    username: process.env.ADMIN_USERNAME?.trim() || "admin",
+    password: process.env.ADMIN_PASSWORD?.trim() || "local-dev-password",
   };
 }
 

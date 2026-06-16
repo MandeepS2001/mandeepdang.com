@@ -14,7 +14,9 @@ Set these in your host (e.g. Vercel → Settings → Environment Variables):
 
 Without them, `/admin` login returns **503** and content APIs stay locked down.
 
-Copy `.env.example` to `.env.local` for local dev. Defaults exist only when `NODE_ENV !== "production"`.
+**Important:** On **production** (e.g. Vercel), login **only** accepts `ADMIN_USERNAME` / `ADMIN_PASSWORD` from the host — there are **no** hard-coded production credentials.
+
+For **local** dev (`NODE_ENV !== "production"`), if you omit those env vars, the app falls back to **`admin` / `local-dev-password`** (override in `.env.local`). Copy `.env.example` to `.env.local` and set your own values when you prefer.
 
 ## Deploy
 
