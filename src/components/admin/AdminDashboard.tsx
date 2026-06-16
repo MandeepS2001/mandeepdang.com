@@ -67,20 +67,40 @@ export function AdminDashboard({
 
   return (
     <div className="pb-20">
-      <div className="sticky top-0 z-40 mb-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border-4 border-ink bg-white p-4 shadow-[6px_6px_0_0_#0f0f1a]">
+      <div className="sticky top-0 z-40 mb-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border-4 border-ink-fixed bg-white p-4 text-ink-fixed shadow-[6px_6px_0_0_#0f0f1a]">
         <div>
-          <p className="font-display text-2xl font-extrabold">Admin panel</p>
-          <p className="text-sm opacity-60">Edit everything, then save</p>
+          <p className="font-display text-2xl font-extrabold text-ink-fixed">Admin panel</p>
+          <p className="text-sm text-ink-fixed/60">Edit everything, then save</p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <a href="/" target="_blank" rel="noopener noreferrer" className="rounded-xl border-4 border-ink px-4 py-2 text-sm font-bold hover:bg-lemon">View site</a>
-          <button type="button" onClick={logout} className="rounded-xl border-4 border-ink px-4 py-2 text-sm font-bold hover:bg-coral/50">Log out</button>
-          <button type="button" onClick={save} disabled={saving} className="rounded-xl border-4 border-ink bg-mint px-6 py-2 font-bold hover:-translate-y-0.5 disabled:opacity-50">{saving ? "Saving…" : "Save all"}</button>
+          <a
+            href="/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-xl border-4 border-ink-fixed bg-white px-4 py-2 text-sm font-bold text-ink-fixed hover:bg-lemon"
+          >
+            View site
+          </a>
+          <button
+            type="button"
+            onClick={logout}
+            className="rounded-xl border-4 border-ink-fixed bg-white px-4 py-2 text-sm font-bold text-ink-fixed hover:bg-coral/50"
+          >
+            Log out
+          </button>
+          <button
+            type="button"
+            onClick={save}
+            disabled={saving}
+            className="rounded-xl border-4 border-ink-fixed bg-mint px-6 py-2 font-bold text-ink-fixed hover:-translate-y-0.5 disabled:opacity-50"
+          >
+            {saving ? "Saving…" : "Save all"}
+          </button>
         </div>
       </div>
 
       {message ? (
-        <p className="mb-6 rounded-xl border-4 border-ink bg-lemon px-4 py-3 font-bold">
+        <p className="mb-6 rounded-xl border-4 border-ink-fixed bg-lemon px-4 py-3 font-bold text-ink-fixed">
           {message}
         </p>
       ) : null}
@@ -91,8 +111,8 @@ export function AdminDashboard({
             key={t.id}
             type="button"
             onClick={() => setTab(t.id)}
-            className={`rounded-xl border-4 border-ink px-4 py-2 font-bold transition ${
-              tab === t.id ? "bg-ink text-white" : "bg-white hover:bg-lemon"
+            className={`rounded-xl border-4 border-ink-fixed px-4 py-2 font-bold text-ink-fixed transition ${
+              tab === t.id ? "bg-ink-fixed text-white" : "bg-white hover:bg-lemon"
             }`}
           >
             {t.emoji} {t.label}

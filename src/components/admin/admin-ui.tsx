@@ -1,7 +1,7 @@
 import { COLOR_OPTIONS } from "@/lib/types";
 
 const inputClass =
-  "mt-1 w-full rounded-xl border-4 border-ink px-3 py-2 font-medium outline-none focus:bg-lemon/30";
+  "mt-1 w-full rounded-xl border-4 border-ink-fixed bg-white px-3 py-2 font-medium text-ink-fixed caret-ink-fixed outline-none focus:bg-lemon/40";
 
 export function Field({
   label,
@@ -11,8 +11,8 @@ export function Field({
   children: React.ReactNode;
 }) {
   return (
-    <label className="block">
-      <span className="text-sm font-bold">{label}</span>
+    <label className="block text-ink-fixed">
+      <span className="text-sm font-bold text-ink-fixed">{label}</span>
       <div className="mt-1">{children}</div>
     </label>
   );
@@ -102,14 +102,14 @@ export function Section({
   addLabel?: string;
 }) {
   return (
-    <section className="sticker rounded-3xl bg-white p-6">
+    <section className="rounded-3xl border-4 border-ink-fixed bg-white p-6 shadow-[6px_6px_0_0_#0f0f1a]">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-        <h2 className="font-display text-2xl font-extrabold">{title}</h2>
+        <h2 className="font-display text-2xl font-extrabold text-ink-fixed">{title}</h2>
         {onAdd ? (
           <button
             type="button"
             onClick={onAdd}
-            className="rounded-xl border-4 border-ink bg-mint px-4 py-2 text-sm font-bold hover:-translate-y-0.5"
+            className="rounded-xl border-4 border-ink-fixed bg-mint px-4 py-2 text-sm font-bold text-ink-fixed hover:-translate-y-0.5"
           >
             + {addLabel}
           </button>
@@ -130,9 +130,9 @@ export function Card({
   children: React.ReactNode;
 }) {
   return (
-    <div className="rounded-2xl border-4 border-dashed border-ink/30 p-4">
+    <div className="rounded-2xl border-4 border-dashed border-ink-fixed/35 p-4">
       <div className="mb-3 flex items-center justify-between gap-2">
-        <p className="font-bold">{title}</p>
+        <p className="font-bold text-ink-fixed">{title}</p>
         {onRemove ? (
           <button
             type="button"

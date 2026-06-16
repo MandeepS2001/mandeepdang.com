@@ -17,13 +17,13 @@ export function AdminProjectsTab({ content, onChange }: Props) {
   return (
     <div className="flex flex-col gap-8">
       <Section title="Featured on home">
-        <p className="mb-3 text-sm opacity-70">
+        <p className="mb-3 text-sm text-ink-fixed/70">
           Pick one project to spotlight above the grid (optional).
         </p>
-        <label className="block">
-          <span className="text-sm font-bold">Featured project</span>
+        <label className="block text-ink-fixed">
+          <span className="text-sm font-bold text-ink-fixed">Featured project</span>
           <select
-            className="mt-1 w-full max-w-md rounded-xl border-4 border-ink bg-white px-4 py-3 font-bold outline-none focus:bg-lemon/30"
+            className="mt-1 w-full max-w-md rounded-xl border-4 border-ink-fixed bg-white px-4 py-3 font-bold text-ink-fixed outline-none focus:bg-lemon/40"
             value={content.featuredProjectName ?? ""}
             onChange={(e) => {
               const v = e.target.value;

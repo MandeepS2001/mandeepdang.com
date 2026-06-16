@@ -70,9 +70,9 @@ export function AdminPhotosTab({
             }}
           />
           <div className="sm:col-span-2">
-            <p className="text-sm font-bold">Image</p>
+            <p className="text-sm font-bold text-ink-fixed">Image</p>
             {photo.image ? (
-              <div className="relative mt-2 aspect-video max-w-xs overflow-hidden rounded-xl border-4 border-ink">
+              <div className="relative mt-2 aspect-video max-w-xs overflow-hidden rounded-xl border-4 border-ink-fixed">
                 <Image
                   src={photo.image}
                   alt={photo.caption}
@@ -81,9 +81,9 @@ export function AdminPhotosTab({
                 />
               </div>
             ) : (
-              <p className="mt-1 text-sm opacity-60">No image — showing emoji on site</p>
+              <p className="mt-1 text-sm text-ink-fixed/60">No image — showing emoji on site</p>
             )}
-            <label className="mt-3 inline-block cursor-pointer rounded-xl border-4 border-ink bg-lemon px-4 py-2 text-sm font-bold hover:-translate-y-0.5">
+            <label className="mt-3 inline-block cursor-pointer rounded-xl border-4 border-ink-fixed bg-lemon px-4 py-2 text-sm font-bold text-ink-fixed hover:-translate-y-0.5">
               {uploading === i ? "Uploading…" : "Upload image"}
               <input
                 type="file"

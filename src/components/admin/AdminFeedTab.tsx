@@ -66,9 +66,9 @@ export function AdminFeedTab({ content, onChange, onUpload }: Props) {
       </Section>
 
       <div className="flex flex-wrap gap-2">
-        <button type="button" onClick={() => addPost("photo")} className="rounded-xl border-4 border-ink bg-mint px-4 py-2 font-bold">+ Photo</button>
-        <button type="button" onClick={() => addPost("meme")} className="rounded-xl border-4 border-ink bg-coral px-4 py-2 font-bold">+ Meme</button>
-        <button type="button" onClick={() => addPost("blog")} className="rounded-xl border-4 border-ink bg-lemon px-4 py-2 font-bold">+ Story</button>
+        <button type="button" onClick={() => addPost("photo")} className="rounded-xl border-4 border-ink-fixed bg-mint px-4 py-2 font-bold text-ink-fixed">+ Photo</button>
+        <button type="button" onClick={() => addPost("meme")} className="rounded-xl border-4 border-ink-fixed bg-coral px-4 py-2 font-bold text-ink-fixed">+ Meme</button>
+        <button type="button" onClick={() => addPost("blog")} className="rounded-xl border-4 border-ink-fixed bg-lemon px-4 py-2 font-bold text-ink-fixed">+ Story</button>
       </div>
 
       <Section title="Feed posts (newest first)">
@@ -114,12 +114,12 @@ export function AdminFeedTab({ content, onChange, onUpload }: Props) {
               patch("feedPosts", feedPosts);
             }} />
             <div className="sm:col-span-2">
-              <label className="block text-sm font-bold">
+              <label className="block text-sm font-bold text-ink-fixed">
                 Upload image / meme
                 <input
                   type="file"
                   accept="image/*"
-                  className="mt-1 block w-full text-sm"
+                  className="mt-1 block w-full text-sm text-ink-fixed file:mr-4 file:rounded-lg file:border-4 file:border-ink-fixed file:bg-lemon file:px-3 file:py-2 file:font-bold file:text-ink-fixed"
                   onChange={(e) => {
                     const file = e.target.files?.[0];
                     if (file) uploadFor(i, file);
