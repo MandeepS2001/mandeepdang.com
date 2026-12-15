@@ -220,8 +220,8 @@ export function HomeClient({
             <Link href="/resume" className="font-mono-label text-paper hover:text-amber">
               Full résumé →
             </Link>
-            <Link href="/journal" className="font-mono-label text-paper hover:text-amber">
-              Journal →
+            <Link href="/games" className="font-mono-label text-paper hover:text-amber">
+              Games →
             </Link>
             <a href={site.github} target="_blank" rel="noopener noreferrer" className="font-mono-label text-paper hover:text-amber">
               GitHub ↗

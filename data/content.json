@@ -23,8 +23,6 @@
     "availabilityLabel": "Hireability index: dangerously high",
     "aboutParagraph1": "I'm a graduate IT professional who builds things — full-stack apps, ServiceNow workflows, AI agents, and occasionally a website that doesn't look like it was designed by a printer from 1998.",
     "aboutParagraph2": "I recently wrapped my Master of Science in IT at Monash (Dec 2025), interned as a full-stack dev at ABBASS Group, and now work as a field technician at ITSOFT while keeping one foot firmly in software. My superpower? Translating between \"the business needs this yesterday\" and \"here's how we actually ship it.\"",
-    "guestbookTitle": "Wall of hype",
-    "guestbookSubtitle": "Drop a note — silly, serious, or suspiciously recruiter-shaped. Everything is moderated before it goes live.",
     "featuredProjectTitle": "Featured build"
   },
   "metrics": [
@@ -68,11 +66,26 @@
     }
   ],
   "hotTakes": [
-    { "text": "The best code is the code you don't have to explain at 2am", "emoji": "🌙" },
-    { "text": "ServiceNow tickets are just side quests with SLA timers", "emoji": "🎮" },
-    { "text": "Melbourne weather is harder to predict than prod outages", "emoji": "🌧️" },
-    { "text": "Every full-stack dev is just a backend dev in denial", "emoji": "🧑‍💻" },
-    { "text": "Trini doubles > every framework release notes", "emoji": "🇹🇹" }
+    {
+      "text": "The best code is the code you don't have to explain at 2am",
+      "emoji": "🌙"
+    },
+    {
+      "text": "ServiceNow tickets are just side quests with SLA timers",
+      "emoji": "🎮"
+    },
+    {
+      "text": "Melbourne weather is harder to predict than prod outages",
+      "emoji": "🌧️"
+    },
+    {
+      "text": "Every full-stack dev is just a backend dev in denial",
+      "emoji": "🧑‍💻"
+    },
+    {
+      "text": "Trini doubles > every framework release notes",
+      "emoji": "🇹🇹"
+    }
   ],
   "pillars": [
     {
@@ -302,175 +315,5 @@
     "Multi-Agent Systems with CrewAI (Coursera)",
     "Introduction to AI (Google)"
   ],
-  "featuredProjectName": "Udhaar",
-  "journalProfile": {
-    "username": "mandeepdang",
-    "displayName": "Mandeep Dang",
-    "bio": "India → Trinidad → Australia · IT, memes & Melbourne chaos",
-    "avatarEmoji": "😎",
-    "linkText": "mandeepdang.com"
-  },
-  "feedPosts": [
-    {
-      "id": "post-1",
-      "type": "photo",
-      "image": "/photos/1779110944085-IMG_7594.jpeg",
-      "caption": "Melbourne skyline hits different when you finally finish an assignment 🌆",
-      "location": "Melbourne, Australia",
-      "date": "2 days ago",
-      "likeCount": 128,
-      "hashtags": ["melbourne", "monash", "views"]
-    },
-    {
-      "id": "meme-1",
-      "type": "meme",
-      "emoji": "💀",
-      "color": "bg-ink",
-      "caption": "POV: user says \"the WiFi was working yesterday\"",
-      "date": "4 days ago",
-      "likeCount": 892,
-      "hashtags": ["fieldtech", "itlife", "meme"]
-    },
-    {
-      "id": "post-2",
-      "type": "photo",
-      "emoji": "📚",
-      "color": "bg-lemon",
-      "caption": "Study session @ Monash — caffeine levels: critical",
-      "location": "Clayton, VIC",
-      "date": "1 week ago",
-      "likeCount": 74,
-      "hashtags": ["studentlife", "mcs"]
-    },
-    {
-      "id": "meme-2",
-      "type": "meme",
-      "emoji": "🤡",
-      "color": "bg-coral",
-      "caption": "Me deploying on Friday vs me on Saturday morning",
-      "date": "1 week ago",
-      "likeCount": 1204,
-      "hashtags": ["devmemes", "deploy"]
-    },
-    {
-      "id": "blog-welcome",
-      "type": "blog",
-      "emoji": "👋",
-      "color": "bg-mint",
-      "slug": "welcome-to-my-corner",
-      "title": "Welcome to my corner of the internet",
-      "caption": "Finally building a site that's actually me — not just a PDF resume in a trench coat.",
-      "date": "May 2026",
-      "likeCount": 56,
-      "hashtags": ["intro", "portfolio"],
-      "body": "Finally building a site that's actually me — not just a PDF resume in a trench coat. Expect photos, rants, and questionable game scores."
-    },
-    {
-      "id": "post-3",
-      "type": "photo",
-      "emoji": "🏝️",
-      "color": "bg-coral",
-      "caption": "Trinidad memories — gyros, code & Caribbean sunsets",
-      "location": "Trinidad & Tobago",
-      "date": "Mar 2026",
-      "likeCount": 203,
-      "hashtags": ["trinidad", "throwback"]
-    },
-    {
-      "id": "meme-3",
-      "type": "meme",
-      "emoji": "☕",
-      "color": "bg-sky",
-      "caption": "ServiceNow incident priority 1 but it's just Outlook being Outlook",
-      "date": "Mar 2026",
-      "likeCount": 567,
-      "hashtags": ["servicenow", "relatable"]
-    },
-    {
-      "id": "blog-melbourne",
-      "type": "blog",
-      "emoji": "🇦🇺",
-      "color": "bg-sky",
-      "slug": "melbourne-chapter",
-      "title": "The Melbourne chapter",
-      "caption": "From Monash lectures to fixing printers in Clayton — plot twist in the best way.",
-      "date": "Apr 2026",
-      "likeCount": 91,
-      "hashtags": ["melbourne", "journey"],
-      "body": "From Monash lectures to ABBASS dashboards to fixing printers in Clayton — Australia has been a plot twist I didn't see coming (in the best way)."
-    },
-    {
-      "id": "post-4",
-      "type": "photo",
-      "emoji": "🇮🇳",
-      "color": "bg-mint",
-      "caption": "Home roots — where the curiosity started",
-      "location": "India",
-      "date": "2025",
-      "likeCount": 312,
-      "hashtags": ["india", "roots"]
-    }
-  ],
-  "journalPosts": [
-    {
-      "slug": "welcome-to-my-corner",
-      "title": "Welcome to my corner of the internet",
-      "date": "May 2026",
-      "tag": "Life",
-      "excerpt": "Finally building a site that's actually me — not just a PDF resume in a trench coat. Expect photos, rants, and questionable game scores.",
-      "body": "Finally building a site that's actually me — not just a PDF resume in a trench coat. Expect photos, rants, and questionable game scores.\n\nThis is your space. Use the admin panel at /admin to edit this post and add your own stories.",
-      "emoji": "👋"
-    },
-    {
-      "slug": "melbourne-chapter",
-      "title": "The Melbourne chapter",
-      "date": "Apr 2026",
-      "tag": "Journey",
-      "excerpt": "From Monash lectures to ABBASS dashboards to fixing printers in Clayton — Australia has been a plot twist I didn't see coming (in the best way).",
-      "body": "From Monash lectures to ABBASS dashboards to fixing printers in Clayton — Australia has been a plot twist I didn't see coming (in the best way).",
-      "emoji": "🇦🇺"
-    },
-    {
-      "slug": "trinidad-memories",
-      "title": "Gyros, code & Caribbean sunsets",
-      "date": "Mar 2026",
-      "tag": "Throwback",
-      "excerpt": "Running IT for a restaurant chain in Trinidad taught me more about real-world tech than any textbook ever could.",
-      "body": "Running IT for a restaurant chain in Trinidad taught me more about real-world tech than any textbook ever could.",
-      "emoji": "🌴"
-    }
-  ],
-  "photos": [
-    {
-      "caption": "Melbourne skyline",
-      "emoji": "🌆",
-      "color": "bg-sky",
-      "image": "/photos/1779110944085-IMG_7594.jpeg"
-    },
-    {
-      "caption": "Study session @ Monash",
-      "emoji": "📚",
-      "color": "bg-lemon"
-    },
-    {
-      "caption": "Trinidad memories",
-      "emoji": "🏝️",
-      "color": "bg-coral"
-    },
-    {
-      "caption": "India — home roots",
-      "emoji": "🇮🇳",
-      "color": "bg-mint"
-    },
-    {
-      "caption": "Coffee & code",
-      "emoji": "☕",
-      "color": "bg-magenta"
-    },
-    {
-      "caption": "Weekend adventures",
-      "emoji": "🥾",
-      "color": "bg-sky"
-    }
-  ]
+  "featuredProjectName": "Udhaar"
 }

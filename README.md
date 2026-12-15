@@ -20,13 +20,7 @@ For **local** dev (`NODE_ENV !== "production"`), if you omit those env vars, the
 
 ## Deploy
 
-Connect the repo to Vercel, add the env vars above, and deploy. Admin file uploads write under `public/photos/` — on serverless hosts that filesystem is ephemeral; prefer committing images or using external storage for production.
-
-## Guestbook & reactions
-
-- **`/guestbook`** — visitors post messages (honeypot + rate limit). **`data/guestbook.json`** stores entries; approve/remove in **Admin → Guestbook**.
-- **Journal reactions** — emoji tallies in **`data/reactions.json`**; one vote per emoji per post per browser (HttpOnly cookie). On Vercel, counts reset unless you persist that file (e.g. commit after local moderation) or move storage to KV/Blob later.
-- **RSS** — subscribe at **`/feed.xml`**. Set **`NEXT_PUBLIC_SITE_URL`** for correct absolute links in the feed and metadata.
+Connect the repo to Vercel, add the env vars above, and deploy. Admin file uploads (project screenshots) write under `public/photos/` — on serverless hosts that filesystem is ephemeral; prefer committing images or using external storage for production.
 
 ## NFC / digital card
 
@@ -44,4 +38,4 @@ Moon/sun toggle in the nav; preference is saved in **`localStorage`**. Uses the 
 
 ## Featured project
 
-Choose **Featured on home** in **Admin → Projects**; copy labels live under **Admin → Vibes** (guestbook + featured section titles).
+Choose **Featured on home** in **Admin → Projects**; copy labels live under **Admin → Vibes**.

@@ -26,11 +26,9 @@ export function Footer({ site }: { site: SiteInfo }) {
     { href: site.linkedin, label: "LinkedIn" },
     { href: site.github, label: "GitHub" },
     ...(site.instagram ? [{ href: site.instagram, label: "Instagram" }] : []),
-    { href: "/feed.xml", label: "RSS" },
   ];
   const around = [
-    { href: "/journal", label: "Journal" },
-    { href: "/guestbook", label: "Guestbook" },
+    { href: "/#now", label: "Now" },
     { href: "/games", label: "Games" },
     { href: "/resume", label: "Résumé" },
   ];

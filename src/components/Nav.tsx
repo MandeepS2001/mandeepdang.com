@@ -9,7 +9,7 @@ const links = [
   { href: "/#story", label: "Story" },
   { href: "/#work", label: "Work" },
   { href: "/resume", label: "Résumé" },
-  { href: "/journal", label: "Journal" },
+  { href: "/games", label: "Games" },
 ];
 
 export function Nav() {

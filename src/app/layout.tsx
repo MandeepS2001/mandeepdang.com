@@ -37,11 +37,6 @@ export const metadata: Metadata = {
   description:
     "Graduate IT professional, full-stack developer, ServiceNow & AI enthusiast. India → Trinidad → Australia.",
   metadataBase: new URL(siteBase),
-  alternates: {
-    types: {
-      "application/rss+xml": `${siteBase}/feed.xml`,
-    },
-  },
   openGraph: {
     title: "Mandeep Dang",
     description: "A builder on a three-country journey — India, Trinidad & Tobago, Australia.",
