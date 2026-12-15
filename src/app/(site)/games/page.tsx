@@ -4,7 +4,7 @@ import { GamesClient } from "@/components/games/GamesClient";
 export const metadata: Metadata = {
   title: "Games",
   description:
-    "Seven small games built into mandeepdang.com: Meteor run, an atlas quiz of the 13 countries on my globe, a code typing race, and more.",
+    "Seven small games built into mandeepdang.com: Meteor run, an atlas quiz of the 21 countries on my globe, a code typing race, and more.",
   alternates: { canonical: "/games" },
 };
 

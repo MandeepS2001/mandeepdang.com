@@ -73,7 +73,7 @@ export function AtlasQuizGame() {
 
   return (
     <GameFrame
-      kicker="Quiz · the 13 countries on my globe"
+      kicker="Quiz · the 21 countries on my globe"
       title="Atlas"
       stats={[
         { label: "Score", value: q ? `${score}/${ROUND}` : "—" },
@@ -88,7 +88,7 @@ export function AtlasQuizGame() {
             ))}
           </div>
           <p className="font-serif text-3xl text-paper">
-            {done ? `${score} out of ${ROUND}` : "Ten questions. Thirteen countries."}
+            {done ? `${score} out of ${ROUND}` : "Ten questions. Twenty-one countries."}
           </p>
           <p className="max-w-sm text-sm text-paper/70">
             {done
