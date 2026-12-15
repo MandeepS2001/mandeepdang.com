@@ -46,6 +46,8 @@ export type Project = {
   desc: string;
   color: string;
   url?: string;
+  /** Screenshot served from /public, e.g. "/projects/udhaar.webp". */
+  image?: string;
 };
 
 export type JournalPost = {

@@ -225,10 +225,19 @@
   ],
   "projects": [
     {
+      "name": "DTToyz",
+      "stack": "Next.js · TypeScript · E-commerce",
+      "desc": "Storefront and custom-order studio for a Melbourne 3D-printing business — custom prints, glowing lamps and squishy toys, with instant quotes and bulk orders for businesses.",
+      "url": "https://dttoyz.com.au",
+      "image": "/projects/dttoyz.webp",
+      "color": "bg-coral"
+    },
+    {
       "name": "Udhaar",
       "stack": "Next.js · TypeScript · PWA",
       "desc": "Shared money, shared moments — an installable app for keeping track of money between friends, so the friendship stays the product.",
       "url": "https://udhaar-mu.vercel.app",
+      "image": "/projects/udhaar.webp",
       "color": "bg-mint"
     },
     {
@@ -236,12 +245,14 @@
       "stack": "Next.js · TypeScript",
       "desc": "A brutally honest personal finance assistant for Australians — no spreadsheets, no manual expense tracking, just what you can actually afford.",
       "url": "https://my-khata-psi.vercel.app",
+      "image": "/projects/mykhata.webp",
       "color": "bg-lemon"
     },
     {
       "name": "DANG IT.",
       "stack": "Next.js · PWA",
       "desc": "A personal wellbeing app built for a better me: feel good, live better, conquer your day.",
+      "image": "/projects/dangit.webp",
       "color": "bg-coral"
     },
     {
@@ -254,7 +265,8 @@
       "name": "InvaStop",
       "stack": "Data Viz · Dashboards",
       "desc": "Environmental risk-prediction platform for ecological decisions.",
-      "url": "https://www.invastop.vercel.app",
+      "url": "https://invastop.vercel.app",
+      "image": "/projects/invastop.webp",
       "color": "bg-mint"
     },
     {
@@ -268,6 +280,7 @@
       "stack": "React · MongoDB",
       "desc": "Business brokers platform with live datasets.",
       "url": "https://www.abbass.com.au",
+      "image": "/projects/abbass.webp",
       "color": "bg-coral"
     },
     {

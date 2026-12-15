@@ -90,6 +90,15 @@ export function AdminProjectsTab({ content, onChange }: Props) {
               patch("projects", projects);
             }}
           />
+          <TextInput
+            label="Screenshot path (optional, e.g. /projects/name.webp)"
+            value={project.image ?? ""}
+            onChange={(v) => {
+              const projects = [...content.projects];
+              projects[i] = { ...project, image: v || undefined };
+              patch("projects", projects);
+            }}
+          />
           <ColorSelect
             label="Color"
             value={project.color}

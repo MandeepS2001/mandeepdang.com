@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import type { Project, SiteCopy, SiteInfo, SkillGroup } from "@/lib/types";
@@ -30,6 +31,78 @@ function SectionHead({ kicker, title, sub }: { kicker: string; title: string; su
   );
 }
 
+function hostOf(url?: string) {
+  if (!url) return "private build";
+  try {
+    return new URL(url).host.replace(/^www\./, "");
+  } catch {
+    return url;
+  }
+}
+
+function ShowcaseCard({
+  project: p,
+  index,
+  featured,
+}: {
+  project: Project;
+  index: number;
+  featured: boolean;
+}) {
+  const body = (
+    <>
+      <div className="overflow-hidden rounded-xl border border-white/10 bg-panel shadow-[0_30px_80px_-30px_rgb(0_0_0/0.8)] transition-colors duration-300 group-hover:border-amber/40">
+        <div className="flex items-center gap-2 border-b border-white/10 px-4 py-2.5">
+          <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
+          <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
+          <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
+          <span className="font-mono-label ml-3 truncate normal-case tracking-normal text-muted">
+            {hostOf(p.url)}
+          </span>
+        </div>
+        <div className="relative aspect-[16/10] overflow-hidden">
+          <Image
+            src={p.image!}
+            alt={`Screenshot of ${p.name}`}
+            fill
+            sizes={featured ? "(min-width: 1152px) 1100px, 100vw" : "(min-width: 768px) 560px, 100vw"}
+            className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+          />
+        </div>
+      </div>
+      <div className="mt-6 grid grid-cols-[2.5rem_1fr] gap-x-4">
+        <span className="font-mono-label pt-3 text-muted">{pad(index)}</span>
+        <div>
+          <h3 className="font-serif text-3xl text-paper transition-colors group-hover:text-amber md:text-4xl">
+            {p.name}
+            {p.url && <span className="ml-2 text-xl text-muted group-hover:text-amber">↗</span>}
+            {featured && <span className="font-mono-label ml-3 align-middle text-amber">Featured</span>}
+          </h3>
+          <p className="mt-2 max-w-xl leading-relaxed text-paper/75">{p.desc}</p>
+          <p className="font-mono-label mt-3 text-muted">{p.stack}</p>
+        </div>
+      </div>
+    </>
+  );
+  return (
+    <motion.article
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.25 }}
+      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+      className={`group ${featured ? "md:col-span-2" : ""}`}
+    >
+      {p.url ? (
+        <a href={p.url} target="_blank" rel="noopener noreferrer" className="block">
+          {body}
+        </a>
+      ) : (
+        body
+      )}
+    </motion.article>
+  );
+}
+
 export function HomeClient({
   site,
   copy,
@@ -42,6 +115,8 @@ export function HomeClient({
   const ordered = featuredProject
     ? [featuredProject, ...projects.filter((p) => p.name !== featuredProject.name)]
     : projects;
+  const showcase = ordered.filter((p) => p.image);
+  const rest = ordered.filter((p) => !p.image);
 
   const intro =
     "Graduate IT professional — full-stack apps, ServiceNow workflows and AI agents. " +
@@ -58,47 +133,53 @@ export function HomeClient({
             title={copy.projectsTitle}
             sub={copy.projectsSubtitle}
           />
-          <ol className="border-t border-white/10">
-            {ordered.map((p, i) => {
-              const featured = p.name === featuredProject?.name;
-              const Row = (
-                <div className="grid grid-cols-[2.5rem_1fr] items-baseline gap-x-4 gap-y-1 py-6 md:grid-cols-[3rem_1.1fr_1.4fr_10rem_1.5rem] md:gap-6 md:py-8">
-                  <span className="font-mono-label text-muted">{pad(i + 1)}</span>
-                  <span className="font-serif text-3xl text-paper transition-colors group-hover:text-amber md:text-4xl">
-                    {p.name}
-                    {featured && (
-                      <span className="font-mono-label ml-3 align-middle text-amber">Featured</span>
-                    )}
-                  </span>
-                  <span className="col-start-2 text-paper/70 md:col-start-auto">{p.desc}</span>
-                  <span className="font-mono-label col-start-2 text-muted md:col-start-auto md:text-right">
-                    {p.stack}
-                  </span>
-                  <span className="hidden text-right text-muted transition-transform group-hover:translate-x-1 group-hover:text-amber md:block">
-                    {p.url ? "↗" : ""}
-                  </span>
-                </div>
-              );
-              return (
-                <motion.li
-                  key={p.name}
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.4 }}
-                  transition={{ duration: 0.5, delay: 0.04 * i }}
-                  className="group border-b border-white/10"
-                >
-                  {p.url ? (
-                    <a href={p.url} target="_blank" rel="noopener noreferrer" className="block">
-                      {Row}
-                    </a>
-                  ) : (
-                    Row
-                  )}
-                </motion.li>
-              );
-            })}
-          </ol>
+
+          <div className="grid gap-x-8 gap-y-16 md:grid-cols-2">
+            {showcase.map((p, i) => (
+              <ShowcaseCard
+                key={p.name}
+                project={p}
+                index={i + 1}
+                featured={p.name === featuredProject?.name}
+              />
+            ))}
+          </div>
+
+          {rest.length > 0 && (
+            <>
+              <p className="font-mono-label mb-2 mt-24 text-muted">More builds</p>
+              <ol className="border-t border-white/10">
+                {rest.map((p, i) => {
+                  const Row = (
+                    <div className="grid grid-cols-[2.5rem_1fr] items-baseline gap-x-4 gap-y-1 py-6 md:grid-cols-[3rem_1.1fr_1.4fr_10rem_1.5rem] md:gap-6">
+                      <span className="font-mono-label text-muted">{pad(showcase.length + i + 1)}</span>
+                      <span className="font-serif text-3xl text-paper transition-colors group-hover:text-amber">
+                        {p.name}
+                      </span>
+                      <span className="col-start-2 text-paper/70 md:col-start-auto">{p.desc}</span>
+                      <span className="font-mono-label col-start-2 text-muted md:col-start-auto md:text-right">
+                        {p.stack}
+                      </span>
+                      <span className="hidden text-right text-muted group-hover:text-amber md:block">
+                        {p.url ? "↗" : ""}
+                      </span>
+                    </div>
+                  );
+                  return (
+                    <li key={p.name} className="group border-b border-white/10">
+                      {p.url ? (
+                        <a href={p.url} target="_blank" rel="noopener noreferrer" className="block">
+                          {Row}
+                        </a>
+                      ) : (
+                        Row
+                      )}
+                    </li>
+                  );
+                })}
+              </ol>
+            </>
+          )}
         </section>
 
         <section id="toolkit" className="scroll-mt-24 pt-28 md:pt-40">
