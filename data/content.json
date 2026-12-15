@@ -225,6 +225,26 @@
   ],
   "projects": [
     {
+      "name": "Udhaar",
+      "stack": "Next.js · TypeScript · PWA",
+      "desc": "Shared money, shared moments — an installable app for keeping track of money between friends, so the friendship stays the product.",
+      "url": "https://udhaar-mu.vercel.app",
+      "color": "bg-mint"
+    },
+    {
+      "name": "MyKhata",
+      "stack": "Next.js · TypeScript",
+      "desc": "A brutally honest personal finance assistant for Australians — no spreadsheets, no manual expense tracking, just what you can actually afford.",
+      "url": "https://my-khata-psi.vercel.app",
+      "color": "bg-lemon"
+    },
+    {
+      "name": "DANG IT.",
+      "stack": "Next.js · PWA",
+      "desc": "A personal wellbeing app built for a better me: feel good, live better, conquer your day.",
+      "color": "bg-coral"
+    },
+    {
       "name": "BirdTag",
       "stack": "AWS · Python · REST",
       "desc": "Serverless media system with Lambda, S3, Cognito & Streamlit viz.",
