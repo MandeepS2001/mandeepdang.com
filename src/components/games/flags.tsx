@@ -1,4 +1,4 @@
-import { AE, AU, CA, CW, DE, GB, IN, MX, NL, PA, QA, TT, US } from "country-flag-icons/react/3x2";
+import { AE, AU, AW, BR, CA, CW, DE, GB, GD, GY, IN, KN, LC, MX, NL, PA, QA, SR, TT, US, VE } from "country-flag-icons/react/3x2";
 import type { FlagComponent } from "country-flag-icons/react/3x2";
 
 export type AtlasCountry = {
@@ -8,7 +8,7 @@ export type AtlasCountry = {
   Flag: FlagComponent;
 };
 
-/** The 13 countries on Mandeep's globe. SVG flags, because Windows doesn't draw flag emoji. */
+/** The 21 countries on Mandeep's globe. SVG flags, because Windows doesn't draw flag emoji. */
 export const ATLAS: AtlasCountry[] = [
   { code: "IN", name: "India", capital: "New Delhi", Flag: IN },
   { code: "TT", name: "Trinidad & Tobago", capital: "Port of Spain", Flag: TT },
@@ -18,6 +18,14 @@ export const ATLAS: AtlasCountry[] = [
   { code: "MX", name: "Mexico", capital: "Mexico City", Flag: MX },
   { code: "PA", name: "Panama", capital: "Panama City", Flag: PA },
   { code: "CW", name: "Curaçao", capital: "Willemstad", Flag: CW },
+  { code: "AW", name: "Aruba", capital: "Oranjestad", Flag: AW },
+  { code: "VE", name: "Venezuela", capital: "Caracas", Flag: VE },
+  { code: "GY", name: "Guyana", capital: "Georgetown", Flag: GY },
+  { code: "SR", name: "Suriname", capital: "Paramaribo", Flag: SR },
+  { code: "BR", name: "Brazil", capital: "Brasília", Flag: BR },
+  { code: "GD", name: "Grenada", capital: "St. George's", Flag: GD },
+  { code: "LC", name: "Saint Lucia", capital: "Castries", Flag: LC },
+  { code: "KN", name: "St Kitts & Nevis", capital: "Basseterre", Flag: KN },
   { code: "GB", name: "United Kingdom", capital: "London", Flag: GB },
   { code: "NL", name: "Netherlands", capital: "Amsterdam", Flag: NL },
   { code: "DE", name: "Germany", capital: "Berlin", Flag: DE },

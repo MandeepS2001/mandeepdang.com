@@ -171,6 +171,66 @@
       ]
     },
     {
+      "name": "Venezuela",
+      "coords": [
+        -66.6,
+        7.1
+      ],
+      "countryId": "862"
+    },
+    {
+      "name": "Guyana",
+      "coords": [
+        -58.9,
+        4.9
+      ],
+      "countryId": "328"
+    },
+    {
+      "name": "Suriname",
+      "coords": [
+        -55.9,
+        4.1
+      ],
+      "countryId": "740"
+    },
+    {
+      "name": "Brazil",
+      "coords": [
+        -51.9,
+        -10.8
+      ],
+      "countryId": "076"
+    },
+    {
+      "name": "Aruba",
+      "coords": [
+        -69.97,
+        12.52
+      ]
+    },
+    {
+      "name": "Grenada",
+      "coords": [
+        -61.68,
+        12.12
+      ]
+    },
+    {
+      "name": "Saint Lucia",
+      "coords": [
+        -60.98,
+        13.91
+      ]
+    },
+    {
+      "name": "St Kitts & Nevis",
+      "coords": [
+        -62.78,
+        17.34
+      ]
+    },
+    {
       "name": "United Kingdom",
       "coords": [
         -1.9,

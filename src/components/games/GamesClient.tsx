@@ -11,7 +11,7 @@ import { TypingGame } from "./TypingGame";
 
 const GAMES = [
   { id: "meteor", name: "Meteor run", blurb: "Dodge the belt, grab the stars", icon: "☄️", tag: "New", C: MeteorGame },
-  { id: "atlas", name: "Atlas", blurb: "Flags, capitals & my 13 countries", icon: "🌍", tag: "New", C: AtlasQuizGame },
+  { id: "atlas", name: "Atlas", blurb: "Flags, capitals & my 21 countries", icon: "🌍", tag: "New", C: AtlasQuizGame },
   { id: "typing", name: "Hot keys", blurb: "Type a line of code, fast", icon: "⌨️", tag: "New", C: TypingGame },
   { id: "comet", name: "Comet", blurb: "Snake, in orbit", icon: "✦", tag: "", C: SnakeGame },
   { id: "memory", name: "Constellations", blurb: "Find the eight pairs", icon: "🔭", tag: "", C: MemoryGame },

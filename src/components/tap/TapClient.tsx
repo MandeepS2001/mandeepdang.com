@@ -4,7 +4,6 @@ import Link from "next/link";
 import QRCode from "react-qr-code";
 import { motion, useReducedMotion } from "framer-motion";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Cosmos } from "@/components/Cosmos";
 
 export type TapSitePayload = {
   name: string;
@@ -147,7 +146,6 @@ export function TapClient({
 
   return (
     <div className="relative min-h-[100dvh] px-4 pb-[max(4rem,env(safe-area-inset-bottom))] pt-[max(2.5rem,env(safe-area-inset-top))] sm:px-6">
-      <Cosmos />
       <div className="relative mx-auto w-full max-w-md">
         {contextLabel ? (
           <p className="mb-5 rounded-full border border-amber/40 bg-amber/10 px-4 py-2 text-center text-sm text-paper" role="status">
