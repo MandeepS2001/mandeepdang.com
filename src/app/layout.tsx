@@ -36,8 +36,8 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Mandeep Dang — Full-stack developer in Melbourne",
-    template: "%s — Mandeep Dang",
+    default: "Mandeep Dang",
+    template: "%s · Mandeep Dang",
   },
   description,
   applicationName: "Mandeep Dang",
