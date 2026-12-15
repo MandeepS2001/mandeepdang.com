@@ -1,117 +1,118 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { GameFrame, PrimaryButton, shuffle, useBest } from "./kit";
 
-const CARDS = ["🇮🇳", "🇹🇹", "🇦🇺", "💻", "🎮", "☕", "🌴", "🎓"];
+const SYMBOLS = ["🪐", "☄️", "🌙", "🚀", "🛰️", "🌍", "👽", "🔭"];
 
-type Card = { id: number; emoji: string; flipped: boolean; matched: boolean };
+type Card = { id: number; symbol: string; open: boolean; matched: boolean };
 
-function shuffle<T>(arr: T[]): T[] {
-  const a = [...arr];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
-
-function buildDeck(): Card[] {
-  const pairs = [...CARDS, ...CARDS];
-  return shuffle(pairs).map((emoji, id) => ({
-    id,
-    emoji,
-    flipped: false,
-    matched: false,
-  }));
-}
+const buildDeck = (): Card[] =>
+  shuffle([...SYMBOLS, ...SYMBOLS]).map((symbol, id) => ({ id, symbol, open: false, matched: false }));
 
 export function MemoryGame() {
   const [cards, setCards] = useState<Card[]>([]);
   const [picked, setPicked] = useState<number[]>([]);
   const [moves, setMoves] = useState(0);
   const [won, setWon] = useState(false);
+  const [seconds, setSeconds] = useState(0);
+  const [running, setRunning] = useState(false);
+  const [best, submitBest] = useBest("memory", "min");
+  const timer = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  useEffect(() => setCards(buildDeck()), []);
 
   useEffect(() => {
-    setCards(buildDeck());
-  }, []);
+    if (!running) return;
+    timer.current = setInterval(() => setSeconds((s) => s + 1), 1000);
+    return () => {
+      if (timer.current) clearInterval(timer.current);
+    };
+  }, [running]);
 
   const reset = () => {
     setCards(buildDeck());
     setPicked([]);
     setMoves(0);
+    setSeconds(0);
     setWon(false);
+    setRunning(false);
   };
 
-  const flip = (index: number) => {
+  const flip = (i: number) => {
     if (won || picked.length >= 2) return;
-    const card = cards[index];
-    if (card.flipped || card.matched) return;
-
-    const next = cards.map((c, i) =>
-      i === index ? { ...c, flipped: true } : c,
-    );
+    const card = cards[i];
+    if (card.open || card.matched) return;
+    if (!running) setRunning(true);
+    const next = cards.map((c, j) => (j === i ? { ...c, open: true } : c));
     setCards(next);
-    const newPicked = [...picked, index];
-    setPicked(newPicked);
+    const nowPicked = [...picked, i];
+    setPicked(nowPicked);
+    if (nowPicked.length < 2) return;
 
-    if (newPicked.length === 2) {
-      setMoves((m) => m + 1);
-      const [a, b] = newPicked;
-      if (next[a].emoji === next[b].emoji) {
-        const matched = next.map((c, i) =>
-          i === a || i === b ? { ...c, matched: true } : c,
-        );
-        setCards(matched);
-        setPicked([]);
-        if (matched.every((c) => c.matched)) setWon(true);
-      } else {
-        setTimeout(() => {
-          setCards((c) =>
-            c.map((card, i) =>
-              i === a || i === b ? { ...card, flipped: false } : card,
-            ),
-          );
-          setPicked([]);
-        }, 700);
+    const total = moves + 1;
+    setMoves(total);
+    const [a, b] = nowPicked;
+    if (next[a].symbol === next[b].symbol) {
+      const matched = next.map((c, j) => (j === a || j === b ? { ...c, matched: true } : c));
+      setCards(matched);
+      setPicked([]);
+      if (matched.every((c) => c.matched)) {
+        setWon(true);
+        setRunning(false);
+        submitBest(total);
       }
+    } else {
+      setTimeout(() => {
+        setCards((cs) => cs.map((c, j) => (j === a || j === b ? { ...c, open: false } : c)));
+        setPicked([]);
+      }, 750);
     }
   };
 
   return (
-    <div className="sticker rounded-3xl bg-lemon p-4 text-ink-fixed md:p-6">
-      <div className="mb-4 flex items-center justify-between">
-        <p className="font-display text-2xl font-extrabold">Memory 🧠</p>
-        <p className="font-bold">Moves: {moves}</p>
+    <GameFrame
+      kicker="Memory · find the pairs"
+      title="Constellations"
+      stats={[
+        { label: "Moves", value: moves },
+        { label: "Time", value: `${seconds}s` },
+        { label: "Best", value: best ?? "—" },
+      ]}
+      footer={
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <p className="text-sm text-paper/70" role="status">
+            {won
+              ? `Sky mapped in ${moves} moves and ${seconds}s.${best === moves ? " That's your best." : ""}`
+              : "Fewest moves wins. Eight pairs hide in the dark."}
+          </p>
+          <PrimaryButton onClick={reset}>New sky</PrimaryButton>
+        </div>
+      }
+    >
+      <div className="mx-auto grid max-w-[420px] grid-cols-4 gap-2 sm:gap-3">
+        {cards.map((card, i) => {
+          const shown = card.open || card.matched;
+          return (
+            <button
+              key={card.id}
+              type="button"
+              onClick={() => flip(i)}
+              disabled={card.matched}
+              aria-label={shown ? card.symbol : "Hidden card"}
+              className={`flex aspect-square items-center justify-center rounded-xl border text-3xl transition duration-300 sm:text-4xl ${
+                card.matched
+                  ? "border-amber/40 bg-amber/10"
+                  : shown
+                    ? "border-white/25 bg-panel"
+                    : "border-white/10 bg-[radial-gradient(circle_at_30%_30%,rgba(143,162,255,0.18),transparent_60%),#0a1020] hover:border-amber/50"
+              }`}
+            >
+              {shown ? card.symbol : <span className="text-base text-paper/25">✦</span>}
+            </button>
+          );
+        })}
       </div>
-      <div className="grid grid-cols-4 gap-2">
-        {cards.map((card, i) => (
-          <button
-            key={card.id}
-            type="button"
-            onClick={() => flip(i)}
-            disabled={card.matched}
-            className={`flex aspect-square items-center justify-center rounded-xl border-4 border-ink text-3xl transition ${
-              card.flipped || card.matched
-                ? "bg-white text-ink-fixed"
-                : "bg-magenta text-white hover:scale-105"
-            }`}
-          >
-            {card.flipped || card.matched ? card.emoji : "?"}
-          </button>
-        ))}
-      </div>
-      {won && (
-        <p className="mt-4 text-center font-bold text-magenta">
-          You won in {moves} moves! 🎉
-        </p>
-      )}
-      <button
-        type="button"
-        onClick={reset}
-        className="mt-4 w-full rounded-xl border-4 border-ink bg-white py-3 font-bold text-ink-fixed transition hover:-translate-y-1 dark:border-cream/25 dark:bg-zinc-800 dark:text-zinc-100"
-      >
-        New game
-      </button>
-    </div>
+    </GameFrame>
   );
 }
