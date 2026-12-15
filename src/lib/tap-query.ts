@@ -15,11 +15,17 @@ export function sanitizeTapParam(
   } catch {
     s = raw.replace(/\+/g, " ");
   }
+  // Only plain words survive: letters, numbers, spaces and a little punctuation.
+  // No URLs, domains, emails or symbols, so a crafted link can't put "Send money to
+  // bit.ly/x" or a fake phone number in the banner on my site.
   const cleaned = s
-    .replace(/<[^>]*>/g, "")
-    .replace(/[\u0000-\u001F\u007F]/g, "")
+    .normalize("NFKC")
+    .replace(/[^\p{L}\p{N} &'.,()!-]/gu, " ")
+    .replace(/\s+/g, " ")
     .trim()
     .slice(0, maxLen);
+  if (/[\p{L}\p{N}-]\.[\p{L}]{2,}/u.test(cleaned)) return null; // looks like a domain
+  if (/\d[\d ()-]{6,}/.test(cleaned)) return null; // looks like a phone number
   return cleaned.length > 0 ? cleaned : null;
 }
 

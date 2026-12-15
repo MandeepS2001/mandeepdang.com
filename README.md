@@ -8,15 +8,25 @@ Set these in your host (e.g. Vercel → Settings → Environment Variables):
 
 | Variable | Notes |
 |----------|--------|
-| `ADMIN_SECRET` | Random string, **at least 16 characters**. Signs the admin session cookie. |
+| `ADMIN_SECRET` | Random string, **at least 32 characters** (e.g. `openssl rand -base64 48`). Signs the admin session cookie. |
 | `ADMIN_USERNAME` | Admin login username (no default in production). |
-| `ADMIN_PASSWORD` | Strong password, **at least 8 characters** (no default in production). |
+| `ADMIN_PASSWORD` | Strong password, **at least 12 characters** (no default in production). |
 
 Without them, `/admin` login returns **503** and content APIs stay locked down.
 
 **Important:** On **production** (e.g. Vercel), login **only** accepts `ADMIN_USERNAME` / `ADMIN_PASSWORD` from the host — there are **no** hard-coded production credentials.
 
 For **local** dev (`NODE_ENV !== "production"`), if you omit those env vars, the app falls back to **`admin` / `local-dev-password`** (override in `.env.local`). Copy `.env.example` to `.env.local` and set your own values when you prefer.
+
+### What's protected
+
+- **Admin login:** constant-time credential check, 5 failed attempts per visitor (30 overall) per 15 minutes, 12-hour `__Host-` session cookie (HttpOnly, Secure, SameSite=Strict). Sessions are bound to the current credentials, so changing `ADMIN_USERNAME`, `ADMIN_PASSWORD` or `ADMIN_SECRET` signs everyone out.
+- **APIs:** every state-changing route rejects cross-site requests (Origin check), caps body size and returns `Cache-Control: no-store`.
+- **Content:** links must be `https://`, `mailto:`, `tel:` or site paths; images must be site paths. Unsafe values are rejected on save and stripped on read.
+- **Uploads:** type checked by file signature; the extension comes from the verified type and the name is randomised.
+- **Contact form:** honeypot, minimum fill time, 5 messages per visitor and 40 overall per hour; message contents are never logged.
+- **Headers:** strict CSP (same-origin only), HSTS with preload, frame denial, COOP, Permissions-Policy, no `X-Powered-By`. `/admin`, `/api` and `/tap` are `noindex`.
+- **Disclosure:** `/.well-known/security.txt`.
 
 ## Deploy
 
