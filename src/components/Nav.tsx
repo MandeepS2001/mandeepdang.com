@@ -28,7 +28,7 @@ export function Nav() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 pt-[env(safe-area-inset-top)] transition-colors duration-300 ${
+      className={`fixed inset-x-0 top-0 z-50 print:hidden pt-[env(safe-area-inset-top)] transition-colors duration-300 ${
         scrolled || open ? "border-b border-white/8 bg-night/70 backdrop-blur-lg" : "bg-transparent"
       }`}
     >

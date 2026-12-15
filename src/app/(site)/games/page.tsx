@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function GamesPage() {
   return (
-    <div className="mx-auto w-full max-w-6xl px-5 pb-24 pt-32 md:px-8">
+    <div className="pb-16 pt-10 md:pt-16">
       <header className="mb-12 max-w-2xl">
         <p className="font-mono-label text-amber">Arcade · seven games</p>
         <h1 className="font-serif mt-3 text-6xl leading-[0.95] text-paper md:text-7xl">

@@ -1,6 +1,15 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader } from "@/components/PageHeader";
+import { PrintButton } from "@/components/PrintButton";
 import { getContent } from "@/lib/content.server";
+
+export const metadata: Metadata = {
+  title: "Résumé",
+  description:
+    "Mandeep Dang's experience, education, projects and skills: full-stack development, ServiceNow, cloud and AI. Monash MSc IT, Melbourne.",
+  alternates: { canonical: "/resume" },
+};
 
 function Block({ label, children }: { label: string; children: React.ReactNode }) {
   return (
@@ -17,13 +26,25 @@ export default function ResumePage() {
     <>
       <PageHeader title="Résumé" subtitle="The professional cut" />
 
-      <div className="mb-14 flex flex-wrap items-center gap-x-8 gap-y-3 text-paper/80">
+      <div className="print-only mb-8">
+        <h1 className="font-serif text-5xl text-paper">{site.name}</h1>
+        <p className="mt-2 text-paper/80">
+          {site.email} · {site.phone} · {site.location}
+        </p>
+        <p className="text-paper/80">
+          {site.linkedin.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")} ·{" "}
+          {site.github.replace(/^https?:\/\//, "")} · mandeepdang.com
+        </p>
+      </div>
+
+      <div className="mb-14 flex flex-wrap items-center gap-x-8 gap-y-3 text-paper/80 print:hidden">
         <a
           href={`mailto:${site.email}?subject=Let's connect`}
           className="rounded-full bg-amber px-6 py-3 font-medium text-night transition hover:bg-[#ffbf63]"
         >
           Get in touch →
         </a>
+        <PrintButton />
         <span className="font-mono-label">{site.location}</span>
         <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="font-mono-label hover:text-amber">
           {site.phone}
@@ -113,7 +134,7 @@ export default function ResumePage() {
         </ul>
       </Block>
 
-      <p className="border-t border-white/10 pt-10 text-muted">
+      <p className="border-t border-white/10 pt-10 text-muted print:hidden">
         Prefer the story version?{" "}
         <Link href="/#story" className="text-paper underline decoration-amber underline-offset-4 hover:text-amber">
           Follow the route on the globe

@@ -34,7 +34,7 @@ export function Footer({ site }: { site: SiteInfo }) {
   ];
 
   return (
-    <footer className="mt-32 border-t border-white/10 px-5 pb-[max(2.5rem,env(safe-area-inset-bottom))] pt-20 sm:px-8 lg:px-14">
+    <footer className="mt-32 print:hidden border-t border-white/10 px-5 pb-[max(2.5rem,env(safe-area-inset-bottom))] pt-20 sm:px-8 lg:px-14">
       <div className="mx-auto grid max-w-[90rem] gap-14 md:grid-cols-[1.6fr_1fr_1fr]">
         <div>
           <p className="font-mono-label text-muted">Get in touch</p>

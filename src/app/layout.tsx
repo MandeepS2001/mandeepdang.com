@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Instrument_Serif, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
+import { SITE_URL } from "@/lib/site-url";
 
 const serif = Instrument_Serif({
   subsets: ["latin"],
@@ -21,8 +22,8 @@ const mono = JetBrains_Mono({
   weight: ["400", "500"],
 });
 
-const siteBase =
-  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ?? "https://mandeepdang.com";
+const description =
+  "Mandeep Dang is a full-stack developer and IT professional in Melbourne, working across web apps, ServiceNow and AI — by way of India and Trinidad & Tobago.";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -33,15 +34,40 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "Mandeep Dang — Portfolio",
-  description:
-    "Graduate IT professional, full-stack developer, ServiceNow & AI enthusiast. India → Trinidad → Australia.",
-  metadataBase: new URL(siteBase),
-  openGraph: {
-    title: "Mandeep Dang",
-    description: "A builder on a three-country journey — India, Trinidad & Tobago, Australia.",
-    url: siteBase,
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "Mandeep Dang — Full-stack developer in Melbourne",
+    template: "%s — Mandeep Dang",
   },
+  description,
+  applicationName: "Mandeep Dang",
+  authors: [{ name: "Mandeep Dang", url: SITE_URL }],
+  creator: "Mandeep Dang",
+  keywords: [
+    "Mandeep Dang",
+    "full-stack developer",
+    "Melbourne developer",
+    "ServiceNow",
+    "Next.js",
+    "React",
+    "Monash University",
+    "portfolio",
+  ],
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "en_AU",
+    url: "/",
+    siteName: "Mandeep Dang",
+    title: "Mandeep Dang — Full-stack developer in Melbourne",
+    description: "A builder on a journey from India to Trinidad & Tobago to Melbourne. Projects, résumé and a few games.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Mandeep Dang — Full-stack developer in Melbourne",
+    description: "A builder on a journey from India to Trinidad & Tobago to Melbourne.",
+  },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } },
 };
 
 export default function RootLayout({
