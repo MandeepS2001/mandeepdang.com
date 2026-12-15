@@ -317,6 +317,22 @@
       "note": "VP Student Council · Honour Roll 2018–2020"
     }
   ],
+  "now": {
+    "updated": "December 2026",
+    "items": [
+      {
+        "title": "DANG IT.",
+        "status": "Building",
+        "text": "A personal wellbeing app built for a better me — feel good, live better, conquer your day. It runs on-device first, so your information stays in your own browser."
+      },
+      {
+        "title": "DTToyz",
+        "status": "Shipping",
+        "url": "https://dttoyz.com.au",
+        "text": "Growing the storefront and custom-order flow for a Melbourne 3D-printing studio: custom prints, glowing lamps, squishy toys and branded runs for businesses."
+      }
+    ]
+  },
   "projects": [
     {
       "name": "DTToyz",

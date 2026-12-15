@@ -8,9 +8,11 @@ import { AdminJourneyTab } from "./AdminJourneyTab";
 import { AdminResumeTab } from "./AdminResumeTab";
 import { AdminProjectsTab } from "./AdminProjectsTab";
 import { AdminVibesTab } from "./AdminVibesTab";
+import { AdminNowTab } from "./AdminNowTab";
 
 const TABS = [
   { id: "site", label: "Site", emoji: "🏠" },
+  { id: "now", label: "Now", emoji: "🛰️" },
   { id: "vibes", label: "Vibes", emoji: "✨" },
   { id: "journey", label: "Journey", emoji: "🌍" },
   { id: "resume", label: "Resume", emoji: "📄" },
@@ -189,6 +191,7 @@ export function AdminDashboard({
         </Section>
       )}
 
+      {tab === "now" && <AdminNowTab content={content} onChange={setContent} />}
       {tab === "vibes" && (
         <AdminVibesTab content={content} onChange={setContent} />
       )}
