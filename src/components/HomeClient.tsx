@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import type { NowSection, Place, Project, SiteCopy, SiteInfo, SkillGroup } from "@/lib/types";
 import type { Chapter } from "@/lib/journey";
 import { JourneyScroll } from "./journey/JourneyScroll";
+import { ContactForm } from "./ContactForm";
 
 type Props = {
   site: SiteInfo;
@@ -281,6 +282,39 @@ export function HomeClient({
             <a href={site.github} target="_blank" rel="noopener noreferrer" className="font-mono-label text-paper hover:text-amber">
               GitHub ↗
             </a>
+          </div>
+        </section>
+
+        <section id="contact" className="scroll-mt-24 pt-28 md:pt-40">
+          <div className="grid gap-12 md:grid-cols-[1fr_1.35fr] md:gap-16">
+            <div>
+              <p className="font-mono-label text-amber">Contact</p>
+              <h2 className="font-serif mt-3 text-5xl leading-[0.95] text-paper md:text-6xl">
+                Let&apos;s build <em className="text-amber">something</em>.
+              </h2>
+              <p className="mt-5 max-w-sm leading-relaxed text-paper/75">
+                A role, a project, or a question about something here. Send a note and it lands
+                straight in my inbox.
+              </p>
+              <dl className="mt-8 space-y-4">
+                <div>
+                  <dt className="font-mono-label text-muted">Based in</dt>
+                  <dd className="mt-1 text-paper/85">{site.location}</dd>
+                </div>
+                <div>
+                  <dt className="font-mono-label text-muted">Elsewhere</dt>
+                  <dd className="mt-1 flex gap-4 text-paper/85">
+                    <a href={site.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-amber">
+                      LinkedIn ↗
+                    </a>
+                    <a href={site.github} target="_blank" rel="noopener noreferrer" className="hover:text-amber">
+                      GitHub ↗
+                    </a>
+                  </dd>
+                </div>
+              </dl>
+            </div>
+            <ContactForm email={site.email} />
           </div>
         </section>
       </div>

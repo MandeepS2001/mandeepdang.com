@@ -196,7 +196,7 @@ export function JourneyScroll({ site, chapters, places, intro, badge }: Props) {
               )}
               <div className="mt-8 flex flex-wrap gap-3">
                 <a
-                  href={`mailto:${site.email}`}
+                  href="#contact"
                   className="rounded-full bg-amber px-6 py-3 font-medium text-night transition hover:bg-[#ffbf63]"
                 >
                   Say hello →

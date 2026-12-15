@@ -55,7 +55,7 @@ export function Nav() {
           })}
           <li>
             <Link
-              href="/#next"
+              href="/#contact"
               className="font-mono-label rounded-full border border-amber/60 px-4 py-2 text-amber transition hover:bg-amber hover:text-night"
             >
               Contact
@@ -82,7 +82,7 @@ export function Nav() {
             exit={{ opacity: 0, height: 0 }}
             className="overflow-hidden px-5 md:hidden"
           >
-            {[...links, { href: "/#next", label: "Contact" }].map((link) => (
+            {[...links, { href: "/#contact", label: "Contact" }].map((link) => (
               <li key={link.href} className="border-t border-white/8">
                 <Link
                   href={link.href}
