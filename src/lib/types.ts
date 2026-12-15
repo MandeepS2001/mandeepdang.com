@@ -57,6 +57,8 @@ export type Place = {
   coords: [number, number];
   /** Short note, e.g. "Travel", "Family", "Work". */
   note?: string;
+  /** ISO 3166-1 numeric code, used to shade the country on the globe (e.g. "840"). */
+  countryId?: string;
 };
 
 export type NowItem = {

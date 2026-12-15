@@ -130,6 +130,87 @@
       "blurb": "Monash MSc IT, full-stack intern at ABBASS, field tech at ITSOFT, and building this very site from Melbourne."
     }
   ],
+  "places": [
+    {
+      "name": "United States",
+      "coords": [
+        -98.6,
+        39.8
+      ],
+      "countryId": "840"
+    },
+    {
+      "name": "Canada",
+      "coords": [
+        -106.3,
+        57.0
+      ],
+      "countryId": "124"
+    },
+    {
+      "name": "Mexico",
+      "coords": [
+        -102.5,
+        23.6
+      ],
+      "countryId": "484"
+    },
+    {
+      "name": "Panama",
+      "coords": [
+        -80.1,
+        8.5
+      ],
+      "countryId": "591"
+    },
+    {
+      "name": "Curaçao",
+      "coords": [
+        -68.99,
+        12.17
+      ]
+    },
+    {
+      "name": "United Kingdom",
+      "coords": [
+        -1.9,
+        52.6
+      ],
+      "countryId": "826"
+    },
+    {
+      "name": "Netherlands",
+      "coords": [
+        5.3,
+        52.2
+      ],
+      "countryId": "528"
+    },
+    {
+      "name": "Germany",
+      "coords": [
+        10.4,
+        51.1
+      ],
+      "countryId": "276"
+    },
+    {
+      "name": "Qatar",
+      "coords": [
+        51.2,
+        25.3
+      ],
+      "countryId": "634"
+    },
+    {
+      "name": "UAE",
+      "coords": [
+        54.4,
+        24.2
+      ],
+      "countryId": "784"
+    }
+  ],
   "skills": [
     {
       "group": "ServiceNow & Design",

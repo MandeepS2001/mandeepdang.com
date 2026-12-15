@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import type { Project, SiteCopy, SiteInfo, SkillGroup } from "@/lib/types";
+import type { NowSection, Place, Project, SiteCopy, SiteInfo, SkillGroup } from "@/lib/types";
 import type { Chapter } from "@/lib/journey";
 import { JourneyScroll } from "./journey/JourneyScroll";
 
@@ -11,6 +11,8 @@ type Props = {
   site: SiteInfo;
   copy: SiteCopy;
   chapters: Chapter[];
+  places: Place[];
+  now?: NowSection;
   projects: Project[];
   skills: SkillGroup[];
   certifications: string[];
@@ -107,6 +109,8 @@ export function HomeClient({
   site,
   copy,
   chapters,
+  places,
+  now,
   projects,
   skills,
   certifications,
@@ -124,7 +128,7 @@ export function HomeClient({
 
   return (
     <div className="-mt-24 mx-[calc(50%-50vw)]">
-      <JourneyScroll site={site} chapters={chapters} intro={intro} badge={copy.heroBadge} />
+      <JourneyScroll site={site} chapters={chapters} places={places} intro={intro} badge={copy.heroBadge} />
 
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <section id="work" className="scroll-mt-24 pt-28 md:pt-40">
