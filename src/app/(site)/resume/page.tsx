@@ -2,152 +2,121 @@ import Link from "next/link";
 import { PageHeader } from "@/components/PageHeader";
 import { getContent } from "@/lib/content.server";
 
+function Block({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <section className="grid gap-6 border-t border-white/10 py-12 md:grid-cols-[14rem_1fr] md:gap-10">
+      <h2 className="font-mono-label pt-2 text-amber">{label}</h2>
+      <div>{children}</div>
+    </section>
+  );
+}
+
 export default function ResumePage() {
-  const { experience, education, projects, skills, certifications, site } =
-    getContent();
+  const { experience, education, projects, skills, certifications, site } = getContent();
   return (
     <>
-      <PageHeader
-        title="Resume"
-        subtitle="Professional mode"
-        accent="bg-mint"
-      />
+      <PageHeader title="Résumé" subtitle="The professional cut" />
 
-      <div className="mb-12 flex flex-wrap gap-4">
+      <div className="mb-14 flex flex-wrap items-center gap-x-8 gap-y-3 text-paper/80">
         <a
           href={`mailto:${site.email}?subject=Let's connect`}
-          className="sticker rounded-xl bg-coral px-6 py-3 font-bold transition hover:-translate-y-1"
+          className="rounded-full bg-amber px-6 py-3 font-medium text-night transition hover:bg-[#ffbf63]"
         >
-          Hire me / Say hi
+          Get in touch →
         </a>
-        <span className="flex items-center gap-2 rounded-xl border-4 border-ink px-4 py-2 font-medium">
-          📍 {site.location}
-        </span>
-        <span className="flex min-w-0 max-w-full items-center gap-2 break-words rounded-xl border-4 border-ink px-4 py-2 font-medium">
-          📞 {site.phone}
-        </span>
+        <span className="font-mono-label">{site.location}</span>
+        <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="font-mono-label hover:text-amber">
+          {site.phone}
+        </a>
       </div>
 
-      <section className="mb-16">
-        <h2 className="font-display text-3xl font-extrabold">Experience</h2>
-        <div className="mt-6 flex flex-col gap-6">
+      <Block label="Experience">
+        <div className="space-y-12">
           {experience.map((job) => (
-            <article
-              key={`${job.company}-${job.role}`}
-              className="sticker rounded-3xl bg-white p-6 text-ink-fixed md:p-8 dark:border-cream/25 dark:bg-zinc-900 dark:text-zinc-100"
-            >
-              <div className="flex flex-wrap items-start justify-between gap-4">
-                <div>
-                  <h3 className="font-display text-2xl font-extrabold">
-                    {job.role}
-                  </h3>
-                  <p className="font-bold text-magenta">
-                    {job.company} · {job.location}
-                  </p>
-                </div>
-                <span className="rounded-xl border-4 border-ink bg-lemon px-3 py-1 text-sm font-bold">
-                  {job.period}
-                </span>
+            <article key={`${job.company}-${job.role}`}>
+              <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+                <h3 className="font-serif text-3xl text-paper md:text-4xl">{job.role}</h3>
+                <span className="font-mono-label text-muted">{job.period}</span>
               </div>
-              <ul className="mt-4 list-inside list-disc space-y-2 opacity-90">
+              <p className="mt-1 text-amber">
+                {job.company} <span className="text-muted">· {job.location}</span>
+              </p>
+              <ul className="mt-4 space-y-2 text-paper/80">
                 {job.highlights.map((h) => (
-                  <li key={h}>{h}</li>
+                  <li key={h} className="flex gap-3">
+                    <span className="mt-[0.7em] h-px w-3 shrink-0 bg-white/30" />
+                    {h}
+                  </li>
                 ))}
               </ul>
             </article>
           ))}
         </div>
-      </section>
+      </Block>
 
-      <section className="mb-16">
-        <h2 className="font-display text-3xl font-extrabold">Education</h2>
-        <div className="mt-6 grid gap-4 md:grid-cols-3">
+      <Block label="Education">
+        <div className="space-y-8">
           {education.map((edu) => (
-            <article
-              key={edu.school}
-              className="sticker rounded-3xl bg-sky p-6"
-            >
-              <span className="text-3xl">{edu.badge}</span>
-              <h3 className="font-display mt-2 text-xl font-extrabold">
-                {edu.school}
-              </h3>
-              <p className="mt-1 font-medium">{edu.degree}</p>
-              <p className="text-sm opacity-70">
-                {edu.location} · {edu.year}
+            <article key={edu.school}>
+              <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+                <h3 className="font-serif text-2xl text-paper md:text-3xl">{edu.degree}</h3>
+                <span className="font-mono-label text-muted">{edu.year}</span>
+              </div>
+              <p className="mt-1 text-paper/70">
+                {edu.school} <span className="text-muted">· {edu.location}</span>
               </p>
-              {edu.note && (
-                <p className="mt-2 text-sm font-bold">{edu.note}</p>
-              )}
+              {edu.note && <p className="mt-1 text-sm italic text-amber">{edu.note}</p>}
             </article>
           ))}
         </div>
-      </section>
+      </Block>
 
-      <section className="mb-16">
-        <h2 className="font-display text-3xl font-extrabold">Skills</h2>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <Block label="Skills">
+        <dl className="grid gap-6 sm:grid-cols-2">
           {skills.map((group) => (
-            <div
-              key={group.group}
-              className="rounded-2xl border-4 border-ink p-5"
-            >
-              <h3 className="font-bold text-magenta">{group.group}</h3>
-              <div className="mt-3 flex flex-wrap gap-2">
-                {group.items.map((item) => (
-                  <span
-                    key={item}
-                    className="rounded-lg bg-lemon/80 px-2 py-1 text-sm font-medium"
-                  >
-                    {item}
-                  </span>
-                ))}
-              </div>
+            <div key={group.group}>
+              <dt className="font-mono-label text-muted">{group.group}</dt>
+              <dd className="mt-2 text-paper/85">{group.items.join(" · ")}</dd>
             </div>
           ))}
-        </div>
-      </section>
+        </dl>
+      </Block>
 
-      <section className="mb-16">
-        <h2 className="font-display text-3xl font-extrabold">Projects</h2>
-        <div className="mt-6 grid gap-4 md:grid-cols-2">
+      <Block label="Projects">
+        <ul className="divide-y divide-white/10">
           {projects.map((p) => (
-            <article
-              key={p.name}
-              className={`sticker rounded-2xl p-5 ${p.color}`}
-            >
-              <h3 className="font-display text-xl font-extrabold">{p.name}</h3>
-              <p className="text-sm font-bold opacity-70">{p.stack}</p>
-              <p className="mt-2">{p.desc}</p>
-              {p.url && (
-                <a
-                  href={p.url}
-                  className="mt-2 inline-block font-bold underline"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Live demo →
-                </a>
-              )}
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section>
-        <h2 className="font-display text-3xl font-extrabold">Certifications</h2>
-        <ul className="mt-4 flex flex-col gap-2">
-          {certifications.map((c) => (
-            <li key={c} className="flex items-center gap-2 font-medium">
-              <span className="text-coral">★</span> {c}
+            <li key={p.name} className="grid gap-1 py-4 first:pt-0 sm:grid-cols-[12rem_1fr] sm:gap-6">
+              <span className="font-serif text-2xl text-paper">
+                {p.url ? (
+                  <a href={p.url} target="_blank" rel="noopener noreferrer" className="hover:text-amber">
+                    {p.name} ↗
+                  </a>
+                ) : (
+                  p.name
+                )}
+              </span>
+              <span className="text-paper/75">
+                {p.desc} <span className="font-mono-label ml-1 text-muted">{p.stack}</span>
+              </span>
             </li>
           ))}
         </ul>
-      </section>
+      </Block>
 
-      <p className="mt-12 text-center opacity-60">
-        Want the playful version?{" "}
-        <Link href="/about" className="font-bold text-magenta underline">
-          Read my story
+      <Block label="Certifications">
+        <ul className="space-y-2 text-paper/85">
+          {certifications.map((c) => (
+            <li key={c} className="flex gap-3">
+              <span className="text-amber">✓</span> {c}
+            </li>
+          ))}
+        </ul>
+      </Block>
+
+      <p className="border-t border-white/10 pt-10 text-muted">
+        Prefer the story version?{" "}
+        <Link href="/#story" className="text-paper underline decoration-amber underline-offset-4 hover:text-amber">
+          Follow the route on the globe
         </Link>
       </p>
     </>

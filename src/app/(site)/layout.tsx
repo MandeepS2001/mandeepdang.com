@@ -11,7 +11,7 @@ export default function SiteLayout({
   return (
     <>
       <Nav />
-      <main className="mx-auto w-full max-w-6xl min-w-0 px-4 pb-8 sm:px-6 md:px-8">
+      <main className="mx-auto w-full max-w-6xl min-w-0 px-5 pb-8 pt-24 sm:px-8">
         {children}
       </main>
       <Footer site={site} />

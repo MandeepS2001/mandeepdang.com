@@ -1,18 +1,24 @@
 import type { Metadata, Viewport } from "next";
-import { Syne, DM_Sans } from "next/font/google";
+import { Instrument_Serif, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 
-const syne = Syne({
+const serif = Instrument_Serif({
   subsets: ["latin"],
-  variable: "--font-syne",
-  weight: ["700", "800"],
+  variable: "--font-instrument",
+  weight: "400",
+  style: ["normal", "italic"],
 });
 
-const dmSans = DM_Sans({
+const sans = Inter({
   subsets: ["latin"],
-  variable: "--font-dm-sans",
-  weight: ["400", "500", "700"],
+  variable: "--font-inter",
+});
+
+const mono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains",
+  weight: ["400", "500"],
 });
 
 const siteBase =
@@ -23,7 +29,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 5,
   viewportFit: "cover",
-  themeColor: "#fff8f0",
+  themeColor: "#070b16",
 };
 
 export const metadata: Metadata = {
@@ -38,7 +44,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Mandeep Dang",
-    description: "Playful portfolio of a builder on a three-country journey.",
+    description: "A builder on a three-country journey — India, Trinidad & Tobago, Australia.",
     url: siteBase,
   },
 };
@@ -52,7 +58,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${syne.variable} ${dmSans.variable}`}
+      className={`dark ${serif.variable} ${sans.variable} ${mono.variable}`}
     >
       <body className="min-h-screen overflow-x-hidden">
         <ThemeProvider>{children}</ThemeProvider>

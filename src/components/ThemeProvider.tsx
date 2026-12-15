@@ -10,17 +10,17 @@ type ThemeCtx = {
 
 const ThemeContext = createContext<ThemeCtx | null>(null);
 
-const STORAGE = "mandeepdang-dark";
+// v2: the redesign is dark-first, so earlier stored preferences are ignored.
+const STORAGE = "mandeepdang-theme-v2";
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [dark, setDarkState] = useState(false);
+  const [dark, setDarkState] = useState(true);
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
     const stored = localStorage.getItem(STORAGE);
     if (stored === "1") setDarkState(true);
     else if (stored === "0") setDarkState(false);
-    else setDarkState(window.matchMedia("(prefers-color-scheme: dark)").matches);
     setReady(true);
   }, []);
 
