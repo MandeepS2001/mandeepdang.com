@@ -8,13 +8,11 @@ import { AdminJourneyTab } from "./AdminJourneyTab";
 import { AdminResumeTab } from "./AdminResumeTab";
 import { AdminProjectsTab } from "./AdminProjectsTab";
 import { AdminVibesTab } from "./AdminVibesTab";
-import { AdminFeedTab } from "./AdminFeedTab";
-import { AdminGuestbookTab } from "./AdminGuestbookTab";
+import { AdminNowTab } from "./AdminNowTab";
 
 const TABS = [
   { id: "site", label: "Site", emoji: "🏠" },
-  { id: "guestbook", label: "Guestbook", emoji: "✍️" },
-  { id: "feed", label: "Feed", emoji: "📱" },
+  { id: "now", label: "Now", emoji: "🛰️" },
   { id: "vibes", label: "Vibes", emoji: "✨" },
   { id: "journey", label: "Journey", emoji: "🌍" },
   { id: "resume", label: "Resume", emoji: "📄" },
@@ -193,10 +191,7 @@ export function AdminDashboard({
         </Section>
       )}
 
-      {tab === "guestbook" && <AdminGuestbookTab />}
-      {tab === "feed" && (
-        <AdminFeedTab content={content} onChange={setContent} onUpload={uploadFile} />
-      )}
+      {tab === "now" && <AdminNowTab content={content} onChange={setContent} />}
       {tab === "vibes" && (
         <AdminVibesTab content={content} onChange={setContent} />
       )}
@@ -207,7 +202,7 @@ export function AdminDashboard({
         <AdminResumeTab content={content} onChange={setContent} />
       )}
       {tab === "projects" && (
-        <AdminProjectsTab content={content} onChange={setContent} />
+        <AdminProjectsTab content={content} onChange={setContent} onUpload={uploadFile} />
       )}
     </div>
   );

@@ -3,14 +3,17 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import type { Project, SiteCopy, SiteInfo, SkillGroup } from "@/lib/types";
+import type { NowSection, Place, Project, SiteCopy, SiteInfo, SkillGroup } from "@/lib/types";
 import type { Chapter } from "@/lib/journey";
 import { JourneyScroll } from "./journey/JourneyScroll";
+import { ContactForm } from "./ContactForm";
 
 type Props = {
   site: SiteInfo;
   copy: SiteCopy;
   chapters: Chapter[];
+  places: Place[];
+  now?: NowSection;
   projects: Project[];
   skills: SkillGroup[];
   certifications: string[];
@@ -107,6 +110,8 @@ export function HomeClient({
   site,
   copy,
   chapters,
+  places,
+  now,
   projects,
   skills,
   certifications,
@@ -124,9 +129,60 @@ export function HomeClient({
 
   return (
     <div className="-mt-24 mx-[calc(50%-50vw)]">
-      <JourneyScroll site={site} chapters={chapters} intro={intro} badge={copy.heroBadge} />
+      <JourneyScroll site={site} chapters={chapters} places={places} intro={intro} badge={copy.heroBadge} />
 
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        {now && now.items.length > 0 && (
+          <section id="now" className="scroll-mt-24 pt-28 md:pt-40">
+            <SectionHead kicker="Now" title="What I'm working on" sub={now.updated ? `Updated ${now.updated}` : undefined} />
+            <div className="grid gap-6 md:grid-cols-2">
+              {now.items.map((item, i) => {
+                const inner = (
+                  <>
+                    <div className="flex items-center justify-between gap-4">
+                      <span className="font-mono-label flex items-center gap-2 text-amber">
+                        <span className="relative flex h-2 w-2">
+                          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-amber opacity-50" />
+                          <span className="relative inline-flex h-2 w-2 rounded-full bg-amber" />
+                        </span>
+                        {item.status ?? "Now"}
+                      </span>
+                      {item.url && (
+                        <span className="font-mono-label text-muted transition-colors group-hover:text-amber">
+                          Visit ↗
+                        </span>
+                      )}
+                    </div>
+                    <h3 className="font-serif mt-6 text-4xl text-paper transition-colors group-hover:text-amber md:text-5xl">
+                      {item.title}
+                    </h3>
+                    <p className="mt-3 leading-relaxed text-paper/75">{item.text}</p>
+                  </>
+                );
+                const cls =
+                  "group block h-full rounded-2xl border border-white/10 bg-night/60 p-7 backdrop-blur-sm transition-colors hover:border-amber/40 md:p-9";
+                return (
+                  <motion.div
+                    key={item.title}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.4 }}
+                    transition={{ duration: 0.6, delay: i * 0.08 }}
+                  >
+                    {item.url ? (
+                      <a href={item.url} target="_blank" rel="noopener noreferrer" className={cls}>
+                        {inner}
+                      </a>
+                    ) : (
+                      <div className={cls}>{inner}</div>
+                    )}
+                  </motion.div>
+                );
+              })}
+            </div>
+          </section>
+        )}
+
         <section id="work" className="scroll-mt-24 pt-28 md:pt-40">
           <SectionHead
             kicker="Selected work"
@@ -220,12 +276,45 @@ export function HomeClient({
             <Link href="/resume" className="font-mono-label text-paper hover:text-amber">
               Full résumé →
             </Link>
-            <Link href="/journal" className="font-mono-label text-paper hover:text-amber">
-              Journal →
+            <Link href="/games" className="font-mono-label text-paper hover:text-amber">
+              Games →
             </Link>
             <a href={site.github} target="_blank" rel="noopener noreferrer" className="font-mono-label text-paper hover:text-amber">
               GitHub ↗
             </a>
+          </div>
+        </section>
+
+        <section id="contact" className="scroll-mt-24 pt-28 md:pt-40">
+          <div className="grid gap-12 md:grid-cols-[1fr_1.35fr] md:gap-16">
+            <div>
+              <p className="font-mono-label text-amber">Contact</p>
+              <h2 className="font-serif mt-3 text-5xl leading-[0.95] text-paper md:text-6xl">
+                Let&apos;s build <em className="text-amber">something</em>.
+              </h2>
+              <p className="mt-5 max-w-sm leading-relaxed text-paper/75">
+                A role, a project, or a question about something here. Send a note and it lands
+                straight in my inbox.
+              </p>
+              <dl className="mt-8 space-y-4">
+                <div>
+                  <dt className="font-mono-label text-muted">Based in</dt>
+                  <dd className="mt-1 text-paper/85">{site.location}</dd>
+                </div>
+                <div>
+                  <dt className="font-mono-label text-muted">Elsewhere</dt>
+                  <dd className="mt-1 flex gap-4 text-paper/85">
+                    <a href={site.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-amber">
+                      LinkedIn ↗
+                    </a>
+                    <a href={site.github} target="_blank" rel="noopener noreferrer" className="hover:text-amber">
+                      GitHub ↗
+                    </a>
+                  </dd>
+                </div>
+              </dl>
+            </div>
+            <ContactForm email={site.email} />
           </div>
         </section>
       </div>

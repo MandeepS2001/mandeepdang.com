@@ -9,7 +9,7 @@ const links = [
   { href: "/#story", label: "Story" },
   { href: "/#work", label: "Work" },
   { href: "/resume", label: "Résumé" },
-  { href: "/journal", label: "Journal" },
+  { href: "/games", label: "Games" },
 ];
 
 export function Nav() {
@@ -28,7 +28,7 @@ export function Nav() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 pt-[env(safe-area-inset-top)] transition-colors duration-300 ${
+      className={`fixed inset-x-0 top-0 z-50 print:hidden pt-[env(safe-area-inset-top)] transition-colors duration-300 ${
         scrolled || open ? "border-b border-white/8 bg-night/70 backdrop-blur-lg" : "bg-transparent"
       }`}
     >
@@ -55,7 +55,7 @@ export function Nav() {
           })}
           <li>
             <Link
-              href="/#next"
+              href="/#contact"
               className="font-mono-label rounded-full border border-amber/60 px-4 py-2 text-amber transition hover:bg-amber hover:text-night"
             >
               Contact
@@ -82,7 +82,7 @@ export function Nav() {
             exit={{ opacity: 0, height: 0 }}
             className="overflow-hidden px-5 md:hidden"
           >
-            {[...links, { href: "/#next", label: "Contact" }].map((link) => (
+            {[...links, { href: "/#contact", label: "Contact" }].map((link) => (
               <li key={link.href} className="border-t border-white/8">
                 <Link
                   href={link.href}

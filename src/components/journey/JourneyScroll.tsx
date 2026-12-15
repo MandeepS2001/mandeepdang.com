@@ -9,11 +9,12 @@ import dynamic from "next/dynamic";
 // Node and browsers, which would trip hydration. The globe is decorative.
 const Globe = dynamic(() => import("./Globe").then((m) => m.Globe), { ssr: false });
 import { formatCoords, type Chapter } from "@/lib/journey";
-import type { SiteInfo } from "@/lib/types";
+import type { Place, SiteInfo } from "@/lib/types";
 
 type Props = {
   site: SiteInfo;
   chapters: Chapter[];
+  places: Place[];
   intro: string;
   badge: string;
 };
@@ -54,7 +55,7 @@ function Panel({ children }: { children: React.ReactNode }) {
   );
 }
 
-export function JourneyScroll({ site, chapters, intro, badge }: Props) {
+export function JourneyScroll({ site, chapters, places, intro, badge }: Props) {
   const ref = useRef<HTMLDivElement>(null);
   const n = chapters.length;
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
@@ -70,7 +71,7 @@ export function JourneyScroll({ site, chapters, intro, badge }: Props) {
       {/* Sticky globe layer */}
       <div className="pointer-events-none sticky top-0 h-svh overflow-hidden">
         <div className="absolute inset-x-0 top-[4.5rem] h-[58svh] md:inset-y-0 md:left-auto md:right-[-6%] md:top-0 md:h-full md:w-[62%]">
-          <Globe stops={chapters} stage={stage} />
+          <Globe stops={chapters} spots={places} stage={stage} />
         </div>
 
         {/* Chapter rail */}
@@ -176,9 +177,26 @@ export function JourneyScroll({ site, chapters, intro, badge }: Props) {
                 Three countries taught me that tech is only useful when it fits the people using it.
                 Based in {site.location} and looking for the next thing to build.
               </p>
+              {places.length > 0 && (
+                <div className="mt-7 max-w-md">
+                  <p className="font-mono-label text-muted">
+                    Connected to {chapters.length + places.length} countries
+                  </p>
+                  <ul className="mt-3 flex flex-wrap gap-x-3 gap-y-1.5 text-sm text-paper/70">
+                    {[...chapters.map((c) => c.country), ...places.map((p) => p.name)].map((name, i) => (
+                      <li key={name} className="flex items-center gap-1.5">
+                        <span
+                          className={`h-1.5 w-1.5 rounded-full ${i < chapters.length ? "bg-amber" : "bg-[#cdd6ff]"}`}
+                        />
+                        {name}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
               <div className="mt-8 flex flex-wrap gap-3">
                 <a
-                  href={`mailto:${site.email}`}
+                  href="#contact"
                   className="rounded-full bg-amber px-6 py-3 font-medium text-night transition hover:bg-[#ffbf63]"
                 >
                   Say hello →

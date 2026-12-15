@@ -7,6 +7,8 @@ export default function HomePage() {
     site,
     copy,
     journey,
+    places,
+    now,
     experience,
     education,
     projects,
@@ -22,6 +24,8 @@ export default function HomePage() {
       site={site}
       copy={copy}
       chapters={buildChapters(journey, experience, education)}
+      places={places ?? []}
+      now={now}
       projects={projects}
       skills={skills}
       certifications={certifications}

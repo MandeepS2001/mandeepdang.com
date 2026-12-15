@@ -11,6 +11,7 @@
     "dev:clean": "npm run clean && next dev"
   },
   "dependencies": {
+    "country-flag-icons": "^1.6.20",
     "d3-geo": "^3.1.2",
     "framer-motion": "^12.12.1",
     "next": "^15.3.2",

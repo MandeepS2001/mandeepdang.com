@@ -1,126 +1,118 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { GameFrame, Overlay, PrimaryButton, useBest } from "./kit";
 
-type Bug = { id: number; x: number; y: number; emoji: string };
+type Bug = { id: number; x: number; y: number; kind: "bug" | "critical" | "feature"; born: number };
 
-const BUG_EMOJIS = ["🐛", "🪲", "🦟", "🪳", "🕷️"];
 const DURATION = 30;
+const LIFETIME = 1800;
 
 export function BugSquashGame() {
   const [bugs, setBugs] = useState<Bug[]>([]);
   const [score, setScore] = useState(0);
   const [timeLeft, setTimeLeft] = useState(DURATION);
-  const [playing, setPlaying] = useState(false);
-  const [ended, setEnded] = useState(false);
-  const [best, setBest] = useState(0);
-  const idRef = useRef(0);
-  const areaRef = useRef<HTMLDivElement>(null);
+  const [phase, setPhase] = useState<"ready" | "playing" | "over">("ready");
+  const [flash, setFlash] = useState<string | null>(null);
+  const [best, submitBest] = useBest("bugs");
+  const id = useRef(0);
+  const scoreRef = useRef(0);
 
-  const spawnBug = useCallback(() => {
-    const area = areaRef.current;
-    if (!area) return;
-    const pad = 12;
-    const w = area.clientWidth - pad * 2;
-    const h = area.clientHeight - pad * 2;
-    const bug: Bug = {
-      id: idRef.current++,
-      x: pad + Math.random() * Math.max(w - 40, 20),
-      y: pad + Math.random() * Math.max(h - 40, 20),
-      emoji: BUG_EMOJIS[Math.floor(Math.random() * BUG_EMOJIS.length)],
-    };
-    setBugs((b) => [...b.slice(-8), bug]);
-  }, []);
-
-  const start = () => {
-    idRef.current = 0;
-    setBugs([]);
-    setScore(0);
-    setTimeLeft(DURATION);
-    setPlaying(true);
-    setEnded(false);
+  const add = (n: number, label: string) => {
+    scoreRef.current = Math.max(0, scoreRef.current + n);
+    setScore(scoreRef.current);
+    setFlash(label);
+    setTimeout(() => setFlash(null), 500);
   };
 
-  useEffect(() => {
-    if (!playing || ended) return;
+  const spawn = useCallback(() => {
+    const roll = Math.random();
+    const kind: Bug["kind"] = roll < 0.12 ? "critical" : roll < 0.27 ? "feature" : "bug";
+    const now = Date.now();
+    setBugs((b) => [
+      ...b.filter((x) => now - x.born < LIFETIME),
+      { id: id.current++, x: 6 + Math.random() * 82, y: 8 + Math.random() * 78, kind, born: now },
+    ]);
+  }, []);
 
+  useEffect(() => {
+    if (phase !== "playing") return;
     const tick = setInterval(() => {
       setTimeLeft((t) => {
         if (t <= 1) {
-          setPlaying(false);
-          setEnded(true);
-          setScore((s) => {
-            setBest((b) => Math.max(b, s));
-            return s;
-          });
+          setPhase("over");
+          submitBest(scoreRef.current);
           return 0;
         }
         return t - 1;
       });
     }, 1000);
-
-    const spawn = setInterval(spawnBug, 700);
-
+    const sp = setInterval(spawn, 520);
     return () => {
       clearInterval(tick);
-      clearInterval(spawn);
+      clearInterval(sp);
     };
-  }, [playing, ended, spawnBug]);
+  }, [phase, spawn, submitBest]);
 
-  const squash = (id: number) => {
-    if (!playing) return;
-    setBugs((b) => b.filter((bug) => bug.id !== id));
-    setScore((s) => s + 1);
+  const hit = (bug: Bug) => {
+    if (phase !== "playing") return;
+    setBugs((b) => b.filter((x) => x.id !== bug.id));
+    if (bug.kind === "bug") add(1, "+1");
+    if (bug.kind === "critical") add(3, "+3 P1 fixed");
+    if (bug.kind === "feature") add(-2, "−2 that was a feature");
   };
 
+  const start = () => {
+    scoreRef.current = 0;
+    setScore(0);
+    setBugs([]);
+    setTimeLeft(DURATION);
+    setPhase("playing");
+  };
+
+  const icon = { bug: "🐛", critical: "🔥", feature: "✨" };
+
   return (
-    <div className="sticker rounded-3xl bg-ink-fixed p-4 text-zinc-100 md:p-6">
-      <div className="mb-4 flex items-center justify-between">
-        <p className="font-display text-2xl font-extrabold">Bug squash 🐛</p>
-        <p className="font-bold">
-          {playing ? `${timeLeft}s` : ended ? "Time!" : "Ready?"}
-        </p>
-      </div>
-
-      <p className="mb-3 text-center text-sm opacity-70">
-        Squash production bugs before the sprint review!
-      </p>
-
-      <div
-        ref={areaRef}
-        className="relative mx-auto h-64 w-full max-w-sm overflow-hidden rounded-2xl border-4 border-cream/30 bg-cream/10"
-      >
+    <GameFrame
+      kicker="Arcade · 30-second sprint"
+      title="Bug bash"
+      stats={[
+        { label: "Time", value: `${timeLeft}s` },
+        { label: "Score", value: score },
+        { label: "Best", value: best ?? "—" },
+      ]}
+    >
+      <div className="relative h-80 w-full overflow-hidden rounded-xl border border-white/10 bg-[#050813] md:h-96">
+        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(236,232,223,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(236,232,223,0.04)_1px,transparent_1px)] bg-[size:32px_32px]" />
         {bugs.map((bug) => (
           <button
             key={bug.id}
             type="button"
-            onClick={() => squash(bug.id)}
-            className="absolute text-3xl transition hover:scale-125 active:scale-90"
-            style={{ left: bug.x, top: bug.y }}
-            aria-label="Squash bug"
+            onPointerDown={() => hit(bug)}
+            aria-label={bug.kind === "feature" ? "Feature (don't squash)" : "Squash bug"}
+            className="absolute animate-[pop_0.18s_ease-out] text-3xl transition hover:scale-125 md:text-4xl"
+            style={{ left: `${bug.x}%`, top: `${bug.y}%` }}
           >
-            {bug.emoji}
+            {icon[bug.kind]}
           </button>
         ))}
-        {!playing && bugs.length === 0 && (
-          <p className="flex h-full items-center justify-center text-sm font-bold opacity-50">
-            {ended ? `Final score: ${score}` : "Press play to start"}
+        {flash && (
+          <p className="font-mono-label pointer-events-none absolute left-1/2 top-3 -translate-x-1/2 rounded-full bg-night/80 px-3 py-1 text-amber">
+            {flash}
           </p>
         )}
+        {phase !== "playing" && (
+          <Overlay>
+            <p className="font-serif text-3xl text-paper">
+              {phase === "over" ? `${score} points` : "Production is on fire."}
+            </p>
+            <p className="max-w-xs text-sm text-paper/70">
+              🐛 bug +1 · 🔥 P1 incident +3 · ✨ feature −2. They vanish fast.
+            </p>
+            <PrimaryButton onClick={start}>{phase === "over" ? "Next sprint" : "Start sprint"}</PrimaryButton>
+          </Overlay>
+        )}
       </div>
-
-      <p className="mt-4 text-center font-bold">
-        Score: {score}
-        {best > 0 ? ` · Best: ${best}` : ""}
-      </p>
-
-      <button
-        type="button"
-        onClick={start}
-        className="mt-4 w-full rounded-xl border-4 border-cream bg-coral py-3 font-bold text-ink-fixed transition hover:-translate-y-1"
-      >
-        {playing ? "Playing…" : ended ? "Play again" : "Play"}
-      </button>
-    </div>
+    </GameFrame>
   );
 }

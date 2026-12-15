@@ -54,20 +54,10 @@ export async function PUT(request: Request) {
   saveContent(body);
 
   revalidatePath("/", "layout");
-  revalidatePath("/about");
   revalidatePath("/resume");
-  revalidatePath("/journal");
   revalidatePath("/games");
   revalidatePath("/admin");
   revalidatePath("/tap");
-  for (const post of body.journalPosts ?? []) {
-    revalidatePath(`/journal/${post.slug}`);
-  }
-  for (const p of body.feedPosts ?? []) {
-    if (p.type === "blog" && p.slug) {
-      revalidatePath(`/journal/${p.slug}`);
-    }
-  }
 
   return NextResponse.json({ ok: true });
 }

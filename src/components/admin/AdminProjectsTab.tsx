@@ -6,9 +6,11 @@ import { Card, ColorSelect, Section, TextArea, TextInput } from "./admin-ui";
 type Props = {
   content: SiteContent;
   onChange: (content: SiteContent) => void;
+  /** Uploads a file and returns its public URL, or null on failure. */
+  onUpload?: (file: File) => Promise<string | null>;
 };
 
-export function AdminProjectsTab({ content, onChange }: Props) {
+export function AdminProjectsTab({ content, onChange, onUpload }: Props) {
   const patch = <K extends keyof SiteContent>(key: K, value: SiteContent[K]) =>
     onChange({ ...content, [key]: value });
 
@@ -99,6 +101,25 @@ export function AdminProjectsTab({ content, onChange }: Props) {
               patch("projects", projects);
             }}
           />
+          {onUpload && (
+            <label className="block text-sm font-bold text-ink-fixed">
+              Upload a screenshot
+              <input
+                type="file"
+                accept="image/png,image/jpeg,image/webp"
+                className="mt-1 block w-full text-sm"
+                onChange={async (e) => {
+                  const file = e.target.files?.[0];
+                  if (!file) return;
+                  const url = await onUpload(file);
+                  if (!url) return;
+                  const projects = [...content.projects];
+                  projects[i] = { ...project, image: url };
+                  patch("projects", projects);
+                }}
+              />
+            </label>
+          )}
           <ColorSelect
             label="Color"
             value={project.color}

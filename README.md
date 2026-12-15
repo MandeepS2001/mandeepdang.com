@@ -20,13 +20,23 @@ For **local** dev (`NODE_ENV !== "production"`), if you omit those env vars, the
 
 ## Deploy
 
-Connect the repo to Vercel, add the env vars above, and deploy. Admin file uploads write under `public/photos/` — on serverless hosts that filesystem is ephemeral; prefer committing images or using external storage for production.
+Connect the repo to Vercel, add the env vars above, and deploy. Admin file uploads (project screenshots) write under `public/photos/` — on serverless hosts that filesystem is ephemeral; prefer committing images or using external storage for production.
 
-## Guestbook & reactions
+## Contact form
 
-- **`/guestbook`** — visitors post messages (honeypot + rate limit). **`data/guestbook.json`** stores entries; approve/remove in **Admin → Guestbook**.
-- **Journal reactions** — emoji tallies in **`data/reactions.json`**; one vote per emoji per post per browser (HttpOnly cookie). On Vercel, counts reset unless you persist that file (e.g. commit after local moderation) or move storage to KV/Blob later.
-- **RSS** — subscribe at **`/feed.xml`**. Set **`NEXT_PUBLIC_SITE_URL`** for correct absolute links in the feed and metadata.
+The **Contact** section on the home page posts to `/api/contact`, which emails the message to you through [Resend](https://resend.com) with the sender's address as *reply-to*, so you can just hit Reply.
+
+1. Create a free Resend account and **verify the `mandeepdang.com` domain** (Resend gives you DNS records to add).
+2. Create an API key.
+3. In Vercel → Settings → Environment Variables, add:
+
+| Variable | Value |
+|----------|-------|
+| `RESEND_API_KEY` | the key from step 2 |
+| `CONTACT_FROM_EMAIL` | e.g. `Portfolio <contact@mandeepdang.com>` (any address on the verified domain) |
+| `CONTACT_TO_EMAIL` | optional, defaults to `md@mandeepdang.com` |
+
+Until `RESEND_API_KEY` is set, the form tells visitors to email you directly. Spam protection: a hidden honeypot field, a minimum time-to-submit, and a limit of 5 messages per visitor per hour.
 
 ## NFC / digital card
 
@@ -44,4 +54,4 @@ Moon/sun toggle in the nav; preference is saved in **`localStorage`**. Uses the 
 
 ## Featured project
 
-Choose **Featured on home** in **Admin → Projects**; copy labels live under **Admin → Vibes** (guestbook + featured section titles).
+Choose **Featured on home** in **Admin → Projects**; copy labels live under **Admin → Vibes**.

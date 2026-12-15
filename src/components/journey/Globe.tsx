@@ -15,6 +15,17 @@ import world from "world-atlas/countries-110m.json";
 import type { LonLat } from "@/lib/journey";
 
 type Stop = { coords: LonLat; city: string; countryId: string };
+export type Spot = { name: string; coords: LonLat; countryId?: string };
+
+type Box = { x0: number; y0: number; x1: number; y1: number };
+const overlaps = (a: Box, b: Box) => a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1;
+/** Rough box for a mono label drawn at (x+12, y+4). */
+const labelBox = (x: number, y: number, text: string, size: number): Box => ({
+  x0: x - 6,
+  y0: y - size,
+  x1: x + 14 + text.length * size * 0.66,
+  y1: y + size * 0.6,
+});
 
 const SIZE = 800;
 const R = SIZE * 0.4;
@@ -50,7 +61,16 @@ const ease = (t: number) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) /
  *   N+1      → outro, whole route drawn
  * Fractional values fly between them.
  */
-export function Globe({ stops, stage }: { stops: Stop[]; stage: number }) {
+export function Globe({
+  stops,
+  spots = [],
+  stage,
+}: {
+  stops: Stop[];
+  /** Other countries Mandeep is connected to: shaded and dotted, not on the route. */
+  spots?: Spot[];
+  stage: number;
+}) {
   const n = stops.length;
 
   // In the outro the globe slowly spins so the whole route comes around.
@@ -84,6 +104,18 @@ export function Globe({ stops, stage }: { stops: Stop[]; stage: number }) {
         (s) => COUNTRIES.features.find((f) => String(f.id) === s.countryId) as Feature | undefined,
       ),
     [stops],
+  );
+
+  const spotFeatures = useMemo(
+    () =>
+      spots
+        .map((s) =>
+          s.countryId
+            ? (COUNTRIES.features.find((f) => String(f.id) === s.countryId) as Feature | undefined)
+            : undefined,
+        )
+        .filter((f): f is Feature => !!f),
+    [spots],
   );
 
   // Where the camera looks, and how close it is.
@@ -170,6 +202,18 @@ export function Globe({ stops, stage }: { stops: Stop[]; stage: number }) {
       <path d={path(GRATICULE) ?? undefined} fill="none" stroke="#9fb0ff" strokeOpacity={0.07} strokeWidth={0.8} />
       <path d={path(LAND) ?? undefined} fill="#1c2846" stroke="#33466f" strokeWidth={0.6} />
 
+      {spotFeatures.map((f, i) => (
+        <path
+          key={`spot-land-${i}`}
+          d={path(f) ?? undefined}
+          fill="#8fa2ff"
+          fillOpacity={0.16}
+          stroke="#aab8ff"
+          strokeOpacity={0.35}
+          strokeWidth={0.6}
+        />
+      ))}
+
       {visitedFeatures.map((f, i) =>
         f ? (
           <path
@@ -214,6 +258,41 @@ export function Globe({ stops, stage }: { stops: Stop[]; stage: number }) {
       })}
 
       <path d={path({ type: "Sphere" }) ?? undefined} fill="url(#g-shade)" pointerEvents="none" />
+
+      {(() => {
+        // Spot dots, with labels only where they don't collide with a stop or another label.
+        const taken: Box[] = [];
+        stops.forEach((s, i) => {
+          const xy = isVisible(s.coords) ? projection(s.coords) : null;
+          if (xy) taken.push(labelBox(xy[0], xy[1], s.city, i === activeStop ? 15 : 12));
+        });
+        return spots.map((s) => {
+          if (!isVisible(s.coords)) return null;
+          const xy = projection(s.coords);
+          if (!xy) return null;
+          const box = labelBox(xy[0], xy[1], s.name, 10);
+          const showLabel = !taken.some((t) => overlaps(t, box));
+          if (showLabel) taken.push(box);
+          return (
+            <g key={s.name} transform={`translate(${xy[0]} ${xy[1]})`}>
+              <circle r={6} fill="#aab8ff" opacity={0.18} />
+              <circle r={2.6} fill="#cdd6ff" />
+              {showLabel && (
+                <text
+                  x={9}
+                  y={3.5}
+                  fill="#cdd6ff"
+                  fillOpacity={0.6}
+                  fontSize={10}
+                  style={{ fontFamily: "var(--font-mono)", letterSpacing: "0.08em" }}
+                >
+                  {s.name.toUpperCase()}
+                </text>
+              )}
+            </g>
+          );
+        });
+      })()}
 
       {stops.map((s, i) => {
         if (!isVisible(s.coords)) return null;

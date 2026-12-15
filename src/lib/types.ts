@@ -50,57 +50,30 @@ export type Project = {
   image?: string;
 };
 
-export type JournalPost = {
-  slug: string;
+/** A country Mandeep is connected to (travel, family, work…), shown as a spot on the globe. */
+export type Place = {
+  name: string;
+  /** [longitude, latitude] */
+  coords: [number, number];
+  /** Short note, e.g. "Travel", "Family", "Work". */
+  note?: string;
+  /** ISO 3166-1 numeric code, used to shade the country on the globe (e.g. "840"). */
+  countryId?: string;
+};
+
+export type NowItem = {
   title: string;
-  date: string;
-  tag: string;
-  excerpt: string;
-  body: string;
-  emoji: string;
+  text: string;
+  url?: string;
+  /** Short status label, e.g. "Building", "Shipping". */
+  status?: string;
 };
 
-/** @deprecated Use feedPosts */
-export type Photo = {
-  caption: string;
-  emoji: string;
-  color: string;
-  image?: string;
+export type NowSection = {
+  /** Free text, e.g. "December 2026". */
+  updated: string;
+  items: NowItem[];
 };
-
-export type FeedPostType = "photo" | "meme" | "blog";
-
-export type JournalProfile = {
-  username: string;
-  displayName: string;
-  bio: string;
-  avatarEmoji: string;
-  linkText?: string;
-};
-
-export type FeedPost = {
-  id: string;
-  type: FeedPostType;
-  caption: string;
-  date: string;
-  image?: string;
-  emoji?: string;
-  color?: string;
-  location?: string;
-  likeCount: number;
-  hashtags?: string[];
-  slug?: string;
-  title?: string;
-  body?: string;
-};
-
-/** Feed post + server-merged reaction tallies for the journal UI. */
-export type FeedPostWithReactions = FeedPost & {
-  reactionCounts: Record<string, number>;
-};
-
-export const JOURNAL_REACTION_EMOJIS = ["🔥", "❤️", "👏", "😂", "🚀"] as const;
-export type JournalReactionEmoji = (typeof JOURNAL_REACTION_EMOJIS)[number];
 
 export type FunMetric = {
   label: string;
@@ -124,23 +97,12 @@ export type SiteCopy = {
   availabilityLabel: string;
   aboutParagraph1: string;
   aboutParagraph2: string;
-  guestbookTitle: string;
-  guestbookSubtitle: string;
   featuredProjectTitle: string;
 };
 
 export type HotTake = {
   text: string;
   emoji: string;
-};
-
-export type GuestbookEntry = {
-  id: string;
-  name: string;
-  message: string;
-  createdAt: string;
-  approved: boolean;
-  ipHash?: string;
 };
 
 export type Pillar = {
@@ -162,10 +124,8 @@ export type SiteContent = {
   education: Education[];
   projects: Project[];
   certifications: string[];
-  journalPosts: JournalPost[];
-  photos: Photo[];
-  journalProfile: JournalProfile;
-  feedPosts: FeedPost[];
+  places?: Place[];
+  now?: NowSection;
   /** Matches `Project.name` to spotlight on the home page (optional). */
   featuredProjectName?: string;
 };
