@@ -111,6 +111,56 @@ html.dark {
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 
+  /* Slow-drifting nebula glows behind the starfield (see Cosmos.tsx). */
+  .nebula {
+    position: absolute;
+    border-radius: 9999px;
+    opacity: 0.7;
+    will-change: transform;
+  }
+
+  .nebula-a {
+    width: 55vmax;
+    height: 40vmax;
+    left: -15vmax;
+    top: 10vh;
+    background: radial-gradient(closest-side, rgb(88 70 190 / 0.35), transparent);
+    animation: nebula-drift 48s ease-in-out infinite alternate;
+  }
+
+  .nebula-b {
+    width: 45vmax;
+    height: 35vmax;
+    right: -10vmax;
+    top: -10vh;
+    background: radial-gradient(closest-side, rgb(244 166 58 / 0.14), transparent);
+    animation: nebula-drift 60s ease-in-out -20s infinite alternate-reverse;
+  }
+
+  .nebula-c {
+    width: 60vmax;
+    height: 30vmax;
+    left: 20vw;
+    bottom: -15vh;
+    background: radial-gradient(closest-side, rgb(40 120 200 / 0.22), transparent);
+    animation: nebula-drift 72s ease-in-out -35s infinite alternate;
+  }
+
+  @keyframes nebula-drift {
+    from {
+      transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+    }
+    to {
+      transform: translate3d(6vw, 4vh, 0) scale(1.15) rotate(8deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nebula {
+      animation: none;
+    }
+  }
+
   .globe-pulse {
     transform-box: fill-box;
     transform-origin: center;
