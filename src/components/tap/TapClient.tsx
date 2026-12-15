@@ -4,7 +4,7 @@ import Link from "next/link";
 import QRCode from "react-qr-code";
 import { motion, useReducedMotion } from "framer-motion";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ThemeToggle } from "@/components/ThemeProvider";
+import { Cosmos } from "@/components/Cosmos";
 
 export type TapSitePayload = {
   name: string;
@@ -18,40 +18,8 @@ export type TapSitePayload = {
 };
 
 type TapLink =
-  | {
-      kind: "portfolio";
-      href: string;
-      label: string;
-      sub: string;
-      emoji: string;
-      className: string;
-    }
-  | {
-      kind: "http";
-      href: string;
-      label: string;
-      sub: string;
-      emoji: string;
-      className: string;
-    }
-  | {
-      kind: "email";
-      href: string;
-      copyText: string;
-      label: string;
-      sub: string;
-      emoji: string;
-      className: string;
-    }
-  | {
-      kind: "phone";
-      href: string;
-      copyText: string;
-      label: string;
-      sub: string;
-      emoji: string;
-      className: string;
-    };
+  | { kind: "portfolio" | "http"; href: string; label: string; sub: string; icon: string }
+  | { kind: "email" | "phone"; href: string; copyText: string; label: string; sub: string; icon: string };
 
 async function copyToClipboard(text: string): Promise<boolean> {
   try {
@@ -80,69 +48,57 @@ async function copyToClipboard(text: string): Promise<boolean> {
   }
 }
 
-const cardBase =
-  "relative flex min-h-[3.75rem] w-full max-w-full overflow-hidden rounded-3xl border-4 border-ink text-left shadow-[8px_8px_0_0_#0f0f1a] outline-none transition-[transform,box-shadow] [-webkit-tap-highlight-color:transparent] motion-safe:active:scale-[0.99] motion-safe:hover:-translate-y-0.5 motion-safe:hover:shadow-[10px_10px_0_0_#0f0f1a] focus-visible:ring-4 focus-visible:ring-magenta/50 focus-visible:ring-offset-2 focus-visible:ring-offset-cream dark:shadow-[8px_8px_0_0_rgba(0,0,0,0.35)] dark:focus-visible:ring-offset-[#13131a] dark:motion-safe:hover:shadow-[10px_10px_0_0_rgba(0,0,0,0.45)] touch-manipulation";
+const rowBase =
+  "group relative flex w-full items-center gap-4 rounded-2xl border border-white/10 bg-night/60 px-4 py-3.5 text-left backdrop-blur-sm outline-none transition hover:border-amber/50 focus-visible:ring-2 focus-visible:ring-amber/60 touch-manipulation [-webkit-tap-highlight-color:transparent]";
 
-function QrPanel({
-  title,
-  description,
-  value,
-}: {
-  title: string;
-  description: string;
-  value: string;
-}) {
+function QrPanel({ title, description, value }: { title: string; description: string; value: string }) {
   return (
-    <div className="flex h-full flex-col items-center rounded-2xl border-2 border-ink/20 bg-cream/60 p-4 dark:border-white/15 dark:bg-black/35">
-      <p className="text-center font-display text-sm font-extrabold uppercase tracking-wide text-ink-fixed dark:text-zinc-100">
-        {title}
-      </p>
-      <p className="mt-1 max-w-[14rem] text-center text-xs leading-snug text-ink-fixed/75 dark:text-zinc-300">
-        {description}
-      </p>
-      <div className="mt-3 flex w-full max-w-[200px] justify-center rounded-xl bg-white p-2 ring-2 ring-ink/10 dark:bg-white dark:ring-ink/20">
-        <QRCode
-          value={value}
-          size={184}
-          level="M"
-          className="h-auto max-h-[min(46vw,220px)] w-auto max-w-full"
-        />
+    <div className="flex flex-col items-center rounded-xl border border-white/10 bg-panel/60 p-4">
+      <p className="font-mono-label text-amber">{title}</p>
+      <p className="mt-1 max-w-[14rem] text-center text-xs leading-snug text-paper/65">{description}</p>
+      <div className="mt-3 rounded-lg bg-paper p-2.5">
+        <QRCode value={value} size={168} level="M" bgColor="#ece8df" fgColor="#070b16" className="h-auto max-h-[min(46vw,200px)] w-auto max-w-full" />
       </div>
     </div>
   );
 }
 
-function CopyStrip({
-  copyText,
-  copied,
-  onCopied,
-  ariaLabel,
-}: {
-  copyText: string;
-  copied: boolean;
-  onCopied: () => void;
-  ariaLabel: string;
-}) {
+function CopyButton({ copyText, copied, onCopied, ariaLabel }: { copyText: string; copied: boolean; onCopied: () => void; ariaLabel: string }) {
   return (
-    <div className="flex shrink-0 flex-col border-t-4 border-ink sm:w-[5.25rem] sm:border-l-4 sm:border-t-0">
-      <button
-        type="button"
-        aria-label={ariaLabel}
-        onClick={async (e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          const ok = await copyToClipboard(copyText);
-          if (ok) onCopied();
-        }}
-        className={`flex min-h-[3.25rem] flex-1 items-center justify-center px-3 py-3 text-center font-display text-xs font-extrabold uppercase tracking-wide text-ink-fixed transition active:bg-ink/15 touch-manipulation dark:text-zinc-100 ${
-          copied
-            ? "bg-mint/50 hover:bg-mint/55 dark:bg-mint/25 dark:hover:bg-mint/35"
-            : "bg-ink/5 hover:bg-ink/10 dark:bg-white/10 dark:hover:bg-white/15"
-        }`}
-      >
-        {copied ? "Copied" : "Copy"}
-      </button>
-    </div>
+    <button
+      type="button"
+      aria-label={ariaLabel}
+      onClick={async (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (await copyToClipboard(copyText)) onCopied();
+      }}
+      className={`font-mono-label relative z-10 shrink-0 rounded-full border px-3 py-1.5 transition touch-manipulation ${
+        copied ? "border-emerald-400/60 text-emerald-300" : "border-white/15 text-paper/70 hover:border-amber hover:text-amber"
+      }`}
+    >
+      {copied ? "Copied" : "Copy"}
+    </button>
+  );
+}
+
+function Icon({ name }: { name: string }) {
+  const paths: Record<string, string> = {
+    globe: "M12 3a9 9 0 100 18 9 9 0 000-18zm0 0c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9m0-18C9.5 5.6 8.2 8.6 8.2 12s1.3 6.4 3.8 9M3.5 9h17M3.5 15h17",
+    linkedin: "M5 9h3v10H5zM6.5 4.5a1.75 1.75 0 110 3.5 1.75 1.75 0 010-3.5zM11 9h3v1.5c.6-1 1.8-1.8 3.4-1.8 2.6 0 3.6 1.7 3.6 4.4V19h-3v-5.3c0-1.3-.4-2.3-1.7-2.3s-2.3 1-2.3 2.4V19h-3z",
+    instagram: "M7 3h10a4 4 0 014 4v10a4 4 0 01-4 4H7a4 4 0 01-4-4V7a4 4 0 014-4zm5 5a4 4 0 100 8 4 4 0 000-8zm5.5-1.5h.01",
+    github: "M12 3a9 9 0 00-2.85 17.54c.45.08.62-.2.62-.44v-1.6c-2.5.55-3.03-1.06-3.03-1.06-.41-1.04-1-1.32-1-1.32-.82-.56.06-.55.06-.55.9.06 1.38.93 1.38.93.8 1.38 2.1.98 2.62.75.08-.58.31-.98.57-1.2-2-.23-4.1-1-4.1-4.45 0-.98.35-1.79.93-2.42-.1-.23-.4-1.14.08-2.38 0 0 .76-.24 2.48.93a8.6 8.6 0 014.5 0c1.72-1.17 2.48-.93 2.48-.93.49 1.24.18 2.15.09 2.38.58.63.92 1.44.92 2.42 0 3.46-2.1 4.22-4.11 4.44.32.28.61.83.61 1.67v2.48c0 .24.16.53.62.44A9 9 0 0012 3z",
+    mail: "M4 6h16v12H4zM4 7l8 6 8-6",
+    phone: "M7 3h4l1.5 5-2.5 1.5a11 11 0 005.5 5.5L17 12.5l5 1.5v4a2 2 0 01-2 2A17 17 0 015 5a2 2 0 012-2z",
+    user: "M12 12a4 4 0 100-8 4 4 0 000 8zm-7 9a7 7 0 0114 0",
+  };
+  const filled = name === "linkedin" || name === "github";
+  return (
+    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-panel text-paper/80 transition group-hover:border-amber/40 group-hover:text-amber" aria-hidden>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill={filled ? "currentColor" : "none"} stroke={filled ? "none" : "currentColor"} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+        <path d={paths[name]} />
+      </svg>
+    </span>
   );
 }
 
@@ -160,278 +116,113 @@ export function TapClient({
   contextLabel: string | null;
 }) {
   const telDigits = site.phone.replace(/\s/g, "");
-  const [copiedEmail, setCopiedEmail] = useState(false);
-  const [copiedPhone, setCopiedPhone] = useState(false);
+  const [copied, setCopied] = useState<"email" | "phone" | null>(null);
   const [qrOpen, setQrOpen] = useState(false);
   const reduceMotion = useReducedMotion();
-  const emailTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const phoneTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const flashCopied = useCallback((which: "email" | "phone") => {
-    if (which === "email") {
-      setCopiedEmail(true);
-      if (emailTimer.current) clearTimeout(emailTimer.current);
-      emailTimer.current = setTimeout(() => setCopiedEmail(false), 2200);
-    } else {
-      setCopiedPhone(true);
-      if (phoneTimer.current) clearTimeout(phoneTimer.current);
-      phoneTimer.current = setTimeout(() => setCopiedPhone(false), 2200);
-    }
+    setCopied(which);
+    if (timer.current) clearTimeout(timer.current);
+    timer.current = setTimeout(() => setCopied(null), 2200);
   }, []);
 
-  useEffect(() => {
-    return () => {
-      if (emailTimer.current) clearTimeout(emailTimer.current);
-      if (phoneTimer.current) clearTimeout(phoneTimer.current);
-    };
+  useEffect(() => () => {
+    if (timer.current) clearTimeout(timer.current);
   }, []);
 
   const links: TapLink[] = [
-    {
-      kind: "portfolio",
-      href: "/",
-      label: "Portfolio",
-      sub: portfolioHost,
-      emoji: "🏠",
-      className: "bg-white text-ink-fixed dark:border-white/20 dark:bg-zinc-800 dark:text-zinc-100",
-    },
-    {
-      kind: "http",
-      href: site.linkedin,
-      label: "LinkedIn",
-      sub: "Professional profile",
-      emoji: "💼",
-      className: "bg-lemon text-ink-fixed",
-    },
-    {
-      kind: "http",
-      href: site.instagram,
-      label: "Instagram",
-      sub: "@mandeep_sd",
-      emoji: "📸",
-      className: "bg-magenta text-white",
-    },
-    {
-      kind: "http",
-      href: site.github,
-      label: "GitHub",
-      sub: "Code & projects",
-      emoji: "🐙",
-      className: "bg-mint text-ink-fixed",
-    },
-    {
-      kind: "email",
-      href: `mailto:${site.email}`,
-      copyText: site.email,
-      label: "Email",
-      sub: site.email,
-      emoji: "✉️",
-      className: "bg-coral text-ink-fixed",
-    },
-    {
-      kind: "phone",
-      href: `tel:${telDigits}`,
-      copyText: site.phone,
-      label: "Call / text",
-      sub: site.phone,
-      emoji: "📱",
-      className: "bg-sky text-ink-fixed",
-    },
+    { kind: "portfolio", href: "/", label: "Portfolio", sub: portfolioHost, icon: "globe" },
+    { kind: "http", href: site.linkedin, label: "LinkedIn", sub: "Work history & recommendations", icon: "linkedin" },
+    { kind: "http", href: site.instagram, label: "Instagram", sub: "@mandeep_sd", icon: "instagram" },
+    { kind: "http", href: site.github, label: "GitHub", sub: "Code & side projects", icon: "github" },
+    { kind: "email", href: `mailto:${site.email}`, copyText: site.email, label: "Email", sub: site.email, icon: "mail" },
+    { kind: "phone", href: `tel:${telDigits}`, copyText: site.phone, label: "Call or text", sub: site.phone, icon: "phone" },
   ];
 
-  return (
-    <div className="relative min-h-[100dvh] px-4 pb-[max(7rem,env(safe-area-inset-bottom))] pt-[max(3rem,env(safe-area-inset-top))] sm:px-6">
-      <div className="pointer-events-none fixed right-[max(1rem,env(safe-area-inset-right))] top-[max(1rem,env(safe-area-inset-top))] z-50">
-        <div className="pointer-events-auto">
-          <ThemeToggle />
-        </div>
-      </div>
+  const enter = (i: number) =>
+    reduceMotion
+      ? {}
+      : { initial: { opacity: 0, y: 12 }, animate: { opacity: 1, y: 0 }, transition: { delay: 0.15 + i * 0.05, duration: 0.4 } };
 
-      <div className="mx-auto w-full max-w-lg">
+  return (
+    <div className="relative min-h-[100dvh] px-4 pb-[max(4rem,env(safe-area-inset-bottom))] pt-[max(2.5rem,env(safe-area-inset-top))] sm:px-6">
+      <Cosmos />
+      <div className="relative mx-auto w-full max-w-md">
         {contextLabel ? (
-          <p
-            className="rounded-2xl border-4 border-ink bg-lemon/90 px-4 py-3 text-center text-sm font-bold leading-snug text-ink-fixed shadow-[4px_4px_0_0_#0f0f1a] dark:border-white/20 dark:bg-lemon/85"
-            role="status"
-          >
-            <span className="font-display uppercase tracking-wide text-magenta">Context · </span>
+          <p className="mb-5 rounded-full border border-amber/40 bg-amber/10 px-4 py-2 text-center text-sm text-paper" role="status">
+            <span className="font-mono-label mr-2 text-amber">Met at</span>
             {contextLabel}
           </p>
         ) : null}
 
-        <p
-          className={`text-center text-xs font-bold uppercase tracking-[0.2em] text-magenta ${contextLabel ? "mt-6" : ""}`}
+        {/* Boarding pass */}
+        <motion.section
+          {...(reduceMotion ? {} : { initial: { opacity: 0, y: 16 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.5 } })}
+          className="relative overflow-hidden rounded-2xl border border-white/10 bg-night/70 backdrop-blur-sm"
+          aria-label="Contact card"
         >
-          NFC tap
-        </p>
-        <h1 className="font-display mt-3 text-center text-[clamp(2rem,8vw,3.25rem)] font-extrabold leading-[1.05] tracking-tight">
-          {site.name}
-        </h1>
-        <p className="mt-2 text-center text-base font-medium opacity-85">{site.tagline}</p>
-        <p className="mt-1 text-center text-sm opacity-65">{site.location}</p>
-
-        <p className="mx-auto mt-8 max-w-md text-center text-sm leading-relaxed opacity-75">
-          You scanned Mandeep&apos;s band or card — open a link below, copy email or phone, or tap{" "}
-          <strong className="font-bold">Share with QR</strong> above the portfolio row to show
-          camera-ready codes. Save the contact card anytime.
-        </p>
-
-        <section className="mt-10" aria-labelledby="tap-qr-heading">
-          <div className="sticker overflow-hidden rounded-3xl bg-white/95 shadow-[8px_8px_0_0_#0f0f1a] dark:border-white/20 dark:bg-zinc-900/92 dark:shadow-[8px_8px_0_0_rgba(0,0,0,0.4)]">
-            <button
-              type="button"
-              id="tap-qr-heading"
-              onClick={() => setQrOpen((o) => !o)}
-              aria-expanded={qrOpen}
-              aria-controls="tap-qr-panel"
-              className="flex w-full items-start gap-3 px-5 py-5 text-left outline-none transition-colors hover:bg-ink/[0.04] active:bg-ink/[0.07] focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-magenta/40 dark:hover:bg-white/[0.06] dark:active:bg-white/[0.09] sm:px-6 sm:py-5 touch-manipulation [-webkit-tap-highlight-color:transparent]"
-            >
-              <span className="min-w-0 flex-1">
-                <span className="block font-display text-xl font-extrabold text-ink-fixed dark:text-zinc-100">
-                  Share with QR
-                </span>
-                <span className="mt-1 block text-sm leading-snug text-ink-fixed/75 dark:text-zinc-400">
-                  {qrOpen ? "Tap to hide codes" : "Tap to show codes for scanning"}
-                </span>
-              </span>
-              <span
-                className={`mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border-2 border-ink/20 bg-cream/50 text-ink-fixed transition-transform duration-200 dark:border-white/20 dark:bg-black/30 dark:text-zinc-100 ${
-                  qrOpen ? "rotate-180" : ""
-                }`}
-                aria-hidden
-              >
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M6 9l6 6 6-6" />
-                </svg>
-              </span>
-            </button>
-
-            <motion.div
-              id="tap-qr-panel"
-              role="region"
-              aria-labelledby="tap-qr-heading"
-              initial={false}
-              animate={{
-                maxHeight: qrOpen ? 1400 : 0,
-                opacity: qrOpen ? 1 : 0,
-              }}
-              transition={{
-                maxHeight: { duration: reduceMotion ? 0 : 0.38, ease: [0.4, 0, 0.2, 1] },
-                opacity: { duration: reduceMotion ? 0 : 0.22, ease: "easeOut" },
-              }}
-              className={`overflow-hidden border-t-4 border-ink/12 dark:border-white/10 ${
-                qrOpen ? "" : "pointer-events-none"
-              }`}
-            >
-              <div className="px-5 pb-5 pt-4 sm:px-6 sm:pb-6">
-                <p className="mx-auto max-w-md text-center text-sm leading-relaxed text-ink-fixed/75 dark:text-zinc-400">
-                  High contrast for phone cameras. Works on iPhone and Android.
-                </p>
-                <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  <QrPanel
-                    title="Portfolio"
-                    description="Main site — projects, journal, resume."
-                    value={portfolioUrl}
-                  />
-                  <QrPanel
-                    title="This card"
-                    description="Same page with your links & contact download."
-                    value={tapPageUrl}
-                  />
-                </div>
-              </div>
-            </motion.div>
+          <div className="flex items-center justify-between border-b border-dashed border-white/15 px-5 py-3">
+            <span className="font-mono-label text-amber">Boarding pass · NFC</span>
+            <span className="font-mono-label text-muted">Seat 1A</span>
           </div>
-        </section>
+          <div className="px-5 pb-5 pt-6">
+            <p className="font-mono-label text-muted">Passenger</p>
+            <h1 className="font-serif mt-1 text-5xl leading-none text-paper">{site.name}</h1>
+            <p className="mt-3 text-paper/75">{site.tagline}</p>
+            <div className="mt-6 grid grid-cols-[auto_1fr_auto_1fr_auto] items-center gap-2 font-mono">
+              <div>
+                <p className="text-2xl text-paper">DEL</p>
+                <p className="font-mono-label text-muted">India</p>
+              </div>
+              <span className="h-px bg-gradient-to-r from-white/10 via-amber/60 to-white/10" />
+              <div className="text-center">
+                <p className="text-2xl text-paper">POS</p>
+                <p className="font-mono-label text-muted">Trinidad</p>
+              </div>
+              <span className="h-px bg-gradient-to-r from-white/10 via-amber/60 to-white/10" />
+              <div className="text-right">
+                <p className="text-2xl text-amber">MEL</p>
+                <p className="font-mono-label text-muted">Now</p>
+              </div>
+            </div>
+            <p className="font-mono-label mt-5 text-muted">{site.location}</p>
+          </div>
+          {/* tear notches */}
+          <span className="absolute -left-3 top-[3.05rem] h-6 w-6 rounded-full border border-white/10 bg-[#060914]" aria-hidden />
+          <span className="absolute -right-3 top-[3.05rem] h-6 w-6 rounded-full border border-white/10 bg-[#060914]" aria-hidden />
+        </motion.section>
 
-        <ul className="mt-10 flex flex-col gap-3.5">
-          {links.map((item) => {
+        <ul className="mt-6 flex flex-col gap-2.5">
+          {links.map((item, i) => {
             const body = (
               <>
-                <span
-                  className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border-2 border-ink/15 bg-white/35 text-2xl dark:border-white/15 dark:bg-black/20"
-                  aria-hidden
-                >
-                  {item.emoji}
-                </span>
-                <span className="min-w-0 flex-1 py-1">
-                  <span className="block font-display text-lg font-extrabold leading-tight">
-                    {item.label}
-                  </span>
-                  {item.sub ? (
-                    <span className="mt-1 block break-words text-sm font-medium leading-snug opacity-85">
-                      {item.sub}
-                    </span>
-                  ) : null}
+                <Icon name={item.icon} />
+                <span className="min-w-0 flex-1">
+                  <span className="block font-medium text-paper">{item.label}</span>
+                  <span className="mt-0.5 block truncate text-sm text-muted">{item.sub}</span>
                 </span>
               </>
             );
-
-            if (item.kind === "portfolio") {
-              return (
-                <li key={item.label}>
-                  <Link
-                    href={item.href}
-                    className={`${cardBase} flex items-center gap-3 px-4 py-3 sm:gap-4 sm:px-5 sm:py-4 ${item.className}`}
-                  >
-                    {body}
-                  </Link>
-                </li>
-              );
-            }
-
-            if (item.kind === "http") {
-              return (
-                <li key={item.label}>
-                  <a
-                    href={item.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`${cardBase} flex items-center gap-3 px-4 py-3 sm:gap-4 sm:px-5 sm:py-4 ${item.className}`}
-                  >
-                    {body}
-                  </a>
-                </li>
-              );
-            }
-
-            if (item.kind === "email") {
-              return (
-                <li key={item.label}>
-                  <div className={`${cardBase} flex flex-col sm:flex-row ${item.className}`}>
-                    <a
-                      href={item.href}
-                      className="flex min-h-[3.25rem] flex-1 items-center gap-3 px-4 py-3 sm:gap-4 sm:px-5 sm:py-4"
-                    >
-                      {body}
-                    </a>
-                    <CopyStrip
+            const arrow = <span className="text-paper/40 transition group-hover:translate-x-0.5 group-hover:text-amber" aria-hidden>→</span>;
+            return (
+              <motion.li key={item.label} {...enter(i)}>
+                {item.kind === "portfolio" ? (
+                  <Link href={item.href} className={rowBase}>{body}{arrow}</Link>
+                ) : item.kind === "http" ? (
+                  <a href={item.href} target="_blank" rel="noopener noreferrer" className={rowBase}>{body}<span className="text-paper/40 group-hover:text-amber" aria-hidden>↗</span></a>
+                ) : "copyText" in item ? (
+                  <div className={`${rowBase} pr-3`}>
+                    <a href={item.href} className="flex min-w-0 flex-1 items-center gap-4 after:absolute after:inset-0 after:content-['']">{body}</a>
+                    <CopyButton
                       copyText={item.copyText}
-                      copied={copiedEmail}
-                      onCopied={() => flashCopied("email")}
-                      ariaLabel={`Copy email address ${item.copyText}`}
+                      copied={copied === item.kind}
+                      onCopied={() => flashCopied(item.kind)}
+                      ariaLabel={`Copy ${item.kind === "email" ? "email address" : "phone number"} ${item.copyText}`}
                     />
                   </div>
-                </li>
-              );
-            }
-
-            return (
-              <li key={item.label}>
-                <div className={`${cardBase} flex flex-col sm:flex-row ${item.className}`}>
-                  <a
-                    href={item.href}
-                    className="flex min-h-[3.25rem] flex-1 items-center gap-3 px-4 py-3 sm:gap-4 sm:px-5 sm:py-4"
-                  >
-                    {body}
-                  </a>
-                  <CopyStrip
-                    copyText={item.copyText}
-                    copied={copiedPhone}
-                    onCopied={() => flashCopied("phone")}
-                    ariaLabel={`Copy phone number ${item.copyText}`}
-                  />
-                </div>
-              </li>
+                ) : null}
+              </motion.li>
             );
           })}
         </ul>
@@ -439,11 +230,50 @@ export function TapClient({
         <a
           href={`${portfolioUrl}/tap/vcard`}
           download="mandeep-dang.vcf"
-          className={`${cardBase} mt-6 flex min-h-[3.5rem] w-full items-center justify-center gap-2 border-dashed bg-white/80 px-4 py-4 text-center font-display text-lg font-extrabold text-ink-fixed dark:border-white/25 dark:bg-zinc-900/85 dark:text-zinc-100`}
+          className="mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-amber px-5 py-3.5 font-medium text-night transition hover:bg-ember"
         >
-          <span aria-hidden>👤</span>
-          Save contact (.vcf)
+          Save my contact
+          <span className="font-mono-label opacity-70">.vcf</span>
         </a>
+
+        <section className="mt-5 overflow-hidden rounded-2xl border border-white/10 bg-night/60 backdrop-blur-sm">
+          <button
+            type="button"
+            id="tap-qr-heading"
+            onClick={() => setQrOpen((o) => !o)}
+            aria-expanded={qrOpen}
+            aria-controls="tap-qr-panel"
+            className="flex w-full items-center justify-between gap-3 px-5 py-4 text-left outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-amber/60 touch-manipulation"
+          >
+            <span>
+              <span className="block font-medium text-paper">Share with QR</span>
+              <span className="mt-0.5 block text-sm text-muted">
+                {qrOpen ? "Hide the codes" : "Let someone scan this from your screen"}
+              </span>
+            </span>
+            <span className={`text-paper/60 transition-transform duration-200 ${qrOpen ? "rotate-180" : ""}`} aria-hidden>
+              ⌄
+            </span>
+          </button>
+          <motion.div
+            id="tap-qr-panel"
+            role="region"
+            aria-labelledby="tap-qr-heading"
+            initial={false}
+            animate={{ maxHeight: qrOpen ? 1200 : 0, opacity: qrOpen ? 1 : 0 }}
+            transition={{ duration: reduceMotion ? 0 : 0.35, ease: [0.4, 0, 0.2, 1] }}
+            className={`overflow-hidden ${qrOpen ? "" : "pointer-events-none"}`}
+          >
+            <div className="grid grid-cols-1 gap-3 border-t border-white/10 p-4 sm:grid-cols-2">
+              <QrPanel title="Portfolio" description="The journey, projects and résumé." value={portfolioUrl} />
+              <QrPanel title="This card" description="These links and the contact download." value={tapPageUrl} />
+            </div>
+          </motion.div>
+        </section>
+
+        <p className="font-mono-label mt-10 text-center text-muted">
+          Tapped into {portfolioHost} · safe travels
+        </p>
       </div>
     </div>
   );
