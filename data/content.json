@@ -237,7 +237,7 @@
       "stack": "Next.js · TypeScript · PWA",
       "desc": "Shared money, shared moments — an installable app for keeping track of money between friends, so the friendship stays the product.",
       "url": "https://udhaar-mu.vercel.app",
-      "image": "/projects/udhaar.webp",
+      "image": "/projects/udhaar-featured.webp",
       "color": "bg-mint"
     },
     {
@@ -302,7 +302,7 @@
     "Multi-Agent Systems with CrewAI (Coursera)",
     "Introduction to AI (Google)"
   ],
-  "featuredProjectName": "InvaStop",
+  "featuredProjectName": "Udhaar",
   "journalProfile": {
     "username": "mandeepdang",
     "displayName": "Mandeep Dang",
