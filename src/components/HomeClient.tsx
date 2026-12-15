@@ -2,213 +2,152 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import type {
-  FunMetric,
-  HotTake,
-  Project,
-  SiteCopy,
-  SiteInfo,
-} from "@/lib/types";
-import { FunMetrics } from "./FunMetrics";
-import { HotTakeTicker } from "./HotTakeTicker";
-
-const quickLinks = [
-  { href: "/about", label: "My story", emoji: "🌍", color: "bg-lemon" },
-  { href: "/resume", label: "Resume", emoji: "📄", color: "bg-mint" },
-  { href: "/journal", label: "Journal", emoji: "📸", color: "bg-coral" },
-  { href: "/games", label: "Play games", emoji: "🎮", color: "bg-magenta text-white" },
-];
+import type { Project, SiteCopy, SiteInfo, SkillGroup } from "@/lib/types";
+import type { Chapter } from "@/lib/journey";
+import { JourneyScroll } from "./journey/JourneyScroll";
 
 type Props = {
   site: SiteInfo;
   copy: SiteCopy;
-  metrics: FunMetric[];
-  hotTakes: HotTake[];
+  chapters: Chapter[];
   projects: Project[];
+  skills: SkillGroup[];
   certifications: string[];
   featuredProject?: Project;
 };
 
+const pad = (n: number) => String(n).padStart(2, "0");
+
+function SectionHead({ kicker, title, sub }: { kicker: string; title: string; sub?: string }) {
+  return (
+    <div className="mb-12 grid gap-4 md:grid-cols-[1fr_1.4fr] md:items-end">
+      <div>
+        <p className="font-mono-label text-amber">{kicker}</p>
+        <h2 className="font-serif mt-3 text-5xl leading-[0.95] text-paper md:text-6xl">{title}</h2>
+      </div>
+      {sub && <p className="max-w-md text-muted md:justify-self-end md:text-right">{sub}</p>}
+    </div>
+  );
+}
+
 export function HomeClient({
   site,
   copy,
-  metrics,
-  hotTakes,
+  chapters,
   projects,
+  skills,
   certifications,
   featuredProject,
 }: Props) {
-  const gridProjects = featuredProject
-    ? projects.filter((p) => p.name !== featuredProject.name).slice(0, 6)
-    : projects.slice(0, 6);
+  const ordered = featuredProject
+    ? [featuredProject, ...projects.filter((p) => p.name !== featuredProject.name)]
+    : projects;
+
+  const intro =
+    "Graduate IT professional — full-stack apps, ServiceNow workflows and AI agents. " +
+    "This is the route that got me here.";
 
   return (
-    <>
-      <section className="relative pt-8 md:pt-16">
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          className="float absolute right-4 top-20 hidden rounded-2xl border-4 border-ink bg-lemon px-4 py-2 font-bold text-ink-fixed shadow-[4px_4px_0_0_#0f0f1a] md:block"
-        >
-          {copy.heroBadge}
-        </motion.div>
+    <div className="-mt-24 mx-[calc(50%-50vw)]">
+      <JourneyScroll site={site} chapters={chapters} intro={intro} badge={copy.heroBadge} />
 
-        <p className="font-bold uppercase tracking-widest text-magenta">
-          Hey, I&apos;m
-        </p>
-        <h1 className="font-display mt-2 text-4xl font-extrabold leading-[0.95] tracking-tight sm:text-6xl md:text-8xl lg:text-9xl">
-          {site.name.split(" ")[0]}
-          <br />
-          <span className="text-coral">
-            {site.name.split(" ").slice(1).join(" ") || "Dang"}
-          </span>
-        </h1>
-        <p className="mt-6 max-w-2xl text-lg leading-relaxed sm:text-xl md:text-2xl">
-          {site.tagline}. Graduate IT pro with a passport full of stories —
-          from <strong>India</strong> to <strong>Trinidad & Tobago</strong> to{" "}
-          <strong>Melbourne</strong>.
-        </p>
-
-        <div className="mt-8 flex min-w-0 flex-wrap gap-3 sm:gap-4">
-          <Link
-            href="/resume"
-            className="sticker wiggle min-w-0 flex-1 rounded-2xl bg-ink-fixed px-6 py-3 text-center text-sm font-bold text-white transition hover:-translate-y-1 sm:flex-none sm:px-8 sm:py-4 sm:text-base"
-          >
-            View resume →
-          </Link>
-          <Link
-            href="/about"
-            className="sticker wiggle min-w-0 flex-1 rounded-2xl bg-white px-6 py-3 text-center text-sm font-bold text-ink-fixed transition hover:-translate-y-1 sm:flex-none sm:px-8 sm:py-4 sm:text-base dark:border-cream/25 dark:bg-zinc-800 dark:text-zinc-100"
-          >
-            Follow the journey
-          </Link>
-        </div>
-      </section>
-
-      <section className="mt-20 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {quickLinks.map((link, i) => (
-          <motion.div
-            key={link.href}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 * i }}
-          >
-            <Link
-              href={link.href}
-              className={`sticker group flex h-full flex-col justify-between rounded-3xl p-6 transition hover:-translate-y-2 hover:shadow-[10px_10px_0_0_#0f0f1a] dark:hover:shadow-[10px_10px_0_0_rgb(245_243_255/0.12)] ${link.color} ${
-                link.color.includes("magenta") ? "" : "text-ink-fixed"
-              }`}
-            >
-              <span className="text-4xl">{link.emoji}</span>
-              <span className="font-display mt-8 text-2xl font-extrabold">
-                {link.label}
-              </span>
-            </Link>
-          </motion.div>
-        ))}
-      </section>
-
-      <FunMetrics
-        title={copy.metricsTitle}
-        subtitle={copy.metricsSubtitle}
-        metrics={metrics}
-      />
-
-      <HotTakeTicker takes={hotTakes} />
-
-      {featuredProject ? (
-        <section className="mt-20">
-          <h2 className="font-display text-3xl font-extrabold md:text-4xl">
-            {copy.featuredProjectTitle}
-          </h2>
-          <p className="mt-2 text-lg opacity-70">Hand-picked spotlight — not an algorithm, just vibes.</p>
-          <motion.article
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className={`sticker mt-8 rounded-3xl p-8 md:p-10 ${featuredProject.color} ${
-              featuredProject.color.includes("magenta") ? "text-white" : "text-ink-fixed"
-            }`}
-          >
-            <p className="text-sm font-bold uppercase tracking-wide opacity-70">
-              {featuredProject.stack}
-            </p>
-            <h3 className="font-display mt-3 text-3xl font-extrabold md:text-4xl">
-              {featuredProject.name}
-            </h3>
-            <p className="mt-4 max-w-2xl text-lg leading-relaxed">{featuredProject.desc}</p>
-            {featuredProject.url ? (
-              <a
-                href={featuredProject.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-6 inline-block rounded-xl border-4 border-ink-fixed bg-white px-6 py-3 font-bold text-ink-fixed shadow-[4px_4px_0_0_#0f0f1a] transition hover:-translate-y-1 dark:border-cream/30 dark:bg-zinc-800 dark:text-zinc-100"
-              >
-                Open project →
-              </a>
-            ) : null}
-          </motion.article>
-        </section>
-      ) : null}
-
-      <section className="mt-24">
-        <h2 className="font-display text-4xl font-extrabold md:text-5xl">
-          {copy.projectsTitle}
-        </h2>
-        <p className="mt-2 text-lg opacity-70">{copy.projectsSubtitle}</p>
-        <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {gridProjects.map((project, i) => (
-            <motion.article
-              key={project.name}
-              whileHover={{ rotate: i % 2 === 0 ? 1 : -1, scale: 1.02 }}
-              className={`sticker rounded-3xl p-6 ${project.color} ${
-                project.color.includes("magenta") ? "text-white" : "text-ink-fixed"
-              }`}
-            >
-              <p className="text-sm font-bold uppercase tracking-wide opacity-70">
-                {project.stack}
-              </p>
-              <h3 className="font-display mt-2 text-2xl font-extrabold">
-                {project.name}
-              </h3>
-              <p className="mt-2 leading-relaxed">{project.desc}</p>
-              {project.url ? (
-                <a
-                  href={project.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-4 inline-block font-bold underline"
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <section id="work" className="scroll-mt-24 pt-28 md:pt-40">
+          <SectionHead
+            kicker="Selected work"
+            title={copy.projectsTitle}
+            sub={copy.projectsSubtitle}
+          />
+          <ol className="border-t border-white/10">
+            {ordered.map((p, i) => {
+              const featured = p.name === featuredProject?.name;
+              const Row = (
+                <div className="grid grid-cols-[2.5rem_1fr] items-baseline gap-x-4 gap-y-1 py-6 md:grid-cols-[3rem_1.1fr_1.4fr_10rem_1.5rem] md:gap-6 md:py-8">
+                  <span className="font-mono-label text-muted">{pad(i + 1)}</span>
+                  <span className="font-serif text-3xl text-paper transition-colors group-hover:text-amber md:text-4xl">
+                    {p.name}
+                    {featured && (
+                      <span className="font-mono-label ml-3 align-middle text-amber">Featured</span>
+                    )}
+                  </span>
+                  <span className="col-start-2 text-paper/70 md:col-start-auto">{p.desc}</span>
+                  <span className="font-mono-label col-start-2 text-muted md:col-start-auto md:text-right">
+                    {p.stack}
+                  </span>
+                  <span className="hidden text-right text-muted transition-transform group-hover:translate-x-1 group-hover:text-amber md:block">
+                    {p.url ? "↗" : ""}
+                  </span>
+                </div>
+              );
+              return (
+                <motion.li
+                  key={p.name}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.4 }}
+                  transition={{ duration: 0.5, delay: 0.04 * i }}
+                  className="group border-b border-white/10"
                 >
-                  Visit →
-                </a>
-              ) : null}
-            </motion.article>
-          ))}
-        </div>
-        <Link
-          href="/resume"
-          className="mt-8 inline-block font-bold text-magenta hover:underline"
-        >
-          See full resume & experience →
-        </Link>
-      </section>
+                  {p.url ? (
+                    <a href={p.url} target="_blank" rel="noopener noreferrer" className="block">
+                      {Row}
+                    </a>
+                  ) : (
+                    Row
+                  )}
+                </motion.li>
+              );
+            })}
+          </ol>
+        </section>
 
-      <section className="mt-24 rounded-3xl border-4 border-zinc-600 bg-ink-fixed p-8 text-zinc-100 md:p-12">
-        <h2 className="font-display text-3xl font-extrabold md:text-4xl">
-          {copy.certsTitle}
-        </h2>
-        <ul className="mt-6 grid gap-3 md:grid-cols-2">
-          {certifications.map((cert) => (
-            <li
-              key={cert}
-              className="flex items-center gap-3 rounded-xl border-2 border-white/20 px-4 py-3 text-zinc-200"
-            >
-              <span>✓</span>
-              <span className="font-medium">{cert}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
-    </>
+        <section id="toolkit" className="scroll-mt-24 pt-28 md:pt-40">
+          <SectionHead
+            kicker="Toolkit"
+            title="What I reach for"
+            sub={copy.currentlyLine}
+          />
+          <div className="grid gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-3">
+            {skills.map((g) => (
+              <div key={g.group} className="bg-night p-6">
+                <p className="font-mono-label text-muted">{g.group}</p>
+                <ul className="mt-4 flex flex-wrap gap-2">
+                  {g.items.map((item) => (
+                    <li
+                      key={item}
+                      className="rounded-full border border-white/12 px-3 py-1 text-sm text-paper/85"
+                    >
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+            <div className="bg-night p-6">
+              <p className="font-mono-label text-muted">{copy.certsTitle}</p>
+              <ul className="mt-4 space-y-2 text-sm text-paper/85">
+                {certifications.map((c) => (
+                  <li key={c} className="flex gap-2">
+                    <span className="text-amber">✓</span>
+                    {c}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+          <div className="mt-10 flex flex-wrap gap-x-8 gap-y-3">
+            <Link href="/resume" className="font-mono-label text-paper hover:text-amber">
+              Full résumé →
+            </Link>
+            <Link href="/journal" className="font-mono-label text-paper hover:text-amber">
+              Journal →
+            </Link>
+            <a href={site.github} target="_blank" rel="noopener noreferrer" className="font-mono-label text-paper hover:text-amber">
+              GitHub ↗
+            </a>
+          </div>
+        </section>
+      </div>
+    </div>
   );
 }

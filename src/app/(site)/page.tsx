@@ -1,9 +1,19 @@
 import { getContent } from "@/lib/content.server";
+import { buildChapters } from "@/lib/journey";
 import { HomeClient } from "@/components/HomeClient";
 
 export default function HomePage() {
-  const { site, copy, metrics, hotTakes, projects, certifications, featuredProjectName } =
-    getContent();
+  const {
+    site,
+    copy,
+    journey,
+    experience,
+    education,
+    projects,
+    skills,
+    certifications,
+    featuredProjectName,
+  } = getContent();
   const featuredProject = featuredProjectName
     ? projects.find((p) => p.name === featuredProjectName)
     : undefined;
@@ -11,9 +21,9 @@ export default function HomePage() {
     <HomeClient
       site={site}
       copy={copy}
-      metrics={metrics}
-      hotTakes={hotTakes}
+      chapters={buildChapters(journey, experience, education)}
       projects={projects}
+      skills={skills}
       certifications={certifications}
       featuredProject={featuredProject}
     />

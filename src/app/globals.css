@@ -12,19 +12,30 @@
   --color-cream: #fff8f0;
   /* Always #0f0f1a — for text on white / pastel stickers when --color-ink flips in dark mode */
   --color-ink-fixed: #0f0f1a;
-  --font-display: var(--font-syne), system-ui, sans-serif;
-  --font-body: var(--font-dm-sans), system-ui, sans-serif;
+
+  /* Night-flight palette (the redesign) */
+  --color-night: #070b16;
+  --color-panel: #0d1324;
+  --color-paper: #ece8df;
+  --color-muted: #8a93a8;
+  --color-amber: #f4a63a;
+  --color-ember: #ff7a45;
+
+  --font-display: var(--font-serif), Georgia, serif;
+  --font-serif: var(--font-instrument), Georgia, serif;
+  --font-body: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 }
 
+/* The site is dark-first now: legacy tokens are remapped so older pages blend in. */
 html.dark {
-  --color-cream: #13131a;
-  --color-ink: #f5f3ff;
-  /* ink-fixed stays #0f0f1a — do not override */
-  --color-coral: #ff6a58;
-  --color-magenta: #ff55a8;
-  --color-lemon: #f2d85a;
-  --color-mint: #4ef0b0;
-  --color-sky: #58c4ff;
+  --color-cream: #070b16;
+  --color-ink: #ece8df;
+  --color-coral: #e9a07f;
+  --color-magenta: #a8577e;
+  --color-lemon: #e8cf8f;
+  --color-mint: #9fd3bb;
+  --color-sky: #9fc3e3;
 }
 
 @layer base {
@@ -38,35 +49,48 @@ html.dark {
     padding-left: env(safe-area-inset-left, 0px);
     padding-right: env(safe-area-inset-right, 0px);
     padding-bottom: env(safe-area-inset-bottom, 0px);
-    background-image:
-      radial-gradient(circle at 10% 20%, rgb(255 92 77 / 0.12) 0%, transparent 40%),
-      radial-gradient(circle at 90% 10%, rgb(255 45 149 / 0.1) 0%, transparent 35%),
-      radial-gradient(circle at 50% 90%, rgb(94 252 184 / 0.08) 0%, transparent 45%);
   }
 
   html.dark body {
+    background-color: var(--color-night);
     background-image:
-      radial-gradient(circle at 12% 22%, rgb(255 106 88 / 0.1) 0%, transparent 42%),
-      radial-gradient(circle at 88% 12%, rgb(255 85 168 / 0.08) 0%, transparent 38%),
-      radial-gradient(circle at 50% 92%, rgb(78 240 176 / 0.06) 0%, transparent 48%);
+      radial-gradient(ellipse 80% 50% at 70% -10%, rgb(244 166 58 / 0.07) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 0% 100%, rgb(80 110 200 / 0.08) 0%, transparent 60%);
+    background-attachment: fixed;
   }
 
   ::selection {
-    @apply bg-magenta text-white;
+    background: var(--color-amber);
+    color: #070b16;
+  }
+
+  h1, h2, h3, .font-display {
+    font-weight: 400 !important;
+    letter-spacing: -0.015em;
   }
 }
 
 @layer utilities {
-  .font-display {
-    font-family: var(--font-display);
+  .font-display,
+  .font-serif {
+    font-family: var(--font-serif);
   }
 
-  .sticker {
-    @apply border-4 border-ink shadow-[6px_6px_0_0_#0f0f1a];
-  }
-
+  .sticker,
   .sticker-sm {
-    @apply border-3 border-ink shadow-[4px_4px_0_0_#0f0f1a];
+    border: 1px solid rgb(255 255 255 / 0.1) !important;
+    box-shadow: none !important;
+  }
+
+  .font-mono-label {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .hairline {
+    border-color: rgb(255 255 255 / 0.08);
   }
 
   .text-stroke {
@@ -85,6 +109,23 @@ html.dark {
     inset: 0;
     opacity: 0.04;
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .globe-pulse {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: globe-pulse 2s ease-out infinite;
+  }
+
+  @keyframes globe-pulse {
+    from {
+      transform: scale(0.6);
+      opacity: 1;
+    }
+    to {
+      transform: scale(2.4);
+      opacity: 0;
+    }
   }
 
   .marquee-track {
