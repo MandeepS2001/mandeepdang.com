@@ -6,43 +6,57 @@ import {
   isSessionSigningConfigured,
   SESSION_COOKIE,
 } from "@/lib/auth";
+import { BodyTooLarge, clientKey, createRateLimiter, isSameOrigin, readJson } from "@/lib/security";
 
-function sleep(ms: number) {
-  return new Promise((r) => setTimeout(r, ms));
+// Brute-force protection: 5 failed attempts per visitor per 15 minutes, and a global
+// ceiling of 30 failures per 15 minutes across everyone (slows distributed guessing).
+const perVisitor = createRateLimiter(5, 15 * 60 * 1000);
+const global = createRateLimiter(30, 15 * 60 * 1000);
+
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const noStore = { "Cache-Control": "no-store" };
+
+function deny(status: number, error: string) {
+  return NextResponse.json({ error }, { status, headers: noStore });
 }
 
 export async function POST(request: Request) {
+  if (!isSameOrigin(request)) return deny(403, "Forbidden");
+
   const creds = getAdminCredentials();
-  const secretOk = isSessionSigningConfigured();
-
-  if (!creds || !secretOk) {
-    return NextResponse.json(
-      { error: "Server authentication is not configured." },
-      { status: 503 },
-    );
+  if (!creds || !isSessionSigningConfigured()) {
+    return deny(503, "Server authentication is not configured.");
   }
 
-  let body: { username?: string; password?: string };
+  const key = clientKey(request, "login");
+  if (perVisitor.count(key) >= 5 || global.count("all") >= 30) {
+    await sleep(1000);
+    return deny(429, "Too many attempts. Try again in 15 minutes.");
+  }
+
+  let body: { username?: unknown; password?: unknown };
   try {
-    body = (await request.json()) as { username?: string; password?: string };
-  } catch {
-    await sleep(350);
-    return NextResponse.json({ error: "Invalid credentials" }, { status: 401 });
+    body = (await readJson(request, 2_000)) as typeof body;
+  } catch (err) {
+    return deny(err instanceof BodyTooLarge ? 413 : 400, "Invalid request");
   }
 
-  const username = typeof body.username === "string" ? body.username : "";
-  const password = typeof body.password === "string" ? body.password : "";
+  const username = typeof body?.username === "string" ? body.username : "";
+  const password = typeof body?.password === "string" ? body.password : "";
 
+  // Evaluate both, always, so timing doesn't reveal which one was wrong.
   const userOk = constantTimeEqualString(username, creds.username);
   const passOk = constantTimeEqualString(password, creds.password);
 
-  if (!userOk || !passOk) {
-    await sleep(350 + Math.floor(Math.random() * 200));
-    return NextResponse.json({ error: "Invalid credentials" }, { status: 401 });
+  if (!(userOk && passOk)) {
+    perVisitor.hit(key);
+    global.hit("all");
+    await sleep(400 + Math.floor(Math.random() * 300));
+    return deny(401, "Invalid credentials");
   }
 
-  const token = createSessionToken();
-  const response = NextResponse.json({ ok: true });
-  response.cookies.set(SESSION_COOKIE.name, token, SESSION_COOKIE);
+  perVisitor.reset(key);
+  const response = NextResponse.json({ ok: true }, { headers: noStore });
+  response.cookies.set(SESSION_COOKIE.name, createSessionToken(), SESSION_COOKIE);
   return response;
 }

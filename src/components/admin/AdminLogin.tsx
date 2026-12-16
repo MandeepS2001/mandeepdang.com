@@ -46,20 +46,7 @@ export function AdminLogin({ production = false }: { production?: boolean }) {
         <p className="font-display text-3xl font-extrabold text-ink-fixed">Admin</p>
         <p className="mt-2 text-sm text-ink-fixed/70">mandeepdang.com control panel</p>
 
-        {production ? (
-          <p className="mt-3 rounded-xl border-2 border-dashed border-ink-fixed/25 bg-zinc-100 px-3 py-2 text-xs leading-relaxed text-ink-fixed/90">
-            <strong className="font-bold text-ink-fixed">Production:</strong> sign in with{" "}
-            <code className="rounded bg-ink-fixed/10 px-1 py-0.5 font-mono text-[0.7rem] text-ink-fixed">
-              ADMIN_USERNAME
-            </code>{" "}
-            and{" "}
-            <code className="rounded bg-ink-fixed/10 px-1 py-0.5 font-mono text-[0.7rem] text-ink-fixed">
-              ADMIN_PASSWORD
-            </code>{" "}
-            from your Vercel project settings — they are never the same as optional local dev defaults in the
-            repo.
-          </p>
-        ) : (
+        {production ? null : (
           <p className="mt-3 rounded-xl border-2 border-dashed border-ink-fixed/25 bg-lemon/50 px-3 py-2 text-xs leading-relaxed text-ink-fixed/90">
             <strong className="font-bold text-ink-fixed">Local dev:</strong> if you have no{" "}
             <code className="font-mono text-[0.7rem] text-ink-fixed">.env.local</code>, defaults are{" "}

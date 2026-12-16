@@ -177,23 +177,6 @@ export function JourneyScroll({ site, chapters, places, intro, badge }: Props) {
                 Three countries taught me that tech is only useful when it fits the people using it.
                 Based in {site.location} and looking for the next thing to build.
               </p>
-              {places.length > 0 && (
-                <div className="mt-7 max-w-md">
-                  <p className="font-mono-label text-muted">
-                    Connected to {chapters.length + places.length} countries
-                  </p>
-                  <ul className="mt-3 flex flex-wrap gap-x-3 gap-y-1.5 text-sm text-paper/70">
-                    {[...chapters.map((c) => c.country), ...places.map((p) => p.name)].map((name, i) => (
-                      <li key={name} className="flex items-center gap-1.5">
-                        <span
-                          className={`h-1.5 w-1.5 rounded-full ${i < chapters.length ? "bg-amber" : "bg-[#cdd6ff]"}`}
-                        />
-                        {name}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
               <div className="mt-8 flex flex-wrap gap-3">
                 <a
                   href="#contact"

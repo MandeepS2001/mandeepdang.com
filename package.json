@@ -14,7 +14,7 @@
     "country-flag-icons": "^1.6.20",
     "d3-geo": "^3.1.2",
     "framer-motion": "^12.12.1",
-    "next": "^15.3.2",
+    "next": "^15.5.29",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "react-qr-code": "^2.2.0",
@@ -32,8 +32,13 @@
     "@types/react-dom": "^19.1.5",
     "@types/topojson-client": "^3.1.5",
     "eslint": "^9.27.0",
-    "eslint-config-next": "^15.3.2",
+    "eslint-config-next": "^15.5.29",
     "tailwindcss": "^4.1.7",
     "typescript": "^5.8.3"
+  },
+  "overrides": {
+    "next": {
+      "postcss": "^8.5.35"
+    }
   }
 }
