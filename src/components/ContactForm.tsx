@@ -10,6 +10,27 @@ type Status =
   | { kind: "sent" }
   | { kind: "error"; message: string; fallback?: string };
 
+const WEB3FORMS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY ?? "";
+
+// Gentle per-browser limit (3 per hour) so the form can't be hammered from one tab.
+const LIMIT_KEY = "md-contact-sent";
+function sentTimes(): number[] {
+  try {
+    const hour = Date.now() - 60 * 60 * 1000;
+    return (JSON.parse(localStorage.getItem(LIMIT_KEY) ?? "[]") as number[]).filter((t) => t > hour);
+  } catch {
+    return [];
+  }
+}
+const overLocalLimit = () => sentTimes().length >= 3;
+function recordLocalSend() {
+  try {
+    localStorage.setItem(LIMIT_KEY, JSON.stringify([...sentTimes(), Date.now()]));
+  } catch {
+    /* ignore */
+  }
+}
+
 const field =
   "mt-2 w-full rounded-xl border border-white/12 bg-white/[0.04] px-4 py-3 text-paper placeholder:text-muted/60 outline-none transition focus:border-amber/70 focus:bg-white/[0.06]";
 
@@ -23,22 +44,72 @@ export function ContactForm({ email }: { email: string }) {
     e.preventDefault();
     const form = e.currentTarget;
     const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
+
+    // Bots: filled the hidden field or submitted inhumanly fast. Pretend it worked.
+    if (data.website || Date.now() - startedAt < 2500) {
+      form.reset();
+      setStatus({ kind: "sent" });
+      return;
+    }
+
+    const name = (data.name ?? "").trim().replace(/\s+/g, " ").slice(0, 80);
+    const from = (data.email ?? "").trim().slice(0, 254);
+    const message = (data.message ?? "").trim().slice(0, 4000);
+    if (!name) return setStatus({ kind: "error", message: "Please add your name." });
+    if (!/^[^\s@<>"(),;:]+@[^\s@<>"(),;:]+\.[^\s@<>"(),;:]{2,}$/.test(from)) {
+      return setStatus({ kind: "error", message: "That email address doesn't look right." });
+    }
+    if (message.length < 10) return setStatus({ kind: "error", message: "Your message is a little short." });
+    if (overLocalLimit()) {
+      return setStatus({
+        kind: "error",
+        message: "That's a few messages already — please email me directly.",
+        fallback: email,
+      });
+    }
+
     setStatus({ kind: "sending" });
     try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...data, topic, startedAt }),
-      });
-      const json = (await res.json().catch(() => ({}))) as { error?: string; fallback?: string };
-      if (!res.ok) {
-        setStatus({ kind: "error", message: json.error ?? "Something went wrong.", fallback: json.fallback });
-        return;
+      if (WEB3FORMS_KEY) {
+        // Web3Forms delivers straight to my inbox. The access key is public by design:
+        // it can only send email to the address it was issued for.
+        const res = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            access_key: WEB3FORMS_KEY,
+            subject: `[mandeepdang.com] ${topic} — ${name}`,
+            from_name: "mandeepdang.com",
+            name,
+            email: from,
+            replyto: from,
+            topic,
+            message,
+            botcheck: "",
+          }),
+        });
+        const json = (await res.json().catch(() => ({}))) as { success?: boolean };
+        if (!res.ok || !json.success) {
+          setStatus({ kind: "error", message: "Something went wrong sending that — please email me directly.", fallback: email });
+          return;
+        }
+      } else {
+        const res = await fetch("/api/contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ ...data, topic, startedAt }),
+        });
+        const json = (await res.json().catch(() => ({}))) as { error?: string; fallback?: string };
+        if (!res.ok) {
+          setStatus({ kind: "error", message: json.error ?? "Something went wrong.", fallback: json.fallback });
+          return;
+        }
       }
+      recordLocalSend();
       form.reset();
       setStatus({ kind: "sent" });
     } catch {
-      setStatus({ kind: "error", message: "Couldn't reach the server.", fallback: email });
+      setStatus({ kind: "error", message: "Couldn't send that — please email me directly.", fallback: email });
     }
   }
 
