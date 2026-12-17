@@ -14,7 +14,8 @@ const csp = [
   "style-src 'self' 'unsafe-inline'",
   "font-src 'self'",
   "img-src 'self' data: blob:",
-  `connect-src 'self'${isDev ? " ws: wss:" : ""}`,
+  // api.web3forms.com: the contact form posts there directly from the browser.
+  `connect-src 'self' https://api.web3forms.com${isDev ? " ws: wss:" : ""}`,
   "media-src 'self'",
   "worker-src 'self' blob:",
   "manifest-src 'self'",
